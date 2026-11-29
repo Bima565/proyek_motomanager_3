@@ -39,6 +39,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
   static const Color textDim = Color(0xFF64748B);
 
   String _selectedFilter = '30 Hari';
+  String _adminCashFilter = 'Semua'; // 'Semua' | 'Masuk' | 'Keluar'
   int _selectedTrenYear = 2026;
   int _selectedSemester = 2; // 1 = Jan - Jun, 2 = Jul - Des
   int? _tappedMonthIndex;
@@ -47,6 +48,15 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
   late DateTime _endDate;
   bool _hasInitializedDates = false;
   bool _userPickedStartDate = false;
+
+  bool get _isSuperAdmin {
+    final role = (widget.userData?['role'] ?? '')
+        .toString()
+        .toLowerCase()
+        .replaceAll(' ', '')
+        .replaceAll('_', '');
+    return role == 'superadmin';
+  }
 
   @override
   void initState() {
@@ -266,13 +276,25 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
     // Kalkulasi Biaya Pengeluaran Pembelian Sparepart (Stok) sesuai rentang tanggal terpilih
     int totalPengeluaranBeli = 0;
     int countBeli = 0;
+    final List<PembelianRecord> filteredPembelian = [];
     for (final p in allPembelian) {
       if (p.status.toUpperCase() != 'BATAL') {
         if (!p.dateTime.isBefore(startWindow) && !p.dateTime.isAfter(endWindow)) {
           totalPengeluaranBeli += p.totalAmount;
           countBeli++;
+          filteredPembelian.add(p);
         }
       }
+    }
+
+    // POV ADMIN / KASIR: Hanya tampilkan keuangan Masuk & Keluar murni dari Firebase (tanpa data dummy)
+    if (!_isSuperAdmin) {
+      return _buildAdminCashFlowView(
+        filteredTrx: filteredTrx,
+        filteredPembelian: filteredPembelian,
+        totalUangKeluar: totalPengeluaranBeli,
+        hasAnyData: hasAnyData,
+      );
     }
 
     // Nilai terhitung dinamis dari Firestore (fallback ke mock bila database kosong)
@@ -406,6 +428,396 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
             allPembelian: allPembelian,
           ),
         ],
+      ),
+    );
+  }
+
+  // --- POV ADMIN / KASIR: LAPORAN UANG MASUK & KELUAR (100% REAL FIREBASE, TANPA DUMMY) ---
+  Widget _buildAdminCashFlowView({
+    required List<TransaksiPenjualanModel> filteredTrx,
+    required List<PembelianRecord> filteredPembelian,
+    required int totalUangKeluar,
+    required bool hasAnyData,
+  }) {
+    final int totalUangMasuk = filteredTrx.fold(0, (sum, t) => sum + t.totalBayar);
+    final String roleLabel = (widget.userData?['role'] ?? 'Admin').toString();
+
+    // Gabungkan uang masuk (penjualan) & uang keluar (pembelian stok) lalu urutkan terbaru dulu
+    final List<Map<String, dynamic>> cashEntries = [];
+    if (_adminCashFilter == 'Semua' || _adminCashFilter == 'Masuk') {
+      for (final t in filteredTrx) {
+        final cust = t.customerName.trim().isNotEmpty ? t.customerName.trim() : 'Pelanggan Umum';
+        cashEntries.add({
+          'isMasuk': true,
+          'dateTime': t.dateTime,
+          'title': '$cust • ${t.code}',
+          'subtitle': '${t.timeFormatted} • ${t.paymentMethod} • ${t.items.length} item',
+          'amount': t.totalBayar,
+        });
+      }
+    }
+    if (_adminCashFilter == 'Semua' || _adminCashFilter == 'Keluar') {
+      for (final p in filteredPembelian) {
+        final supp = p.supplier.trim().isNotEmpty ? p.supplier.trim() : 'Supplier Sparepart';
+        cashEntries.add({
+          'isMasuk': false,
+          'dateTime': p.dateTime,
+          'title': '$supp • ${p.code}',
+          'subtitle': '${p.timeFormatted} • Beli Stok (${p.totalQuantity} pcs)',
+          'amount': p.totalAmount,
+        });
+      }
+    }
+    cashEntries.sort((a, b) => (b['dateTime'] as DateTime).compareTo(a['dateTime'] as DateTime));
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 110),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // 1. Header POV Admin
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Laporan Arus Kas',
+                      style: TextStyle(
+                        color: textWhite,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.3,
+                      ),
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      'Keuangan Masuk & Keluar Bengkel',
+                      style: TextStyle(
+                        color: textMuted,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF132238),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: accentBlue.withValues(alpha: 0.5)),
+                ),
+                child: Text(
+                  roleLabel.toUpperCase(),
+                  style: const TextStyle(
+                    color: accentBlue,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.4,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+
+          // 2. Filter Rentang Tanggal & Periode Cepat
+          _buildDateAndFilterSection(
+            isFilterEmpty: filteredTrx.isEmpty && filteredPembelian.isEmpty,
+            hasData: hasAnyData,
+          ),
+          const SizedBox(height: 18),
+
+          // 3. Ringkasan 2 Kartu Saja: UANG MASUK & UANG KELUAR
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF0F1E17),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: accentGreen.withValues(alpha: 0.7), width: 1.2),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Icon(Icons.south_west_rounded, color: accentGreen, size: 18),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF0B291A),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: const Color(0xFF15803D)),
+                            ),
+                            child: Text(
+                              '${filteredTrx.length} Trx',
+                              style: const TextStyle(
+                                color: accentGreen,
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      const Text(
+                        'UANG MASUK',
+                        style: TextStyle(
+                          color: accentGreen,
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.3,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        formatRupiah(totalUangMasuk),
+                        style: const TextStyle(
+                          color: textWhite,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        'Penjualan Servis & Part',
+                        style: TextStyle(color: textDim, fontSize: 9),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF22161A),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: const Color(0xFF5A2028), width: 1.2),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Icon(Icons.north_east_rounded, color: Color(0xFFF87171), size: 18),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF3B1820),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: const Color(0xFF991B1B)),
+                            ),
+                            child: Text(
+                              '${filteredPembelian.length} Beli',
+                              style: const TextStyle(
+                                color: Color(0xFFF87171),
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      const Text(
+                        'UANG KELUAR',
+                        style: TextStyle(
+                          color: Color(0xFFF87171),
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.3,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        formatRupiah(totalUangKeluar),
+                        style: const TextStyle(
+                          color: textWhite,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        'Pembelian Sparepart Stok',
+                        style: TextStyle(color: textDim, fontSize: 9),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+
+          // 4. Filter & Daftar Riwayat Uang Masuk / Keluar dari Firebase
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Rincian Masuk & Keluar',
+                style: TextStyle(
+                  color: textWhite,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                '${cashEntries.length} catatan',
+                style: const TextStyle(color: textDim, fontSize: 11),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              _buildAdminCashChip('Semua', 'Semua'),
+              const SizedBox(width: 8),
+              _buildAdminCashChip('Masuk', 'Uang Masuk'),
+              const SizedBox(width: 8),
+              _buildAdminCashChip('Keluar', 'Uang Keluar'),
+            ],
+          ),
+          const SizedBox(height: 12),
+
+          if (cashEntries.isEmpty)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
+              decoration: BoxDecoration(
+                color: cardBg,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: cardBorder),
+              ),
+              child: const Column(
+                children: [
+                  Icon(Icons.account_balance_wallet_outlined, color: textDim, size: 32),
+                  SizedBox(height: 10),
+                  Text(
+                    'Belum ada catatan uang masuk atau keluar',
+                    style: TextStyle(
+                      color: textWhite,
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    'Data akan tampil otomatis sesuai transaksi di database Firebase pada rentang tanggal terpilih.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: textDim, fontSize: 10.5),
+                  ),
+                ],
+              ),
+            )
+          else
+            ...cashEntries.map((entry) {
+              final bool isMasuk = entry['isMasuk'] as bool;
+              final Color accent = isMasuk ? accentGreen : const Color(0xFFF87171);
+              return Container(
+                margin: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: cardBg,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: cardBorder),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: accent.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(
+                        isMasuk ? Icons.south_west_rounded : Icons.north_east_rounded,
+                        color: accent,
+                        size: 18,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            entry['title'] as String,
+                            style: const TextStyle(
+                              color: textWhite,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            entry['subtitle'] as String,
+                            style: const TextStyle(color: textDim, fontSize: 10),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '${isMasuk ? '+' : '-'} ${formatRupiah(entry['amount'] as int)}',
+                      style: TextStyle(
+                        color: accent,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAdminCashChip(String key, String label) {
+    final bool isSelected = _adminCashFilter == key;
+    return GestureDetector(
+      onTap: () => setState(() => _adminCashFilter = key),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: isSelected ? accentBlue.withValues(alpha: 0.18) : cardBg,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: isSelected ? accentBlue : cardBorder,
+            width: 1,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: isSelected ? accentBlue : textMuted,
+            fontSize: 11,
+            fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+          ),
+        ),
       ),
     );
   }
