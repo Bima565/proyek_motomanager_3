@@ -66,6 +66,22 @@ class _BerandaPageState extends State<BerandaPage> {
     return role == 'superadmin';
   }
 
+  String _resolveCurrentUserName(String fallbackUsername) {
+    final data = _liveUserData ?? widget.userData;
+    return (data?['nama_lengkap'] ??
+            data?['name'] ??
+            data?['nama'] ??
+            fallbackUsername)
+        .toString()
+        .trim();
+  }
+
+  bool _isServedByCurrentUser(String recordedName, String currentName) {
+    final current = currentName.trim().toLowerCase();
+    if (current.isEmpty) return false;
+    return recordedName.trim().toLowerCase() == current;
+  }
+
   void _switchTab(int index) {
     if (index == _currentNavIndex) return;
     setState(() {
@@ -399,10 +415,16 @@ class _BerandaPageState extends State<BerandaPage> {
         ]),
         builder: (context, _) {
           final now = DateTime.now();
+          final bool isSuperAdmin = _isSuperAdmin;
+          final String activeUserName = _resolveCurrentUserName(username);
           final allTrx = TransaksiService().transactions;
-          final validTrx = allTrx
-              .where((t) => t.status.toLowerCase() != 'batal')
-              .toList();
+          final validTrx = allTrx.where((t) {
+            if (t.status.toLowerCase() == 'batal') return false;
+            if (!isSuperAdmin) {
+              return _isServedByCurrentUser(t.kasirName, activeUserName);
+            }
+            return true;
+          }).toList();
 
           final todayTrx = validTrx.where((t) {
             return t.dateTime.year == now.year &&
@@ -586,9 +608,9 @@ class _BerandaPageState extends State<BerandaPage> {
         ),
         child: Column(
           children: [
-            const Text(
-              'Omzet Hari Ini',
-              style: TextStyle(
+            Text(
+              _isSuperAdmin ? 'Omzet Hari Ini' : 'Pendapatan Hari Ini',
+              style: const TextStyle(
                 color: textMuted,
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
@@ -717,10 +739,10 @@ class _BerandaPageState extends State<BerandaPage> {
           // Baris Atas: Judul, Badge Tanggal Real-Time, Tombol Detail
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Grafik Omzet Hari Ini',
-                  style: TextStyle(
+                  _isSuperAdmin ? 'Grafik Omzet Hari Ini' : 'Grafik Pendapatan Hari Ini',
+                  style: const TextStyle(
                     color: textWhite,
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
