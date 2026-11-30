@@ -68,7 +68,7 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                   final result = await Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const TambahBarangPage(),
+                      builder: (context) => TambahBarangPage(userData: widget.userData),
                     ),
                   );
                   if (result != null && mounted) {

@@ -5,7 +5,9 @@ import '../../services/barang_service.dart';
 import '../../services/pembelian_service.dart';
 
 class TambahBarangPage extends StatefulWidget {
-  const TambahBarangPage({super.key});
+  final Map<String, dynamic>? userData;
+
+  const TambahBarangPage({super.key, this.userData});
 
   @override
   State<TambahBarangPage> createState() => _TambahBarangPageState();
@@ -96,10 +98,14 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
       // 3. JIKA ADA STOK AWAL (> 0) DAN HARGA BELI (> 0), OTOMATIS CATAT PENGELUARAN KE DATABASE!
       if (stockQty > 0 && buyPrice > 0) {
         final totalExpense = buyPrice * stockQty;
+        final buyer = (widget.userData?['nama_lengkap'] ??
+                widget.userData?['name'] ??
+                'Penanggung Jawab')
+            .toString();
         final newPembelian = PembelianRecord(
           code: PembelianService().generateBeliCode(),
           dateTime: DateTime.now(),
-          buyerName: 'Sugeng Yulianto',
+          buyerName: buyer,
           supplier: supplierName,
           items: [
             RestockItemModel(

@@ -58,6 +58,21 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
     return role == 'superadmin';
   }
 
+  String get _currentUserName {
+    return (widget.userData?['nama_lengkap'] ??
+            widget.userData?['name'] ??
+            widget.userData?['nama'] ??
+            '')
+        .toString()
+        .trim();
+  }
+
+  bool _isServedByCurrentUser(String recordedName) {
+    final current = _currentUserName.toLowerCase();
+    if (current.isEmpty) return false;
+    return recordedName.trim().toLowerCase() == current;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -287,13 +302,25 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
       }
     }
 
-    // POV ADMIN / KASIR: Hanya tampilkan keuangan Masuk & Keluar murni dari Firebase (tanpa data dummy)
+    // POV ADMIN / KASIR: Hanya tampilkan keuangan Masuk & Keluar sesuai admin yang melayani transaksi tersebut (100% Firebase)
     if (!_isSuperAdmin) {
+      final adminFilteredTrx = filteredTrx
+          .where((t) => _isServedByCurrentUser(t.kasirName))
+          .toList();
+      final adminFilteredPembelian = filteredPembelian
+          .where((p) => _isServedByCurrentUser(p.buyerName))
+          .toList();
+      final int adminTotalUangKeluar =
+          adminFilteredPembelian.fold(0, (sum, p) => sum + p.totalAmount);
+      final bool hasAnyAdminData =
+          validTrx.any((t) => _isServedByCurrentUser(t.kasirName)) ||
+          allPembelian.any((p) => _isServedByCurrentUser(p.buyerName));
+
       return _buildAdminCashFlowView(
-        filteredTrx: filteredTrx,
-        filteredPembelian: filteredPembelian,
-        totalUangKeluar: totalPengeluaranBeli,
-        hasAnyData: hasAnyData,
+        filteredTrx: adminFilteredTrx,
+        filteredPembelian: adminFilteredPembelian,
+        totalUangKeluar: adminTotalUangKeluar,
+        hasAnyData: hasAnyAdminData,
       );
     }
 
@@ -479,11 +506,11 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    const Text(
                       'Laporan Arus Kas',
                       style: TextStyle(
                         color: textWhite,
@@ -492,10 +519,12 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                         letterSpacing: -0.3,
                       ),
                     ),
-                    SizedBox(height: 3),
+                    const SizedBox(height: 3),
                     Text(
-                      'Keuangan Masuk & Keluar Bengkel',
-                      style: TextStyle(
+                      _currentUserName.isNotEmpty
+                          ? 'Kasir / Admin: $_currentUserName'
+                          : 'Keuangan Masuk & Keluar Bengkel',
+                      style: const TextStyle(
                         color: textMuted,
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
@@ -675,16 +704,23 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 onPressed: () {
                   final validAllTrx = TransaksiService()
                       .transactions
-                      .where((t) => t.status.toLowerCase() != 'batal')
+                      .where((t) =>
+                          t.status.toLowerCase() != 'batal' &&
+                          _isServedByCurrentUser(t.kasirName))
+                      .toList();
+                  final adminAllPembelian = PembelianService()
+                      .pembelianList
+                      .where((p) => _isServedByCurrentUser(p.buyerName))
                       .toList();
                   LaporanPdfService.showDownloadPdfDialog(
                     context: context,
                     allTransactions: validAllTrx,
                     allBarang: BarangService().barangs,
-                    allPembelian: PembelianService().pembelianList,
+                    allPembelian: adminAllPembelian,
                     initialStartDate: _startDate,
                     initialEndDate: _endDate,
                     isAdminCashFlowOnly: true,
+                    adminName: _currentUserName,
                   );
                 },
                 icon: const Icon(Icons.arrow_downward_rounded, size: 16),

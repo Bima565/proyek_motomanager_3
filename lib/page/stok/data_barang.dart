@@ -202,7 +202,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
     final result = await Navigator.push<BarangModel>(
       context,
       MaterialPageRoute(
-        builder: (context) => const TambahBarangPage(),
+        builder: (context) => TambahBarangPage(userData: widget.userData),
       ),
     );
 
@@ -922,10 +922,14 @@ class _DataBarangPageState extends State<DataBarangPage> {
 
                         // Jika ada penambahan stok beli, otomatis catat transaksi pengeluaran
                         if (tambahQty > 0 && buy > 0) {
+                          final buyer = (widget.userData?['nama_lengkap'] ??
+                                  widget.userData?['name'] ??
+                                  'Penanggung Jawab')
+                              .toString();
                           final newPembelian = PembelianRecord(
                             code: PembelianService().generateBeliCode(),
                             dateTime: DateTime.now(),
-                            buyerName: 'Sugeng Yulianto',
+                            buyerName: buyer,
                             supplier: 'Toko Sumber Jaya',
                             items: [
                               RestockItemModel(

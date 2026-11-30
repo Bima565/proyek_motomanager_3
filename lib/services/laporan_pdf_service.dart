@@ -85,6 +85,7 @@ class LaporanPdfService {
     DateTime? initialStartDate,
     DateTime? initialEndDate,
     bool isAdminCashFlowOnly = false,
+    String? adminName,
   }) async {
     final now = DateTime.now();
     DateTime tempStart = initialStartDate ?? DateTime(now.year, now.month, 1);
@@ -394,6 +395,7 @@ class LaporanPdfService {
         allBarang: allBarang,
         allPembelian: allPembelian,
         isAdminCashFlowOnly: isAdminCashFlowOnly,
+        adminName: adminName,
       );
     }
   }
@@ -493,6 +495,7 @@ class LaporanPdfService {
     required List<BarangModel> allBarang,
     required List<PembelianRecord> allPembelian,
     bool isAdminCashFlowOnly = false,
+    String? adminName,
   }) async {
     final bool isSameDay = startDate.year == endDate.year &&
         startDate.month == endDate.month &&
@@ -667,7 +670,9 @@ class LaporanPdfService {
                         style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
                       ),
                       pw.Text(
-                        'Laporan Arus Kas (Uang Masuk & Uang Keluar)',
+                        (adminName != null && adminName.trim().isNotEmpty)
+                            ? 'Laporan Arus Kas • Kasir/Admin: ${adminName.trim()}'
+                            : 'Laporan Arus Kas (Uang Masuk & Uang Keluar)',
                         style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
                       ),
                     ],
@@ -779,7 +784,12 @@ class LaporanPdfService {
                         width: 120,
                         decoration: const pw.BoxDecoration(border: pw.Border(top: pw.BorderSide(color: PdfColors.grey600, width: 0.8))),
                         child: pw.Center(
-                          child: pw.Text('Admin / Kasir', style: pw.TextStyle(fontSize: 8.5, fontWeight: pw.FontWeight.bold)),
+                          child: pw.Text(
+                            (adminName != null && adminName.trim().isNotEmpty)
+                                ? adminName.trim()
+                                : 'Admin / Kasir',
+                            style: pw.TextStyle(fontSize: 8.5, fontWeight: pw.FontWeight.bold),
+                          ),
                         ),
                       ),
                     ],
