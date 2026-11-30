@@ -84,6 +84,7 @@ class LaporanPdfService {
     required List<PembelianRecord> allPembelian,
     DateTime? initialStartDate,
     DateTime? initialEndDate,
+    bool isAdminCashFlowOnly = false,
   }) async {
     final now = DateTime.now();
     DateTime tempStart = initialStartDate ?? DateTime(now.year, now.month, 1);
@@ -392,6 +393,7 @@ class LaporanPdfService {
         allTransactions: allTransactions,
         allBarang: allBarang,
         allPembelian: allPembelian,
+        isAdminCashFlowOnly: isAdminCashFlowOnly,
       );
     }
   }
@@ -490,6 +492,7 @@ class LaporanPdfService {
     required List<TransaksiPenjualanModel> allTransactions,
     required List<BarangModel> allBarang,
     required List<PembelianRecord> allPembelian,
+    bool isAdminCashFlowOnly = false,
   }) async {
     final bool isSameDay = startDate.year == endDate.year &&
         startDate.month == endDate.month &&
@@ -595,15 +598,205 @@ class LaporanPdfService {
     // Hitung pengeluaran pembelian stok di periode terpilih
     int totalPengeluaranBeli = 0;
     int countBeli = 0;
+    final List<PembelianRecord> periodPembelian = [];
     for (final p in allPembelian) {
       if (p.status.toUpperCase() != 'BATAL') {
         if (!p.dateTime.isBefore(startWindow) && !p.dateTime.isAfter(endWindow)) {
           totalPengeluaranBeli += p.totalAmount;
           countBeli++;
+          periodPembelian.add(p);
         }
       }
     }
     final int pendapatanBersih = math.max(0, labaBersih - totalPengeluaranBeli);
+    final int totalUangMasuk = periodTrx.fold(0, (sum, t) => sum + t.totalBayar);
+
+    // Jika POV Admin: buat PDF khusus Arus Kas (Hanya Uang Masuk & Uang Keluar)
+    if (isAdminCashFlowOnly) {
+      final List<Map<String, dynamic>> adminEntries = [];
+      for (final t in periodTrx) {
+        final cust = t.customerName.trim().isNotEmpty ? t.customerName.trim() : 'Pelanggan Umum';
+        adminEntries.add({
+          'isMasuk': true,
+          'dateTime': t.dateTime,
+          'code': t.code,
+          'time': t.timeFormatted,
+          'party': cust,
+          'detail': '${t.paymentMethod} • ${t.summaryServices}',
+          'amount': t.totalBayar,
+        });
+      }
+      for (final p in periodPembelian) {
+        final supp = p.supplier.trim().isNotEmpty ? p.supplier.trim() : 'Supplier Sparepart';
+        adminEntries.add({
+          'isMasuk': false,
+          'dateTime': p.dateTime,
+          'code': p.code,
+          'time': p.timeFormatted,
+          'party': supp,
+          'detail': 'Beli Stok (${p.totalQuantity} pcs) • ${p.summaryItems}',
+          'amount': p.totalAmount,
+        });
+      }
+      adminEntries.sort((a, b) => (b['dateTime'] as DateTime).compareTo(a['dateTime'] as DateTime));
+
+      final adminDoc = pw.Document();
+      adminDoc.addPage(
+        pw.MultiPage(
+          pageFormat: PdfPageFormat.a4,
+          margin: const pw.EdgeInsets.all(32),
+          build: (pw.Context context) {
+            return [
+              pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text(
+                        'MOTOMANAGE',
+                        style: pw.TextStyle(
+                          fontSize: 22,
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColors.red800,
+                        ),
+                      ),
+                      pw.Text(
+                        'Bengkel & Toko Sparepart Motor',
+                        style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
+                      ),
+                      pw.Text(
+                        'Laporan Arus Kas (Uang Masuk & Uang Keluar)',
+                        style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
+                      ),
+                    ],
+                  ),
+                  pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.end,
+                    children: [
+                      pw.Container(
+                        padding: const pw.EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: pw.BoxDecoration(
+                          color: PdfColors.grey200,
+                          borderRadius: pw.BorderRadius.circular(4),
+                        ),
+                        child: pw.Text(
+                          periodeBadge,
+                          style: pw.TextStyle(
+                            fontSize: 10,
+                            fontWeight: pw.FontWeight.bold,
+                            color: PdfColors.blueGrey900,
+                          ),
+                        ),
+                      ),
+                      pw.SizedBox(height: 4),
+                      pw.Text(
+                        'Dicetak: ${DateTime.now().day}/${DateTime.now().month}/${DateTime.now().year} • ${DateTime.now().hour.toString().padLeft(2, '0')}:${DateTime.now().minute.toString().padLeft(2, '0')} WIB',
+                        style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey600),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              pw.Divider(thickness: 1.5, color: PdfColors.grey400),
+              pw.SizedBox(height: 10),
+
+              pw.Text(
+                '1. RINGKASAN ARUS KAS (MASUK & KELUAR)',
+                style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold, color: PdfColors.blueGrey900),
+              ),
+              pw.SizedBox(height: 6),
+              pw.Row(
+                children: [
+                  _buildPdfKpiCard('UANG MASUK', formatRupiah(totalUangMasuk), '${periodTrx.length} Transaksi Penjualan', PdfColors.green800),
+                  pw.SizedBox(width: 10),
+                  _buildPdfKpiCard('UANG KELUAR', formatRupiah(totalPengeluaranBeli), '$countBeli Pembelian Stok', PdfColors.red800),
+                ],
+              ),
+              pw.SizedBox(height: 16),
+
+              pw.Text(
+                '2. RINCIAN TRANSAKSI MASUK & KELUAR $periodeTabel',
+                style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold, color: PdfColors.blueGrey900),
+              ),
+              pw.SizedBox(height: 6),
+
+              if (adminEntries.isEmpty)
+                pw.Container(
+                  padding: const pw.EdgeInsets.all(16),
+                  alignment: pw.Alignment.center,
+                  decoration: pw.BoxDecoration(
+                    color: PdfColors.grey100,
+                    borderRadius: pw.BorderRadius.circular(6),
+                  ),
+                  child: pw.Text(
+                    'Tidak ada catatan uang masuk atau keluar pada periode $periodeBadge.',
+                    style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
+                  ),
+                )
+              else
+                pw.TableHelper.fromTextArray(
+                  border: pw.TableBorder.all(color: PdfColors.grey300, width: 0.5),
+                  headerStyle: pw.TextStyle(fontSize: 8.5, fontWeight: pw.FontWeight.bold, color: PdfColors.white),
+                  headerDecoration: const pw.BoxDecoration(color: PdfColors.blueGrey800),
+                  cellStyle: const pw.TextStyle(fontSize: 8),
+                  cellPadding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  headers: ['No', 'Jenis', 'Kode', 'Tanggal & Waktu', 'Pelanggan / Supplier', 'Keterangan', 'Nominal'],
+                  data: List.generate(adminEntries.length, (i) {
+                    final e = adminEntries[i];
+                    final bool isMasuk = e['isMasuk'] as bool;
+                    return [
+                      '${i + 1}',
+                      isMasuk ? 'MASUK' : 'KELUAR',
+                      e['code'] as String,
+                      e['time'] as String,
+                      e['party'] as String,
+                      e['detail'] as String,
+                      '${isMasuk ? '+' : '-'} ${formatRupiah(e['amount'] as int)}',
+                    ];
+                  }),
+                ),
+
+              pw.SizedBox(height: 24),
+              pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                children: [
+                  pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text('Catatan:', style: pw.TextStyle(fontSize: 8.5, fontWeight: pw.FontWeight.bold)),
+                      pw.Text('• Laporan arus kas dihasilkan otomatis oleh Sistem Bengkel MotoManage.', style: const pw.TextStyle(fontSize: 7.5, color: PdfColors.grey700)),
+                      pw.Text('• Seluruh nominal bersumber langsung dari database Cloud Firestore.', style: const pw.TextStyle(fontSize: 7.5, color: PdfColors.grey700)),
+                    ],
+                  ),
+                  pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.center,
+                    children: [
+                      pw.Text('Dibuat Oleh,', style: const pw.TextStyle(fontSize: 9)),
+                      pw.SizedBox(height: 36),
+                      pw.Container(
+                        width: 120,
+                        decoration: const pw.BoxDecoration(border: pw.Border(top: pw.BorderSide(color: PdfColors.grey600, width: 0.8))),
+                        child: pw.Center(
+                          child: pw.Text('Admin / Kasir', style: pw.TextStyle(fontSize: 8.5, fontWeight: pw.FontWeight.bold)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ];
+          },
+        ),
+      );
+
+      await Printing.layoutPdf(
+        onLayout: (PdfPageFormat format) async => adminDoc.save(),
+        name: 'Arus_Kas_$pdfFileName',
+      );
+      return;
+    }
 
     final double marginKotor = totalOmzet > 0 ? (labaKotor / totalOmzet * 100) : 0.0;
     final double marginBersih = totalOmzet > 0 ? (pendapatanBersih / totalOmzet * 100) : 0.0;

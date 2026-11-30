@@ -664,6 +664,50 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
               ),
             ],
           ),
+          const SizedBox(height: 16),
+
+          // Tombol Unduh PDF untuk POV Admin (Hanya Arus Kas Masuk & Keluar)
+          Center(
+            child: SizedBox(
+              width: 185,
+              height: 40,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  final validAllTrx = TransaksiService()
+                      .transactions
+                      .where((t) => t.status.toLowerCase() != 'batal')
+                      .toList();
+                  LaporanPdfService.showDownloadPdfDialog(
+                    context: context,
+                    allTransactions: validAllTrx,
+                    allBarang: BarangService().barangs,
+                    allPembelian: PembelianService().pembelianList,
+                    initialStartDate: _startDate,
+                    initialEndDate: _endDate,
+                    isAdminCashFlowOnly: true,
+                  );
+                },
+                icon: const Icon(Icons.arrow_downward_rounded, size: 16),
+                label: const Text(
+                  'Unduh PDF',
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.2,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: accentRed,
+                  foregroundColor: textWhite,
+                  elevation: 4,
+                  shadowColor: accentRed.withValues(alpha: 0.4),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+              ),
+            ),
+          ),
           const SizedBox(height: 20),
 
           // 4. Filter & Daftar Riwayat Uang Masuk / Keluar dari Firebase
