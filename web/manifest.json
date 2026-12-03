@@ -1,11 +1,11 @@
 {
-    "name": "proyek_motomanager_3",
-    "short_name": "proyek_motomanager_3",
+    "name": "MotoManage",
+    "short_name": "MotoManage",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0F1015",
+    "theme_color": "#FF2A35",
+    "description": "Aplikasi manajemen bengkel: transaksi, stok barang dan jasa, serta laporan pendapatan.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

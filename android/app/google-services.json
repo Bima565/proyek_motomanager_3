@@ -49,6 +49,59 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:596413030925:android:bd62869ffd7dbf682aeb44",
+        "android_client_info": {
+          "package_name": "com.motomanage.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "596413030925-8i69eb7r2k1jo5sa6l2j0038ik9bl18f.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.motomanage.app",
+            "certificate_hash": "27e2e71198d7c76f34561bfe1dd60a3d498a39f2"
+          }
+        },
+        {
+          "client_id": "596413030925-8oa73hfhn9lbg33icvggucan2tre936f.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.motomanage.app",
+            "certificate_hash": "e461e87ec4307c5fd91f93916ea676ee964e5eb6"
+          }
+        },
+        {
+          "client_id": "596413030925-hi10a42rsgruumv9r524lih8lpojbpfg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.motomanage.app",
+            "certificate_hash": "9a4adfdc8d4e8b70b93c0107fd88735858ffef68"
+          }
+        },
+        {
+          "client_id": "596413030925-2g8q20qtp7r15i3p0qvokec2rorfi6su.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXYm6bPIM1vQ5aCj2jlMu__vmoOZSQRP0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "596413030925-2g8q20qtp7r15i3p0qvokec2rorfi6su.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

@@ -1,0 +1,6 @@
+# Salin file ini menjadi android/key.properties lalu isi dengan data keystore rilis.
+# key.properties dan file keystore TIDAK boleh ikut ter-commit (sudah di-ignore .gitignore).
+storePassword=ISI_STORE_PASSWORD
+keyPassword=ISI_KEY_PASSWORD
+keyAlias=upload
+storeFile=upload-keystore.jks

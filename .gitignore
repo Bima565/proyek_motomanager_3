@@ -88,7 +88,7 @@ gradle_*.txt
 *.dex
 
 # ---------------------------------------------------------------------
-# 6. IDEs & Editors (VS Code, IntelliJ, Android Studio)
+# 6. IDEs, Editors & AI Tooling
 # ---------------------------------------------------------------------
 # VS Code
 .vscode/
@@ -98,6 +98,14 @@ gradle_*.txt
 *.ipr
 *.iws
 .idea/
+
+# AI coding tool state (may contain local paths and prompts)
+.claude/
+.commandcode/
+
+# Kotlin/Gradle build caches
+.kotlin/
+android/.kotlin/
 
 # ---------------------------------------------------------------------
 # 7. Miscellaneous & Temporary Files
@@ -116,3 +124,7 @@ gradle_*.txt
 .svn/
 .swiftpm/
 migrate_working_dir/
+
+# Python / tooling bytecode
+__pycache__/
+*.pyo

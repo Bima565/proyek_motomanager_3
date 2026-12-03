@@ -1,4 +1,4 @@
-package com.example.proyek_motomanager_3
+package com.motomanage.app
 
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.android.RenderMode

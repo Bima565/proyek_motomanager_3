@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../components/create_password_dialog.dart';
 import '../components/moto_bottom_nav.dart';
 import '../hooks/firebase_auth.dart';
@@ -34,6 +35,9 @@ class _ProfilPageState extends State<ProfilPage> {
   static const Color textWhite = Color(0xFFFFFFFF);
   static const Color textMuted = Color(0xFF9CA3AF);
   static const Color textDim = Color(0xFF6B7280);
+
+  static const String privacyPolicyUrl =
+      'https://motomanagekel3.web.app/privacy-policy.html';
 
   String? _customUsername;
   Map<String, dynamic>? _liveUserData;
@@ -398,6 +402,75 @@ class _ProfilPageState extends State<ProfilPage> {
     );
   }
 
+  Future<void> _openPrivacyPolicy() async {
+    final uri = Uri.parse(privacyPolicyUrl);
+    try {
+      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!opened) throw Exception('Tidak dapat membuka tautan');
+    } catch (e) {
+      if (!mounted) return;
+      PopupNotifikasi.error(context, 'Gagal membuka Kebijakan Privasi: $e');
+    }
+  }
+
+  void _handleDeleteAccount(String email) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: cardBg,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: cardBorder),
+        ),
+        title: const Text('Hapus Akun Permanen',
+            style: TextStyle(
+                color: textWhite, fontWeight: FontWeight.bold, fontSize: 16)),
+        content: const Text(
+          'Seluruh data akun dan data bengkel pada database akan dihapus permanen '
+          'dan tidak dapat dikembalikan. Lanjutkan?',
+          style: TextStyle(color: Colors.white, fontSize: 13.5),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: accentRed,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            ),
+            onPressed: () async {
+              final navigator = Navigator.of(context);
+              final messenger = ScaffoldMessenger.of(context);
+              Navigator.pop(ctx);
+              try {
+                await _authService.deleteCurrentAccount();
+                navigator.pushAndRemoveUntil(
+                  MaterialPageRoute(
+                    builder: (context) => LoginPage(initialEmail: email),
+                  ),
+                  (route) => false,
+                );
+                messenger.showSnackBar(
+                  const SnackBar(
+                    backgroundColor: Color(0xFF143322),
+                    content: Text('Akun Anda berhasil dihapus permanen.'),
+                  ),
+                );
+              } catch (e) {
+                if (!mounted) return;
+                PopupNotifikasi.error(context, 'Gagal menghapus akun: $e');
+              }
+            },
+            child: const Text('Hapus Akun',
+                style: TextStyle(color: textWhite)),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final currentUser = _authService.currentUser;
@@ -498,7 +571,19 @@ class _ProfilPageState extends State<ProfilPage> {
               _buildBackupCard(),
               const SizedBox(height: 24),
 
-              // 5. Tombol Keluar Akun
+              // 5. Kebijakan Privasi & Hapus Akun
+              _buildActionMenuItem(
+                title: 'Kebijakan Privasi',
+                onTap: _openPrivacyPolicy,
+              ),
+              const SizedBox(height: 10),
+              _buildActionMenuItem(
+                title: 'Hapus Akun Permanen',
+                onTap: () => _handleDeleteAccount(email),
+              ),
+              const SizedBox(height: 24),
+
+              // 6. Tombol Keluar Akun
               _buildLogoutButton(() => _handleLogout(email)),
             ],
           ),

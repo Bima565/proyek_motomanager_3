@@ -650,6 +650,42 @@ class AuthService {
         : 'Status sandi diperbarui & link reset telah dikirim ke $cleanEmail.';
   }
 
+  /// 9b. HAPUS AKUN SENDIRI (syarat Google Play: penghapusan akun in-app)
+  Future<void> deleteCurrentAccount() async {
+    final user = _auth.currentUser;
+    if (user == null) {
+      throw Exception('Pengguna tidak sedang login');
+    }
+
+    final uid = user.uid;
+    final email = user.email?.trim().toLowerCase();
+
+    await _firestore.collection('user').doc(uid).delete();
+
+    if (email != null && email.isNotEmpty) {
+      final querySnapshot = await _firestore
+          .collection('user')
+          .where('email', isEqualTo: email)
+          .get();
+      for (final doc in querySnapshot.docs) {
+        await doc.reference.delete();
+      }
+    }
+
+    try {
+      await user.delete();
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'requires-recent-login') {
+        throw Exception(
+          'Sesi sudah lama. Silakan keluar lalu masuk kembali sebelum menghapus akun.',
+        );
+      }
+      rethrow;
+    }
+
+    await signOut();
+  }
+
   /// 10. LOGOUT
   Future<void> signOut() async {
     try {
