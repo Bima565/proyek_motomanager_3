@@ -20,16 +20,19 @@ MotoManage provides a motorcycle record and management system with integrated ac
 
 ## Privacy Policy
 
-The public privacy policy is served from `web/privacy-policy.html` and is expected at
-`https://motomanagekel3.web.app/privacy-policy.html`. Deploy it with:
+Live at **https://motomanagekel3.web.app/privacy-policy.html** (Firebase Hosting, status 200).
+Sumbernya `web/privacy-policy.html`. Untuk memperbarui:
 
 ```bash
-flutter build web --release
-npx firebase-tools deploy --only hosting
+flutter build web --release --dart-define-from-file=.env
+npx firebase-tools deploy --only hosting --project motomanagekel3
 ```
 
-If the policy is hosted elsewhere, update `privacyPolicyUrl` in `lib/page/profil.dart` and the
-Play Console listing to match.
+`firebase.json` menunjuk `public: build/web`, dan `.firebaserc` sudah mengunci project
+`motomanagekel3`, jadi `--project` sebenarnya opsional.
+
+Use that exact URL in Play Console → App content → Privacy policy. If the policy ever moves,
+update `privacyPolicyUrl` in `lib/page/profil.dart` and the Play Console listing together.
 
 Users can delete their own account and data in-app from **Profil → Hapus Akun Permanen**.
 

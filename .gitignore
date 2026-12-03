@@ -32,6 +32,8 @@ pnpm-debug.log*
 firebase-debug.log*
 firestore-debug.log*
 ui-debug.log*
+# Cache deploy Firebase CLI (lokal per mesin)
+.firebase/
 *.env
 .env*
 !.env.example
