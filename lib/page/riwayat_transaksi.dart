@@ -9,6 +9,7 @@ import 'transaksi/kasir_transaksi.dart';
 import 'transaksi/nota_pembayaran.dart';
 import 'transaksi/pengadaan_restock.dart';
 
+import '../components/popup_notifkasi.dart';
 // Alias backward compatibility jika ada file lain yang mengacu pada TransaksiRecord
 class TransaksiRecord {
   final String code;
@@ -559,15 +560,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
               Navigator.pop(context); // Tutup bottom sheet
               await PembelianService().deletePembelian(item);
               if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    backgroundColor: const Color(0xFF143322),
-                    content: Text(
-                      'Transaksi ${item.code} dihapus & stok barang berhasil di-rollback!',
-                      style: const TextStyle(color: Colors.white),
-                    ),
-                  ),
-                );
+                PopupNotifikasi.success(context, 'Transaksi ${item.code} dihapus & stok barang berhasil di-rollback!');
               }
             },
             child: const Text(

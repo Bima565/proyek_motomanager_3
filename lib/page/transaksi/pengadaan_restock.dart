@@ -5,6 +5,7 @@ import '../../components/rupiah_formatter.dart';
 import '../../services/pembelian_service.dart';
 import '../../services/barang_service.dart';
 
+import '../../components/popup_notifkasi.dart';
 export '../../services/pembelian_service.dart' show RestockItemModel, PembelianRecord;
 
 /// Screen 14 - (FR10) Pengadaan & Restock Barang
@@ -405,13 +406,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
       _currentQty = 1;
     });
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        backgroundColor: const Color(0xFF143322),
-        duration: const Duration(seconds: 1),
-        content: Text('Barang "$name" ($category) masuk ke daftar pasokan!'),
-      ),
-    );
+    PopupNotifikasi.success(context, 'Barang "$name" ($category) masuk ke daftar pasokan!');
   }
 
   // Dialog Edit Item di Daftar Pasokan
@@ -587,14 +582,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
     await PembelianService().savePembelian(newPembelian);
 
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          backgroundColor: const Color(0xFF143322),
-          content: Text(
-            'Pembelian ${newPembelian.code} dari "$tokoName" berhasil disimpan! Stok & harga barang otomatis masuk ke master data.',
-          ),
-        ),
-      );
+      PopupNotifikasi.success(context, 'Pembelian ${newPembelian.code} dari "$tokoName" berhasil disimpan! Stok & harga barang otomatis masuk ke master data.');
       Navigator.pop(context, newPembelian);
     }
   }

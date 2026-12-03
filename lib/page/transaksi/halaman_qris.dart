@@ -4,6 +4,7 @@ import '../../components/rupiah_formatter.dart';
 import '../../services/transaksi_service.dart';
 import 'nota_pembayaran.dart';
 
+import '../../components/popup_notifkasi.dart';
 /// Halaman Pembayaran QRIS MotoManage
 /// Menampilkan QR code statis bengkel dari assets/qrris/qris_pembayaran.jpg
 /// dengan verifikasi/konfirmasi sebelum lanjut ke Nota Pembayaran.
@@ -149,15 +150,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          backgroundColor: const Color(0xFF143322),
-          content: Text(
-            'Pembayaran QRIS ${widget.transaksi.code} berhasil diverifikasi!',
-            style: const TextStyle(color: textWhite),
-          ),
-        ),
-      );
+      PopupNotifikasi.success(context, 'Pembayaran QRIS ${widget.transaksi.code} berhasil diverifikasi!');
 
       // 2. Langsung menuju halaman Nota Pembayaran
       Navigator.pushReplacement(
@@ -172,12 +165,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _isProcessing = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          backgroundColor: const Color(0xFF3B1517),
-          content: Text('Gagal memproses transaksi: $e'),
-        ),
-      );
+      PopupNotifikasi.error(context, 'Gagal memproses transaksi: $e');
     }
   }
 

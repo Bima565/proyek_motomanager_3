@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../components/back_button_circle.dart';
 import '../../services/jasa_service.dart';
 
+import '../../components/popup_notifkasi.dart';
 class TambahJasaPage extends StatefulWidget {
   const TambahJasaPage({super.key});
 
@@ -82,12 +83,7 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
       } catch (e) {
         if (!mounted) return;
         setState(() => _isLoading = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: const Color(0xFF3B1517),
-            content: Text('Gagal menyimpan ke database: $e'),
-          ),
-        );
+        PopupNotifikasi.error(context, 'Gagal menyimpan ke database: $e');
       }
     }
   }

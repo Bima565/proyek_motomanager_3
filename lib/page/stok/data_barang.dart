@@ -7,6 +7,7 @@ import '../../services/pembelian_service.dart';
 import '../beranda.dart';
 import 'tambah_barang.dart';
 
+import '../../components/popup_notifkasi.dart';
 export '../../services/barang_service.dart' show BarangModel;
 
 /// Screen Data Barang & Stok (FR05)
@@ -101,12 +102,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                 if (!catStillExists && _selectedCategory.toLowerCase() == itemCat.toLowerCase()) {
                   setState(() => _selectedCategory = 'Semua');
                 }
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    backgroundColor: const Color(0xFF3B1517),
-                    content: Text('Barang "${item.name}" berhasil dihapus'),
-                  ),
-                );
+                PopupNotifikasi.success(context, 'Barang "${item.name}" berhasil dihapus');
               }
             },
             child: const Text(
@@ -177,12 +173,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                 if (_selectedCategory.toLowerCase() == category.toLowerCase()) {
                   setState(() => _selectedCategory = 'Semua');
                 }
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    backgroundColor: const Color(0xFF143322),
-                    content: Text('Kategori "$category" berhasil dihapus dari Firebase'),
-                  ),
-                );
+                PopupNotifikasi.success(context, 'Kategori "$category" berhasil dihapus dari Firebase');
               }
             },
             child: const Text(
@@ -207,12 +198,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
     );
 
     if (result != null && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          backgroundColor: const Color(0xFF143322),
-          content: Text('Barang "${result.name}" berhasil disimpan ke Firestore!'),
-        ),
-      );
+      PopupNotifikasi.success(context, 'Barang "${result.name}" berhasil disimpan ke Firestore!');
     }
   }
 
@@ -950,16 +936,9 @@ class _DataBarangPageState extends State<DataBarangPage> {
                         }
 
                         if (mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              backgroundColor: const Color(0xFF143322),
-                              content: Text(
-                                tambahQty > 0
+                          PopupNotifikasi.success(context, tambahQty > 0
                                     ? 'Barang "$n" diperbarui (+stok $tambahQty Pcs dicatat ke Pengeluaran)!'
-                                    : 'Barang "$n" berhasil diperbarui!',
-                              ),
-                            ),
-                          );
+                                    : 'Barang "$n" berhasil diperbarui!');
                         }
                       },
                       child: const Text('Simpan Perubahan', style: TextStyle(color: textWhite, fontSize: 12.5, fontWeight: FontWeight.bold)),

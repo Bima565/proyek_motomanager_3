@@ -5,6 +5,7 @@ import '../hooks/firebase_auth.dart';
 import 'profil/dasboard.dart';
 import 'login.dart';
 
+import '../components/popup_notifkasi.dart';
 class ProfilPage extends StatefulWidget {
   final Map<String, dynamic>? userData;
   final Function(int)? onNavigateTab;
@@ -203,12 +204,7 @@ class _ProfilPageState extends State<ProfilPage> {
                       } catch (e) {
                         setDialogState(() => isLoading = false);
                         if (mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              backgroundColor: const Color(0xFF3B1517),
-                              content: Text('Gagal memperbarui email: $e'),
-                            ),
-                          );
+                          PopupNotifikasi.error(context, 'Gagal memperbarui email: $e');
                         }
                       }
                     },
@@ -339,12 +335,7 @@ class _ProfilPageState extends State<ProfilPage> {
                       } catch (e) {
                         setDialogState(() => isLoading = false);
                         if (mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              backgroundColor: const Color(0xFF3B1517),
-                              content: Text('Gagal menyimpan profil: $e'),
-                            ),
-                          );
+                          PopupNotifikasi.error(context, 'Gagal menyimpan profil: $e');
                         }
                       }
                     },

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../api/email_service.dart';
 
+import '../components/popup_notifkasi.dart';
 class PasswordForgetDialog extends StatefulWidget {
   final String? initialEmail;
 
@@ -178,20 +179,17 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
         });
 
         // Notifikasi status pengiriman
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: sendResult.success
-                ? const Color(0xFF143322)
-                : const Color(0xFF3B1517),
-            duration: const Duration(seconds: 8),
-            content: Text(
-              sendResult.success
-                  ? 'Kode 5-digit terkirim ke $email! Cek inbox/spam.'
-                  : 'Gagal kirim: ${sendResult.message}\n(Kode testing: $code)',
-              style: const TextStyle(color: textWhite),
-            ),
-          ),
-        );
+        if (sendResult.success) {
+          PopupNotifikasi.success(
+            context,
+            'Kode 5-digit terkirim ke $email! Cek inbox/spam.',
+          );
+        } else {
+          PopupNotifikasi.error(
+            context,
+            'Gagal kirim: ${sendResult.message}\n(Kode testing: $code)',
+          );
+        }
       }
     } catch (e) {
       if (mounted) {

@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../components/create_password_dialog.dart';
 import '../components/password_forget.dart';
+import '../components/popup_notifkasi.dart';
 import '../hooks/firebase_auth.dart';
 import 'beranda.dart';
 
@@ -70,30 +71,9 @@ class _LoginPageState extends State<LoginPage> {
         final nama = userData?['nama_lengkap'] ?? _emailController.text;
         final role = userData?['role'] ?? 'Pengguna';
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: const Color(0xFF143322),
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: Color(0xFF22C55E), width: 1),
-            ),
-            content: Row(
-              children: [
-                const Icon(Icons.check_circle_outline, color: Color(0xFF22C55E)),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    'Berhasil masuk sebagai $nama ($role)',
-                    style: const TextStyle(
-                      color: textWhite,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+        PopupNotifikasi.success(
+          context,
+          'Berhasil masuk sebagai $nama ($role)',
         );
 
         // Pindah ke halaman Beranda (FR02)
@@ -118,44 +98,10 @@ class _LoginPageState extends State<LoginPage> {
           errorMessage = 'Terlalu banyak percobaan gagal. Silakan coba nanti.';
         }
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: const Color(0xFF3B1517),
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: accentRed, width: 1),
-            ),
-            content: Row(
-              children: [
-                const Icon(Icons.error_outline_rounded, color: accentRed),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    errorMessage,
-                    style: const TextStyle(color: textWhite),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
+        PopupNotifikasi.error(context, errorMessage);
       } catch (e) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: const Color(0xFF3B1517),
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: accentRed, width: 1),
-            ),
-            content: Text(
-              'Gagal masuk: $e',
-              style: const TextStyle(color: textWhite),
-            ),
-          ),
-        );
+        PopupNotifikasi.error(context, 'Gagal masuk: $e');
       } finally {
         if (mounted) setState(() => _isLoading = false);
       }
@@ -165,28 +111,7 @@ class _LoginPageState extends State<LoginPage> {
   void _handleRegister() async {
     if (_formKey.currentState!.validate()) {
       if (_passwordController.text != _confirmPasswordController.text) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: const Color(0xFF3B1517),
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: accentRed, width: 1),
-            ),
-            content: const Row(
-              children: [
-                Icon(Icons.error_outline_rounded, color: accentRed),
-                SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    'Konfirmasi kata sandi tidak cocok.',
-                    style: TextStyle(color: textWhite),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
+        PopupNotifikasi.error(context, 'Konfirmasi kata sandi tidak cocok.');
         return;
       }
 
@@ -273,20 +198,7 @@ class _LoginPageState extends State<LoginPage> {
         );
       } catch (e) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: const Color(0xFF3B1517),
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: accentRed, width: 1),
-            ),
-            content: Text(
-              'Gagal mendaftar: $e',
-              style: const TextStyle(color: textWhite),
-            ),
-          ),
-        );
+        PopupNotifikasi.error(context, 'Gagal mendaftar: $e');
       } finally {
         if (mounted) setState(() => _isLoading = false);
       }
@@ -388,20 +300,7 @@ class _LoginPageState extends State<LoginPage> {
       debugPrint('Stack: $stack');
       debugPrint('===========================');
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          backgroundColor: const Color(0xFF3B1517),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: const BorderSide(color: accentRed, width: 1),
-          ),
-          content: Text(
-            'Gagal login dengan Google: $e',
-            style: const TextStyle(color: textWhite),
-          ),
-        ),
-      );
+      PopupNotifikasi.error(context, 'Gagal login dengan Google: $e');
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }

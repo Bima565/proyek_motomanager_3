@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import '../../components/back_button_circle.dart';
+import '../../components/popup_notifkasi.dart';
 import '../../components/rupiah_formatter.dart';
 import '../../services/jasa_service.dart';
 import '../../services/barang_service.dart';
@@ -145,7 +146,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                             Icon(Icons.history_rounded, color: accentGreen, size: 22),
                             SizedBox(width: 8),
                             Text(
-                              'Riwayat Pelanggan (Firestore)',
+                              'Riwayat Pelanggan',
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 16,
@@ -234,15 +235,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                                               _customerPhone = nomor;
                                             });
                                             Navigator.pop(bottomSheetCtx);
-                                            ScaffoldMessenger.of(context).showSnackBar(
-                                              SnackBar(
-                                                backgroundColor: const Color(0xFF143322),
-                                                content: Text(
-                                                  'Data pelanggan "$nama" berhasil dimuat!',
-                                                  style: const TextStyle(color: Colors.white),
-                                                ),
-                                              ),
-                                            );
+                                            _showEditCustomerDialog();
                                           },
                                         );
                                       },
@@ -380,11 +373,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
     if (!isService) {
       final availableStock = _getItemStock(name);
       if (availableStock <= 0) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: const Color(0xFF3B1517),
-            content: Text('Stok barang "$name" habis (0 Pcs)! Tidak dapat ditambahkan.'),
-          ),
+        PopupNotifikasi.error(
+          context,
+          'Stok barang "$name" habis (0 Pcs)! Tidak dapat ditambahkan.',
         );
         return;
       }
@@ -394,11 +385,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
       );
       if (existingIndex >= 0) {
         if (_items[existingIndex].quantity + 1 > availableStock) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: const Color(0xFF3B1517),
-              content: Text('Batas stok "$name" tercapai! Stok hanya tersedia $availableStock Pcs.'),
-            ),
+          PopupNotifikasi.error(
+            context,
+            'Batas stok "$name" tercapai! Stok hanya tersedia $availableStock Pcs.',
           );
           return;
         }
@@ -602,18 +591,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                             });
 
                             Navigator.pop(ctx);
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                backgroundColor: const Color(0xFF143322),
-                                duration: const Duration(seconds: 1),
-                                content: Row(
-                                  children: [
-                                    const Icon(Icons.check_circle_rounded, color: Color(0xFF22C55E), size: 18),
-                                    const SizedBox(width: 8),
-                                    Expanded(child: Text('Jasa "${j.name}" ditambahkan ke transaksi!')),
-                                  ],
-                                ),
-                              ),
+                            PopupNotifikasi.success(
+                              context,
+                              'Jasa "${j.name}" ditambahkan ke transaksi!',
                             );
                           },
                           borderRadius: BorderRadius.circular(10),
@@ -823,11 +803,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                         return InkWell(
                           onTap: () {
                             if (isOutOfStock) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  backgroundColor: const Color(0xFF3B1517),
-                                  content: Text('Barang "${item.name}" stoknya habis (0 Pcs)! Tidak dapat dipilih.'),
-                                ),
+                              PopupNotifikasi.error(
+                                context,
+                                'Barang "${item.name}" stoknya habis (0 Pcs)! Tidak dapat dipilih.',
                               );
                               return;
                             }
@@ -842,18 +820,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                             );
 
                             Navigator.pop(ctx);
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                backgroundColor: const Color(0xFF143322),
-                                duration: const Duration(seconds: 1),
-                                content: Row(
-                                  children: [
-                                    const Icon(Icons.check_circle_rounded, color: Color(0xFF22C55E), size: 18),
-                                    const SizedBox(width: 8),
-                                    Expanded(child: Text('Barang "${item.name}" ditambahkan ke transaksi!')),
-                                  ],
-                                ),
-                              ),
+                            PopupNotifikasi.success(
+                              context,
+                              'Barang "${item.name}" ditambahkan ke transaksi!',
                             );
                           },
                           borderRadius: BorderRadius.circular(10),
@@ -963,11 +932,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
     await TransaksiService().saveTransaksi(savedTrx);
 
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        backgroundColor: const Color(0xFF142033),
-        content: Text('Transaksi $_trxCode berhasil disimpan (Belum Selesai).'),
-      ),
+    PopupNotifikasi.info(
+      context,
+      'Transaksi $_trxCode berhasil disimpan (Belum Selesai).',
     );
     Navigator.pop(context);
   }
@@ -976,22 +943,18 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
   void _handleProcessPayment() async {
     // 1. Validasi Poin 6: Data Pembeli (Nama & No. HP) wajib diisi terlebih dahulu
     if (_customerName.trim().isEmpty || _customerName.trim().toLowerCase() == 'pelanggan umum') {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Color(0xFF3B1517),
-          content: Text('Data Pembeli wajib diisi! Silakan lengkapi nama pelanggan terlebih dahulu.'),
-        ),
+      PopupNotifikasi.error(
+        context,
+        'Data Pembeli wajib diisi! Silakan lengkapi nama pelanggan terlebih dahulu.',
       );
       _showEditCustomerDialog();
       return;
     }
 
     if (_customerPhone.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Color(0xFF3B1517),
-          content: Text('Nomor WhatsApp / HP pembeli wajib diisi sebelum proses pembayaran!'),
-        ),
+      PopupNotifikasi.error(
+        context,
+        'Nomor WhatsApp / HP pembeli wajib diisi sebelum proses pembayaran!',
       );
       _showEditCustomerDialog();
       return;
@@ -999,11 +962,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
 
     // 2. Validasi Keranjang Transaksi
     if (_items.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Color(0xFF3B1517),
-          content: Text('Daftar item transaksi masih kosong! Tambahkan item terlebih dahulu.'),
-        ),
+      PopupNotifikasi.error(
+        context,
+        'Daftar item transaksi masih kosong! Tambahkan item terlebih dahulu.',
       );
       return;
     }
@@ -1013,21 +974,17 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
     final hasJasa = _items.any((item) => item.isService);
 
     if (!hasBarang) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Color(0xFF3B1517),
-          content: Text('Transaksi wajib memuat minimal 1 item barang (sparepart)!'),
-        ),
+      PopupNotifikasi.error(
+        context,
+        'Transaksi wajib memuat minimal 1 item barang (sparepart)!',
       );
       return;
     }
 
     if (!hasJasa) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Color(0xFF3B1517),
-          content: Text('Transaksi wajib memuat minimal 1 layanan jasa servis!'),
-        ),
+      PopupNotifikasi.error(
+        context,
+        'Transaksi wajib memuat minimal 1 layanan jasa servis!',
       );
       return;
     }
@@ -1037,20 +994,16 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
       if (!item.isService) {
         final currentStock = _getItemStock(item.name);
         if (currentStock <= 0) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: const Color(0xFF3B1517),
-              content: Text('Barang "${item.name}" stoknya habis! Hapus dari transaksi untuk melanjutkan.'),
-            ),
+          PopupNotifikasi.error(
+            context,
+            'Barang "${item.name}" stoknya habis! Hapus dari transaksi untuk melanjutkan.',
           );
           return;
         }
         if (item.quantity > currentStock) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: const Color(0xFF3B1517),
-              content: Text('Jumlah "${item.name}" (${item.quantity} pcs) melebihi stok tersedia ($currentStock pcs)!'),
-            ),
+          PopupNotifikasi.error(
+            context,
+            'Jumlah "${item.name}" (${item.quantity} pcs) melebihi stok tersedia ($currentStock pcs)!',
           );
           return;
         }
@@ -1211,11 +1164,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
 
     if (!mounted) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        backgroundColor: const Color(0xFF143322),
-        content: Text('Transaksi ${completedTrx.code} berhasil diselesaikan & tersimpan!'),
-      ),
+    PopupNotifikasi.success(
+      context,
+      'Transaksi ${completedTrx.code} berhasil diselesaikan & tersimpan!',
     );
 
     // Buka halaman Nota Pembayaran
@@ -1771,11 +1722,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                         if (!item.isService) {
                           final stock = _getItemStock(item.name);
                           if (item.quantity + 1 > stock) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                backgroundColor: const Color(0xFF3B1517),
-                                content: Text('Batas stok barang tercapai ($stock Pcs)!'),
-                              ),
+                            PopupNotifikasi.error(
+                              context,
+                              'Batas stok barang tercapai ($stock Pcs)!',
                             );
                             return;
                           }

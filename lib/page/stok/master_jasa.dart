@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../services/jasa_service.dart';
 import 'tambah_jasa.dart';
 
+import '../../components/popup_notifkasi.dart';
 export '../../services/jasa_service.dart' show JasaModel;
 
 /// Screen 6 - Master Layanan Jasa Servis (FR06)
@@ -108,12 +109,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
               Navigator.pop(ctx);
               await JasaService().deleteJasa(item.id);
               if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    backgroundColor: const Color(0xFF3B1517),
-                    content: Text('Layanan "${item.name}" berhasil dihapus'),
-                  ),
-                );
+                PopupNotifikasi.success(context, 'Layanan "${item.name}" berhasil dihapus');
               }
             },
             child: const Text(
@@ -138,13 +134,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
     );
 
     if (result != null && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          backgroundColor: const Color(0xFF143322),
-          content:
-              Text('Layanan "${result.name}" berhasil disimpan ke Firestore!'),
-        ),
-      );
+      PopupNotifikasi.success(context, 'Layanan "${result.name}" berhasil disimpan ke Firestore!');
     }
   }
 
@@ -401,12 +391,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                     Navigator.pop(ctx);
                     await JasaService().saveJasa(item);
                     if (mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          backgroundColor: const Color(0xFF143322),
-                          content: Text('Layanan "$name" berhasil disimpan ke Firestore!'),
-                        ),
-                      );
+                      PopupNotifikasi.success(context, 'Layanan "$name" berhasil disimpan ke Firestore!');
                     }
                   },
                   child: Text(
