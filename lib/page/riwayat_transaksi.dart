@@ -573,6 +573,54 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
     );
   }
 
+  void _confirmDeleteDraft(BuildContext context, TransaksiPenjualanModel trx) {
+    showDialog(
+      context: context,
+      builder: (dialogCtx) => AlertDialog(
+        backgroundColor: cardBg,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: cardBorder),
+        ),
+        title: const Row(
+          children: [
+            Icon(Icons.delete_outline_rounded, color: accentRed, size: 22),
+            SizedBox(width: 8),
+            Text(
+              'Hapus Draft?',
+              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+            ),
+          ],
+        ),
+        content: Text(
+          'Hapus draft ${trx.code}? Data transaksi belum selesai ini akan dihapus.',
+          style: const TextStyle(color: Colors.white70, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogCtx),
+            child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: accentRed,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            ),
+            onPressed: () async {
+              Navigator.pop(dialogCtx);
+              await TransaksiService().deleteTransaksi(trx);
+              if (context.mounted) {
+                PopupNotifikasi.success(context, 'Draft ${trx.code} dihapus.');
+              }
+            },
+            child: const Text('Ya, Hapus', style: TextStyle(fontWeight: FontWeight.bold)),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
@@ -1070,6 +1118,21 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
+                    if (isBelumSelesai) ...[
+                      const SizedBox(width: 8),
+                      GestureDetector(
+                        onTap: () => _confirmDeleteDraft(context, trx),
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF2A1012),
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(color: const Color(0xFF7F1D1D)),
+                          ),
+                          child: const Icon(Icons.delete_outline_rounded, color: accentRed, size: 14),
+                        ),
+                      ),
+                    ],
                     const SizedBox(width: 8),
                     Text(
                       isBelumSelesai ? 'Lanjutkan ›' : '›',

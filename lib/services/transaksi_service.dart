@@ -298,6 +298,19 @@ class TransaksiService {
     }
   }
 
+  /// Hapus transaksi penjualan (mis. draft Belum Selesai yang dibatalkan)
+  Future<void> deleteTransaksi(TransaksiPenjualanModel trx) async {
+    final list = List<TransaksiPenjualanModel>.from(transactionsNotifier.value);
+    list.removeWhere((t) => t.code == trx.code || (t.id.isNotEmpty && t.id == trx.id));
+    transactionsNotifier.value = list;
+
+    try {
+      await _firestore.collection('transaksi_penjualan').doc(trx.code).delete();
+    } catch (e) {
+      debugPrint('Firestore deleteTransaksi failed (local removed): $e');
+    }
+  }
+
   /// Total omzet penjualan hari ini
   int getTodayOmzet() {
     final now = DateTime.now();

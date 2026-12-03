@@ -1205,6 +1205,46 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
     );
   }
 
+  bool get _hasDraftProgress {
+    final name = _customerName.trim();
+    final hasCustomer = name.isNotEmpty && name.toLowerCase() != 'pelanggan umum';
+    return hasCustomer ||
+        _customerPhone.trim().isNotEmpty ||
+        _vehicleInfo.trim().isNotEmpty ||
+        _items.isNotEmpty;
+  }
+
+  Future<void> _handleBack() async {
+    if (!_hasDraftProgress) {
+      if (mounted) Navigator.pop(context);
+      return;
+    }
+
+    final kasirName = widget.userData?['nama_lengkap'] ?? 'Kasir';
+    final draftTrx = TransaksiPenjualanModel(
+      id: widget.initialTransaksi?.id.isNotEmpty == true
+          ? widget.initialTransaksi!.id
+          : DateTime.now().millisecondsSinceEpoch.toString(),
+      code: _trxCode,
+      dateTime: widget.initialTransaksi?.dateTime ?? DateTime.now(),
+      customerName: _customerName.trim().isNotEmpty ? _customerName.trim() : 'Pelanggan Umum',
+      vehicleInfo: _vehicleInfo,
+      customerPhone: _customerPhone,
+      kasirName: kasirName,
+      items: List.from(_items),
+      totalBayar: _totalBayar,
+      paymentMethod: _paymentMethod,
+      tunaiDiterima: _totalBayar,
+      kembalian: 0,
+      status: 'Belum Selesai',
+    );
+
+    await TransaksiService().saveTransaksi(draftTrx);
+    if (!mounted) return;
+    PopupNotifikasi.info(context, 'Draft transaksi disimpan. Bisa dilanjutkan dari Riwayat.');
+    Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final kasirName = widget.userData?['nama_lengkap'] ?? 'Kasir';
@@ -1215,10 +1255,16 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
         BarangService().barangsNotifier,
       ]),
       builder: (context, _) {
-        return Scaffold(
-          backgroundColor: bgDark,
-          body: SafeArea(
-            child: SingleChildScrollView(
+        return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, _) async {
+            if (didPop) return;
+            await _handleBack();
+          },
+          child: Scaffold(
+            backgroundColor: bgDark,
+            body: SafeArea(
+              child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1360,7 +1406,8 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
               ),
             ),
           ),
-        );
+        ),
+      );
       },
     );
   }
@@ -1368,7 +1415,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
   Widget _buildHeader(String kasirName) {
     return Row(
       children: [
-        const BackButtonCircle(),
+        BackButtonCircle(onTap: _handleBack),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
