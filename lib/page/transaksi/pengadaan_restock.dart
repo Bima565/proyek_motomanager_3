@@ -354,7 +354,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
     if (name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+          backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
           content: Text('Pilih barang dari stok atau ketik nama barang terlebih dahulu!'),
         ),
       );
@@ -365,7 +365,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
     if (buyPrice <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+          backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
           content: Text('Harga modal beli harus lebih dari Rp 0!'),
         ),
       );
@@ -557,7 +557,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
     if (_restockList.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+          backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
           content: Text('Daftar pasokan barang restock masih kosong! Tambahkan barang terlebih dahulu.'),
         ),
       );

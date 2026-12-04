@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -30,6 +33,9 @@ class AuthService {
 
   // User Firebase Auth yang sedang login
   User? get currentUser => _auth.currentUser;
+
+  /// Foto profil dari akun Google (null jika login native/email).
+  String? get currentUserPhotoUrl => _auth.currentUser?.photoURL;
 
   // Stream perubahan status autentikasi
   Stream<User?> get authStateChanges => _auth.authStateChanges();
@@ -93,6 +99,19 @@ class AuthService {
         if (userDoc.exists && userDoc.data() != null) {
           final data = userDoc.data()!;
           data['id'] = userDoc.id;
+          // Simpan / perbarui foto profil Google di Firestore.
+          final String? googlePhoto = user.photoURL;
+          if (googlePhoto != null && googlePhoto.isNotEmpty) {
+            final bool wasEmpty =
+                (data['photo_url'] ?? '').toString().isEmpty;
+            data['photo_url'] = googlePhoto;
+            if (wasEmpty) {
+              await userDoc.reference.set(
+                {'photo_url': googlePhoto},
+                SetOptions(merge: true),
+              );
+            }
+          }
           if (isNewAuth || data['has_password'] != true) {
             data['has_password'] = false;
             data['is_new_user'] = true;
@@ -113,6 +132,19 @@ class AuthService {
           final existingDoc = querySnapshot.docs.first;
           final data = existingDoc.data();
           data['id'] = existingDoc.id;
+          // Sinkronkan foto profil Google untuk akun yang sudah terdaftar.
+          final String? googlePhoto = user.photoURL;
+          if (googlePhoto != null && googlePhoto.isNotEmpty) {
+            final bool wasEmpty =
+                (data['photo_url'] ?? '').toString().isEmpty;
+            data['photo_url'] = googlePhoto;
+            if (wasEmpty) {
+              await existingDoc.reference.set(
+                {'photo_url': googlePhoto},
+                SetOptions(merge: true),
+              );
+            }
+          }
           if (isNewAuth || data['has_password'] != true) {
             data['has_password'] = false;
             data['is_new_user'] = true;
@@ -127,6 +159,7 @@ class AuthService {
             'role': 'Kasir', // Role default untuk user baru
             'status': true,
             'has_password': false, // Wajib false untuk akun baru
+            'photo_url': user.photoURL ?? '',
             'created_at': FieldValue.serverTimestamp(),
             'updated_at': FieldValue.serverTimestamp(),
           };
@@ -148,6 +181,7 @@ class AuthService {
           'role': 'Kasir',
           'status': true,
           'has_password': false,
+          'photo_url': user.photoURL ?? '',
           'is_new_user': true,
         };
       }
@@ -254,6 +288,20 @@ class AuthService {
       if (doc.exists && doc.data() != null) {
         final data = doc.data()!;
         data['id'] = doc.id;
+        // Lengkapi foto Google bila belum tersimpan di Firestore.
+        final String? googlePhoto = user.photoURL;
+        if (googlePhoto != null && googlePhoto.isNotEmpty) {
+          final bool wasEmpty = (data['photo_url'] ?? '').toString().isEmpty;
+          data['photo_url'] = googlePhoto;
+          if (wasEmpty) {
+            try {
+              await doc.reference.set(
+                {'photo_url': googlePhoto},
+                SetOptions(merge: true),
+              );
+            } catch (_) {}
+          }
+        }
         return data;
       }
     } catch (_) {}
@@ -425,6 +473,36 @@ class AuthService {
         for (final doc in querySnapshot.docs) {
           await doc.reference.set(updateData, SetOptions(merge: true));
         }
+      }
+    }
+  }
+
+  /// 5a. SIMPAN FOTO PROFIL (sudah dikompres) KE FIRESTORE
+  /// Disimpan sebagai base64 agar tidak memerlukan Firebase Storage.
+  Future<void> updateUserPhoto(Uint8List compressedBytes) async {
+    final user = _auth.currentUser;
+    if (user == null) throw Exception('Pengguna tidak sedang login');
+
+    final String photoBase64 = base64Encode(compressedBytes);
+    final updateData = <String, dynamic>{
+      'photo_base64': photoBase64,
+      'photo_updated_at': FieldValue.serverTimestamp(),
+      'updated_at': FieldValue.serverTimestamp(),
+    };
+
+    await _firestore
+        .collection('user')
+        .doc(user.uid)
+        .set(updateData, SetOptions(merge: true));
+
+    final email = user.email;
+    if (email != null && email.isNotEmpty) {
+      final querySnapshot = await _firestore
+          .collection('user')
+          .where('email', isEqualTo: email)
+          .get();
+      for (final doc in querySnapshot.docs) {
+        await doc.reference.set(updateData, SetOptions(merge: true));
       }
     }
   }

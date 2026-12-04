@@ -363,7 +363,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                     if (name.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+                          backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
                           content: Text('Nama layanan servis wajib diisi!'),
                         ),
                       );
@@ -373,7 +373,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                     if (price <= 0) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+                          backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
                           content: Text('Tarif jasa harus lebih dari 0!'),
                         ),
                       );

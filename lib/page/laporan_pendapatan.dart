@@ -800,7 +800,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                   ),
                   SizedBox(height: 4),
                   Text(
-                    'Data akan tampil otomatis sesuai transaksi di database Firebase pada rentang tanggal terpilih.',
+                    'Data akan tampil otomatis sesuai transaksi pada rentang tanggal terpilih.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: textDim, fontSize: 10.5),
                   ),

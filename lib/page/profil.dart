@@ -1,9 +1,15 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import '../theme/app_theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../components/create_password_dialog.dart';
 import '../components/moto_bottom_nav.dart';
+import '../components/profile_avatar.dart';
+import '../components/profile_image_crop_page.dart';
 import '../hooks/firebase_auth.dart';
+import '../services/profile_image_service.dart';
 import 'profil/dasboard.dart';
 import 'login.dart';
 
@@ -41,6 +47,8 @@ class _ProfilPageState extends State<ProfilPage> {
       'https://motomanagekel3.web.app/privacy-policy.html';
 
   String? _customUsername;
+  String? _customPhotoBase64;
+  bool _isUploadingPhoto = false;
   Map<String, dynamic>? _liveUserData;
 
   @override
@@ -87,6 +95,51 @@ class _ProfilPageState extends State<ProfilPage> {
     return parts[0].substring(0, parts[0].length >= 2 ? 2 : 1).toUpperCase();
   }
 
+  Future<void> _handleChangePhoto() async {
+    if (_isUploadingPhoto) return;
+
+    Uint8List? pickedBytes;
+    try {
+      final picker = ImagePicker();
+      final XFile? picked = await picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1600,
+        maxHeight: 1600,
+        imageQuality: 100,
+      );
+      if (picked == null) return;
+      pickedBytes = await picked.readAsBytes();
+    } catch (e) {
+      if (mounted) {
+        PopupNotifikasi.error(context, 'Gagal mengambil gambar: $e');
+      }
+      return;
+    }
+
+    if (!mounted || pickedBytes.isEmpty) return;
+
+    final Uint8List? cropped =
+        await ProfileImageCropPage.show(context, pickedBytes);
+    if (!mounted || cropped == null) return;
+
+    setState(() => _isUploadingPhoto = true);
+    try {
+      // Wajib dikompres sebelum masuk Firestore.
+      final Uint8List compressed = await ProfileImageService.compress(cropped);
+      await _authService.updateUserPhoto(compressed);
+      if (!mounted) return;
+      setState(() {
+        _customPhotoBase64 = ProfileImageService.toBase64(compressed);
+        _isUploadingPhoto = false;
+      });
+      PopupNotifikasi.success(context, 'Foto profil berhasil diperbarui.');
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _isUploadingPhoto = false);
+      PopupNotifikasi.error(context, 'Gagal menyimpan foto profil: $e');
+    }
+  }
+
   void _handleChangePassword(String email) async {
     final result = await CreatePasswordDialog.show(
       context,
@@ -97,7 +150,7 @@ class _ProfilPageState extends State<ProfilPage> {
     if (result == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+          backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
           content: Text('Kata sandi akun Anda berhasil diperbarui!'),
         ),
       );
@@ -168,7 +221,7 @@ class _ProfilPageState extends State<ProfilPage> {
                       if (newEmail.isEmpty || !newEmail.contains('@')) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+                            backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
                             content: Text('Masukkan alamat email yang valid!'),
                           ),
                         );
@@ -178,7 +231,7 @@ class _ProfilPageState extends State<ProfilPage> {
                       if (newEmail.toLowerCase() == currentEmail.toLowerCase()) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+                            backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
                             content: Text('Email baru sama dengan email saat ini!'),
                           ),
                         );
@@ -201,8 +254,8 @@ class _ProfilPageState extends State<ProfilPage> {
                           Navigator.pop(ctx);
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
-                              content: Text('Email berhasil diperbarui di database Firebase!'),
+                              backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
+                              content: Text('Email berhasil diperbarui'),
                             ),
                           );
                         }
@@ -332,8 +385,8 @@ class _ProfilPageState extends State<ProfilPage> {
                           Navigator.pop(ctx);
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
-                              content: Text('Data profil berhasil disimpan di Firebase!'),
+                              backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
+                              content: Text('Data profil berhasil disimpan'),
                             ),
                           );
                         }
@@ -455,7 +508,7 @@ class _ProfilPageState extends State<ProfilPage> {
                 );
                 messenger.showSnackBar(
                   SnackBar(
-                    backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+                    backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
                     content: Text('Akun Anda berhasil dihapus permanen.'),
                   ),
                 );
@@ -726,24 +779,44 @@ class _ProfilPageState extends State<ProfilPage> {
       ),
       child: Row(
         children: [
-          // Lingkaran Avatar Merah
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: bgDark,
-              border: Border.all(color: accentRed, width: 2),
-            ),
-            child: Center(
-              child: Text(
-                initials,
-                style: TextStyle(
-                  color: textWhite,
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                ),
+          // Foto profil (Google / hasil upload) atau inisial
+          ProfileAvatar(
+            initials: initials,
+            base64Image: _customPhotoBase64 ??
+                (_liveUserData?['photo_base64'] ??
+                        widget.userData?['photo_base64'])
+                    ?.toString(),
+            imageUrl: (_liveUserData?['photo_url'] ??
+                    widget.userData?['photo_url'])
+                ?.toString() ??
+                _authService.currentUserPhotoUrl,
+            size: 52,
+            borderColor: accentRed,
+            backgroundColor: AdaptiveColor.surface(context, const Color(0xFF0E1015)),
+            textColor: textWhite,
+            fontSize: 17,
+            onTap: _handleChangePhoto,
+            badge: Container(
+              width: 20,
+              height: 20,
+              decoration: BoxDecoration(
+                color: accentRed,
+                shape: BoxShape.circle,
+                border: Border.all(color: bgDark, width: 1.5),
               ),
+              child: _isUploadingPhoto
+                  ? const Padding(
+                      padding: EdgeInsets.all(4),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 1.6,
+                        color: Colors.white,
+                      ),
+                    )
+                  : const Icon(
+                      Icons.camera_alt_rounded,
+                      color: Colors.white,
+                      size: 11,
+                    ),
             ),
           ),
           const SizedBox(width: 14),

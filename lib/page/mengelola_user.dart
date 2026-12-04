@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../components/moto_bottom_nav.dart';
+import '../components/profile_avatar.dart';
 import '../hooks/firebase_auth.dart';
 
 class MengelolaUserPage extends StatefulWidget {
@@ -218,7 +219,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                       if (name.isEmpty || email.isEmpty) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+                            backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
                             content: Text('Nama dan email wajib diisi!'),
                           ),
                         );
@@ -245,9 +246,9 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                         if (mounted) {
                           messenger.showSnackBar(
                             SnackBar(
-                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+                              backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
                               content: Text(
-                                  'Pengguna $name berhasil ditambahkan ke Firebase!'),
+                                  'Pengguna $name berhasil ditambahkan'),
                             ),
                           );
                         }
@@ -256,7 +257,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                         if (mounted) {
                           messenger.showSnackBar(
                             SnackBar(
-                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+                              backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
                               content: Text('Gagal menambahkan pengguna: $e'),
                             ),
                           );
@@ -439,9 +440,9 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                         if (mounted) {
                           messenger.showSnackBar(
                             SnackBar(
-                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+                              backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
                               content: Text(
-                                  'Data $name berhasil diperbarui di Firebase!'),
+                                  'Data $name berhasil diperbarui'),
                             ),
                           );
                         }
@@ -450,7 +451,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                         if (mounted) {
                           messenger.showSnackBar(
                             SnackBar(
-                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+                              backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
                               content: Text(
                                   'Gagal memperbarui pengguna: $e'),
                             ),
@@ -490,7 +491,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
             style: TextStyle(
                 color: textWhite, fontWeight: FontWeight.bold, fontSize: 16)),
         content: Text(
-          'Apakah Anda yakin ingin menghapus pengguna $name dari database Firebase?',
+          'Apakah Anda yakin ingin menghapus pengguna $name',
           style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13.5),
         ),
         actions: [
@@ -512,9 +513,9 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                 if (mounted) {
                   messenger.showSnackBar(
                     SnackBar(
-                      backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+                      backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
                       content: Text(
-                          'Pengguna $name berhasil dihapus dari Firebase!'),
+                          'Pengguna $name berhasil dihapus'),
                     ),
                   );
                 }
@@ -522,7 +523,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                 if (mounted) {
                   messenger.showSnackBar(
                     SnackBar(
-                      backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+                      backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
                       content: Text('Gagal menghapus pengguna: $e'),
                     ),
                   );
@@ -554,25 +555,17 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
       ),
       child: Row(
         children: [
-          // Avatar Initial
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AdaptiveColor.resolve(context, Color(0xFF192336)),
-              border: Border.all(color: accentBlue, width: 1.5),
-            ),
-            child: Center(
-              child: Text(
-                initials,
-                style: TextStyle(
-                  color: accentBlue,
-                  fontSize: 13,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
+          // Foto profil (Google / hasil upload) atau inisial
+          ProfileAvatar(
+            initials: initials,
+            base64Image: admin['photo_base64']?.toString(),
+            imageUrl: admin['photo_url']?.toString(),
+            size: 38,
+            borderColor: accentBlue,
+            backgroundColor: AdaptiveColor.surface(context, const Color(0xFF192336)),
+            textColor: accentBlue,
+            fontSize: 13,
+            borderWidth: 1.5,
           ),
           const SizedBox(width: 12),
 

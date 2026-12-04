@@ -194,7 +194,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+        backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
         content: Text('Rincian pembelian disalin ke clipboard! Siap dibagikan ke WhatsApp.'),
       ),
     );

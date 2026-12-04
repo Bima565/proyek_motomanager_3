@@ -150,8 +150,8 @@ class _DataBarangPageState extends State<DataBarangPage> {
         ),
         content: Text(
           barangsWithCat.isEmpty
-              ? 'Apakah Anda yakin ingin menghapus kategori "$category" dari database Firebase?'
-              : 'Apakah Anda yakin ingin menghapus kategori "$category" dari database Firebase?\n\nTerdapat ${barangsWithCat.length} barang pada kategori ini. Kategori barang tersebut akan diubah menjadi "Lainnya".',
+              ? 'Apakah Anda yakin ingin menghapus kategori "$category"'
+              : 'Apakah Anda yakin ingin menghapus kategori "$category"\n\nTerdapat ${barangsWithCat.length} barang pada kategori ini. Kategori barang tersebut akan diubah menjadi "Lainnya".',
           style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13, height: 1.4),
         ),
         actions: [
@@ -174,7 +174,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                 if (_selectedCategory.toLowerCase() == category.toLowerCase()) {
                   setState(() => _selectedCategory = 'Semua');
                 }
-                PopupNotifikasi.success(context, 'Kategori "$category" berhasil dihapus dari Firebase');
+                PopupNotifikasi.success(context, 'Kategori "$category" berhasil dihapus');
               }
             },
             child: Text(

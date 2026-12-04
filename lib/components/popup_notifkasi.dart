@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_theme.dart';
+
 enum PopupNotifType { success, error, warning, info }
 
 class PopupNotifikasi {
   static const Duration _defaultDuration = Duration(seconds: 3);
 
-  static Color _backgroundColor(PopupNotifType type) {
+  static Color _backgroundColor(BuildContext context, PopupNotifType type) {
     switch (type) {
       case PopupNotifType.success:
-        return const Color(0xFF15803D);
+        return AdaptiveColor.snackBar(context, const Color(0xFF15803D));
       case PopupNotifType.error:
-        return const Color(0xFFB91C1C);
+        return AdaptiveColor.snackBar(context, const Color(0xFFB91C1C));
       case PopupNotifType.warning:
-        return const Color(0xFFB45309);
+        return AdaptiveColor.snackBar(context, const Color(0xFFB45309));
       case PopupNotifType.info:
-        return const Color(0xFF1D4ED8);
+        return AdaptiveColor.snackBar(context, const Color(0xFF1D4ED8));
     }
   }
 
@@ -46,7 +48,7 @@ class PopupNotifikasi {
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
-        backgroundColor: _backgroundColor(type),
+        backgroundColor: _backgroundColor(context, type),
         duration: duration,
         behavior: behavior,
         shape: shape,

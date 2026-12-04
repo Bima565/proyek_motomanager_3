@@ -5,6 +5,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import '../components/custom_calendar_dialog.dart';
 import '../components/rupiah_formatter.dart';
+import '../theme/app_theme.dart';
 import 'barang_service.dart';
 import 'pembelian_service.dart';
 import 'transaksi_service.dart';
@@ -131,10 +132,12 @@ class LaporanPdfService {
             }).length;
 
             return Dialog(
-              backgroundColor: const Color(0xFF151821),
+              backgroundColor: AdaptiveColor.resolve(context, const Color(0xFF151821)),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(18),
-                side: const BorderSide(color: Color(0xFF222634)),
+                side: BorderSide(
+                  color: AdaptiveColor.resolve(context, const Color(0xFF222634)),
+                ),
               ),
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -143,13 +146,17 @@ class LaporanPdfService {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      children: const [
-                        Icon(Icons.picture_as_pdf_rounded, color: Color(0xFFFF1E27), size: 24),
-                        SizedBox(width: 10),
+                      children: [
+                        Icon(
+                          Icons.picture_as_pdf_rounded,
+                          color: AdaptiveColor.resolve(context, const Color(0xFFFF1E27)),
+                          size: 24,
+                        ),
+                        const SizedBox(width: 10),
                         Text(
                           'Unduh Rekap Laporan PDF',
                           style: TextStyle(
-                            color: Colors.white,
+                            color: AdaptiveColor.resolve(context, Colors.white),
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
@@ -157,9 +164,12 @@ class LaporanPdfService {
                       ],
                     ),
                     const SizedBox(height: 6),
-                    const Text(
+                    Text(
                       'Pilih periode tanggal transaksi (bisa harian, bulanan, atau tahunan):',
-                      style: TextStyle(color: Color(0xFF94A3B8), fontSize: 12),
+                      style: TextStyle(
+                        color: AdaptiveColor.resolve(context, const Color(0xFF94A3B8)),
+                        fontSize: 12,
+                      ),
                     ),
                     const SizedBox(height: 16),
 
@@ -167,6 +177,7 @@ class LaporanPdfService {
                     Row(
                       children: [
                         _buildPresetButton(
+                          context: context,
                           label: 'Harian',
                           isActive: activePreset == 'Harian',
                           onTap: () {
@@ -178,6 +189,7 @@ class LaporanPdfService {
                         ),
                         const SizedBox(width: 6),
                         _buildPresetButton(
+                          context: context,
                           label: 'Bulanan',
                           isActive: activePreset == 'Bulanan',
                           onTap: () {
@@ -189,6 +201,7 @@ class LaporanPdfService {
                         ),
                         const SizedBox(width: 6),
                         _buildPresetButton(
+                          context: context,
                           label: 'Tahunan',
                           isActive: activePreset == 'Tahunan',
                           onTap: () {
@@ -200,6 +213,7 @@ class LaporanPdfService {
                         ),
                         const SizedBox(width: 6),
                         _buildPresetButton(
+                          context: context,
                           label: 'Filter',
                           isActive: initialStartDate != null &&
                               tempStart == initialStartDate &&
@@ -225,16 +239,17 @@ class LaporanPdfService {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
+                              Text(
                                 'Tanggal Mulai',
                                 style: TextStyle(
-                                  color: Color(0xFF64748B),
+                                  color: AdaptiveColor.resolve(context, const Color(0xFF64748B)),
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
                               const SizedBox(height: 5),
                               _buildDatePickerTile(
+                                context: context,
                                 dateText: '${tempStart.day}/${tempStart.month}/${tempStart.year}',
                                 onTap: () async {
                                   final picked = await CustomCalendarDialog.show(
@@ -254,25 +269,30 @@ class LaporanPdfService {
                             ],
                           ),
                         ),
-                        const Padding(
-                          padding: EdgeInsets.fromLTRB(8, 18, 8, 0),
-                          child: Icon(Icons.arrow_forward_rounded, color: Color(0xFF64748B), size: 16),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(8, 18, 8, 0),
+                          child: Icon(
+                            Icons.arrow_forward_rounded,
+                            color: AdaptiveColor.resolve(context, const Color(0xFF64748B)),
+                            size: 16,
+                          ),
                         ),
                         // Tanggal Selesai
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
+                              Text(
                                 'Tanggal Selesai',
                                 style: TextStyle(
-                                  color: Color(0xFF64748B),
+                                  color: AdaptiveColor.resolve(context, const Color(0xFF64748B)),
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
                               const SizedBox(height: 5),
                               _buildDatePickerTile(
+                                context: context,
                                 dateText: '${tempEnd.day}/${tempEnd.month}/${tempEnd.year}',
                                 onTap: () async {
                                   final picked = await CustomCalendarDialog.show(
@@ -300,13 +320,19 @@ class LaporanPdfService {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0E1015),
+                        color: AdaptiveColor.resolve(context, const Color(0xFF0E1015)),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFF222634)),
+                        border: Border.all(
+                          color: AdaptiveColor.resolve(context, const Color(0xFF222634)),
+                        ),
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.check_circle_rounded, color: Color(0xFF22C55E), size: 16),
+                          Icon(
+                            Icons.check_circle_rounded,
+                            color: AdaptiveColor.resolve(context, const Color(0xFF22C55E)),
+                            size: 16,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Column(
@@ -314,8 +340,8 @@ class LaporanPdfService {
                               children: [
                                 Text(
                                   '$previewCount Transaksi Siap Direkap',
-                                  style: const TextStyle(
-                                    color: Colors.white,
+                                  style: TextStyle(
+                                    color: AdaptiveColor.resolve(context, Colors.white),
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -323,8 +349,8 @@ class LaporanPdfService {
                                 const SizedBox(height: 1),
                                 Text(
                                   _getReadablePeriodLabel(tempStart, tempEnd),
-                                  style: const TextStyle(
-                                    color: Color(0xFF38BDF8),
+                                  style: TextStyle(
+                                    color: AdaptiveColor.resolve(context, const Color(0xFF38BDF8)),
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -344,7 +370,7 @@ class LaporanPdfService {
                           child: TextButton(
                             onPressed: () => Navigator.pop(ctx, null),
                             style: TextButton.styleFrom(
-                              foregroundColor: const Color(0xFF94A3B8),
+                              foregroundColor: AdaptiveColor.resolve(context, const Color(0xFF94A3B8)),
                               padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
                             child: const Text('Batal'),
@@ -363,7 +389,7 @@ class LaporanPdfService {
                             icon: const Icon(Icons.download_rounded, size: 16),
                             label: const Text('Buat PDF'),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFFF1E27),
+                              backgroundColor: AdaptiveColor.resolve(context, const Color(0xFFFF1E27)),
                               foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(
@@ -401,6 +427,7 @@ class LaporanPdfService {
   }
 
   static Widget _buildPresetButton({
+    required BuildContext context,
     required String label,
     required bool isActive,
     required VoidCallback onTap,
@@ -411,17 +438,23 @@ class LaporanPdfService {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 7),
           decoration: BoxDecoration(
-            color: isActive ? const Color(0xFFFF1E27) : const Color(0xFF0E1015),
+            color: isActive
+                ? AdaptiveColor.resolve(context, const Color(0xFFFF1E27))
+                : AdaptiveColor.resolve(context, const Color(0xFF0E1015)),
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
-              color: isActive ? const Color(0xFFFF1E27) : const Color(0xFF222634),
+              color: isActive
+                  ? AdaptiveColor.resolve(context, const Color(0xFFFF1E27))
+                  : AdaptiveColor.resolve(context, const Color(0xFF222634)),
             ),
           ),
           child: Center(
             child: Text(
               label,
               style: TextStyle(
-                color: isActive ? Colors.white : const Color(0xFF94A3B8),
+                color: isActive
+                    ? Colors.white
+                    : AdaptiveColor.resolve(context, const Color(0xFF94A3B8)),
                 fontSize: 11,
                 fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
               ),
@@ -433,6 +466,7 @@ class LaporanPdfService {
   }
 
   static Widget _buildDatePickerTile({
+    required BuildContext context,
     required String dateText,
     required VoidCallback onTap,
   }) {
@@ -441,24 +475,26 @@ class LaporanPdfService {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
-          color: const Color(0xFF0E1015),
+          color: AdaptiveColor.resolve(context, const Color(0xFF0E1015)),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: const Color(0xFF222634)),
+          border: Border.all(
+            color: AdaptiveColor.resolve(context, const Color(0xFF222634)),
+          ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               dateText,
-              style: const TextStyle(
-                color: Colors.white,
+              style: TextStyle(
+                color: AdaptiveColor.resolve(context, Colors.white),
                 fontSize: 11.5,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const Icon(
+            Icon(
               Icons.calendar_month_outlined,
-              color: Color(0xFF38BDF8),
+              color: AdaptiveColor.resolve(context, const Color(0xFF38BDF8)),
               size: 14,
             ),
           ],

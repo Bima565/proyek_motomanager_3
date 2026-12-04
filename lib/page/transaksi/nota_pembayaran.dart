@@ -125,7 +125,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
   String _generateWhatsAppInvoiceText() {
     final buffer = StringBuffer();
     buffer.writeln('*BENGKEL ZALZABILA MOTOR*');
-    buffer.writeln('Jl. Raya Industri No. 45 • Telp/WA: 0812-3456-7890');
+    buffer.writeln('Jl. Raya Notopuro, RT.1/RW.1, Telp/WA: 0857-0677-1662');
     buffer.writeln('----------------------------------------');
     buffer.writeln('*NOTA TRANSAKSI PEMBAYARAN*');
     buffer.writeln('No. Nota  : $effectiveNoNota');
@@ -473,7 +473,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                             ),
                             SizedBox(height: 4),
                             Text(
-                              'Jl. Raya Industri No. 45 • Telp/WA: 0812-3456-7890',
+                              'Jl. Raya Notopuro, RT.1/RW.1, Telp/WA: 0857-0677-1662',
                               style: TextStyle(
                                 color: textMuted,
                                 fontSize: 9,

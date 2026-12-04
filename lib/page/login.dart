@@ -133,7 +133,7 @@ class _LoginPageState extends State<LoginPage> {
 
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+              backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -147,7 +147,7 @@ class _LoginPageState extends State<LoginPage> {
                     child: Text(
                       'Pendaftaran berhasil! Selamat datang, $nama',
                       style: TextStyle(
-                        color: textWhite,
+                        color: Colors.white,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -177,7 +177,7 @@ class _LoginPageState extends State<LoginPage> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+            backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
@@ -190,7 +190,7 @@ class _LoginPageState extends State<LoginPage> {
                 Expanded(
                   child: Text(
                     errorMessage,
-                    style: TextStyle(color: textWhite),
+                    style: TextStyle(color: Colors.white),
                   ),
                 ),
               ],
@@ -242,11 +242,11 @@ class _LoginPageState extends State<LoginPage> {
             if (!mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
+                backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF3B1517)),
                 behavior: SnackBarBehavior.floating,
                 content: Text(
                   'Pendaftaran belum selesai: Kata sandi wajib dibuat untuk akun baru.',
-                  style: TextStyle(color: textWhite),
+                  style: TextStyle(color: Colors.white),
                 ),
               ),
             );
@@ -263,7 +263,7 @@ class _LoginPageState extends State<LoginPage> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+            backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
@@ -277,7 +277,7 @@ class _LoginPageState extends State<LoginPage> {
                   child: Text(
                     'Berhasil masuk Google: $nama ($role)',
                     style: TextStyle(
-                      color: textWhite,
+                      color: Colors.white,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -804,7 +804,7 @@ class _LoginPageState extends State<LoginPage> {
                               if (context.mounted) {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+                                    backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
                                     behavior: SnackBarBehavior.floating,
                                     content: Text(
                                       'Password berhasil diperbarui! Silakan masuk dengan password baru Anda.',

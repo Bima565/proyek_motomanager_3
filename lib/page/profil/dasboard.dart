@@ -45,7 +45,7 @@ class _DasboardPageState extends State<DasboardPage> {
       setState(() => _hasPassword = true);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+          backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
           content: Text('Password berhasil diperbarui!'),
         ),
       );

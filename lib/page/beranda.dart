@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../components/create_password_dialog.dart';
 import '../components/moto_bottom_nav.dart';
+import '../components/profile_avatar.dart';
 import '../components/rupiah_formatter.dart';
 import '../hooks/firebase_auth.dart';
 import '../services/barang_service.dart';
@@ -507,28 +508,18 @@ class _BerandaPageState extends State<BerandaPage> {
   Widget _buildHeader(String initials, String username, String role, String email) {
     return Row(
       children: [
-        // Lingkaran Avatar dengan Border Merah
-        GestureDetector(
+        // Foto profil (Google / hasil upload) atau inisial
+        ProfileAvatar(
+          initials: initials,
+          base64Image: _liveUserData?['photo_base64']?.toString(),
+          imageUrl: _liveUserData?['photo_url']?.toString() ??
+              _authService.currentUserPhotoUrl,
+          size: 48,
+          borderColor: accentRed,
+          backgroundColor: AdaptiveColor.surface(context, const Color(0xFF0E1015)),
+          textColor: textWhite,
+          fontSize: 16,
           onTap: () => _switchTab(_isSuperAdmin ? 5 : 4),
-          child: Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: bgDark,
-              shape: BoxShape.circle,
-              border: Border.all(color: accentRed, width: 2),
-            ),
-            child: Center(
-              child: Text(
-                initials,
-                style: TextStyle(
-                  color: textWhite,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ),
         ),
         const SizedBox(width: 14),
         // Nama dan Role Badge (Responsif)

@@ -76,7 +76,7 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+                        backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
                         content: Row(
                           children: [
                             Icon(
@@ -88,7 +88,7 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                             Expanded(
                               child: Text(
                                 'Barang "${result.name}" berhasil ditambahkan ke database!',
-                                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white)),
+                                style: TextStyle(color: Colors.white),
                               ),
                             ),
                           ],
@@ -132,7 +132,7 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
+                        backgroundColor: AdaptiveColor.snackBar(context, Color(0xFF143322)),
                         content: Row(
                           children: [
                             Icon(
@@ -144,7 +144,7 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                             Expanded(
                               child: Text(
                                 'Layanan "${result.name}" berhasil ditambahkan ke database!',
-                                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white)),
+                                style: TextStyle(color: Colors.white),
                               ),
                             ),
                           ],
@@ -189,6 +189,15 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
     required VoidCallback onCardTap,
     required VoidCallback onButtonTap,
   }) {
+    final bool isLight = Theme.of(context).brightness == Brightness.light;
+
+    // Mode cerah: kartu putih dengan border & ikon solid penuh (gaya referensi).
+    final Color effectiveBorder = isLight ? iconColor : borderColor;
+    final Color effectiveIconBg = isLight ? iconColor : iconBg;
+    final Color effectiveIconColor = isLight ? Colors.white : iconColor;
+    final Color effectiveButtonBg = isLight ? iconColor : buttonBg;
+    final Color effectiveButtonText = isLight ? Colors.white : buttonTextColor;
+
     return GestureDetector(
       onTap: onCardTap,
       child: Container(
@@ -197,7 +206,10 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
         decoration: BoxDecoration(
           color: cardBg,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: borderColor, width: 1.2),
+          border: Border.all(
+            color: effectiveBorder,
+            width: isLight ? 2 : 1.2,
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,12 +222,17 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: iconBg,
+                    color: effectiveIconBg,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AdaptiveColor.alpha(context, iconColor, 0.6), width: 1),
+                    border: isLight
+                        ? null
+                        : Border.all(
+                            color: AdaptiveColor.alpha(context, iconColor, 0.6),
+                            width: 1,
+                          ),
                   ),
                   child: Center(
-                    child: Icon(icon, color: iconColor, size: 24),
+                    child: Icon(icon, color: effectiveIconColor, size: 24),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -263,14 +280,16 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                 decoration: BoxDecoration(
-                  color: buttonBg,
+                  color: effectiveButtonBg,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: borderColor, width: 1),
+                  border: isLight
+                      ? null
+                      : Border.all(color: borderColor, width: 1),
                 ),
                 child: Text(
                   buttonLabel,
                   style: TextStyle(
-                    color: buttonTextColor,
+                    color: effectiveButtonText,
                     fontSize: 11.5,
                     fontWeight: FontWeight.bold,
                   ),

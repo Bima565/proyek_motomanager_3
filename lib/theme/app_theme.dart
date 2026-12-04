@@ -128,10 +128,38 @@ class AdaptiveColor {
     return isDark ? color.withValues(alpha: alpha) : _solidTint(color, alpha);
   }
 
+  /// Warna permukaan solid tanpa transparansi. Mode terang memakai putih
+  /// bersih (seperti kartu/avatar referensi desain), mode gelap tetap.
+  static Color surface(
+    BuildContext context,
+    Color darkColor, {
+    Color lightColor = Colors.white,
+  }) {
+    return Theme.of(context).brightness == Brightness.dark
+        ? darkColor
+        : lightColor;
+  }
+
   static Color _solidTint(Color color, double alpha) {
     if (alpha <= 0) return color.withValues(alpha: 0);
-    final double boosted = (alpha * 1.7 + 0.18).clamp(0.0, 1.0);
-    return Color.alphaBlend(color.withValues(alpha: boosted), Colors.white);
+    // Border/garis dan warna kuat -> warna penuh (solid & tajam).
+    if (alpha >= 0.25) return color;
+    // Latar tint lembut -> tetap opaque, tidak tembus pandang.
+    return Color.alphaBlend(color.withValues(alpha: 0.45), Colors.white);
+  }
+
+  /// Warna latar notifikasi (snackbar). Di mode gelap dipertahankan, di mode
+  /// terang dibuat lebih pekat/tajam agar teks putih tetap jelas.
+  static Color snackBar(BuildContext context, Color darkColor) {
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    if (dark) return darkColor;
+    final hsl = HSLColor.fromColor(darkColor);
+    // Merah tetap sama seperti mode gelap untuk menjaga identitas warna.
+    if (hsl.hue <= 16 || hsl.hue >= 344) return darkColor;
+    return hsl
+        .withSaturation((hsl.saturation * 1.8).clamp(0.0, 1.0))
+        .withLightness(0.30)
+        .toColor();
   }
 
   static Color _toLight(Color color) {
@@ -141,6 +169,10 @@ class AdaptiveColor {
     final hsl = HSLColor.fromColor(color);
     final double saturation = hsl.saturation;
     final double lightness = hsl.lightness;
+    // Merah aksen dipertahankan persis seperti mode gelap (identitas UI).
+    final bool isBrandRed = saturation > 0.30 &&
+        lightness >= 0.30 &&
+        (hsl.hue <= 16 || hsl.hue >= 344);
 
     HSLColor result;
     if (saturation <= 0.30) {
@@ -155,9 +187,15 @@ class AdaptiveColor {
       } else if (lightness >= 0.90) {
         // Abu-abu sangat terang (mis. placeholder) -> tetap terang.
         newLightness = 0.94;
+      } else if (lightness < 0.09) {
+        // Latar halaman -> abu-abu terang bersih.
+        newLightness = 0.925;
+      } else if (lightness < 0.15) {
+        // Permukaan kartu -> putih bersih (gaya desain referensi).
+        newLightness = 0.985;
       } else if (lightness < 0.40) {
-        // Latar/border gelap -> permukaan terang yang bersih.
-        newLightness = (0.98 - lightness * 0.55).clamp(0.0, 1.0);
+        // Border / elemen naik -> abu-abu tegas dan jelas.
+        newLightness = 0.78;
       } else {
         // Teks netral terang -> gelap dengan kontras tinggi.
         newLightness = (0.10 + (1.0 - lightness) * 0.35).clamp(0.0, 0.60);
@@ -168,18 +206,26 @@ class AdaptiveColor {
       // Semakin gelap aslinya, semakin terang hasilnya sehingga perbedaan
       // antara latar dan border tetap terlihat.
       final double newLightness =
-          (0.92 - (lightness / 0.30) * 0.16).clamp(0.72, 0.94);
+          (0.92 - (lightness / 0.30) * 0.18).clamp(0.68, 0.94);
       result = hsl
-          .withSaturation((saturation * 0.85).clamp(0.0, 0.80))
+          .withSaturation((saturation * 1.0).clamp(0.0, 0.90))
           .withLightness(newLightness);
     } else {
-      // Warna aksen/teks berwarna -> lebih pekat dan kontras.
-      result = hsl
-          .withSaturation((saturation * 1.08).clamp(0.0, 1.0))
-          .withLightness((lightness * 0.72).clamp(0.34, 0.45));
+      // Warna aksen/teks berwarna -> lebih pekat (~95%) dan kontras.
+      // Merah brand tidak diubah agar identitas warna MotoManage tetap.
+      if (isBrandRed) {
+        result = hsl;
+      } else {
+        result = hsl
+            .withSaturation((saturation * 1.3).clamp(0.0, 1.0))
+            .withLightness((lightness * 0.60).clamp(0.26, 0.38));
+      }
     }
 
     final Color solid = result.toColor();
+
+    // Merah opaque dikembalikan persis (tanpa pergeseran warna).
+    if (isBrandRed && originalAlpha >= 1.0) return color;
 
     // Warna yang sudah mengandung transparansi dibuat lebih pekat agar tidak
     // terlihat tembus pandang pada mode terang.
@@ -237,6 +283,10 @@ class AppTheme {
         cursorColor: accentRed,
         selectionColor: accentRed.withValues(alpha: 0.3),
         selectionHandleColor: accentRed,
+      ),
+      snackBarTheme: const SnackBarThemeData(
+        contentTextStyle: TextStyle(color: Colors.white, fontSize: 13),
+        actionTextColor: Colors.white,
       ),
       dividerColor: isDark ? const Color(0xFF222634) : const Color(0xFFE2E5EC),
     );
