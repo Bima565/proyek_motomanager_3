@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 import '../../components/back_button_circle.dart';
 import '../../services/jasa_service.dart';
 
@@ -14,14 +15,14 @@ typedef TambahJasaServisPage = TambahJasaPage;
 
 class _TambahJasaPageState extends State<TambahJasaPage> {
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF6B7280);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF6B7280));
 
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _nameController = TextEditingController();
@@ -107,7 +108,7 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                     const SizedBox(width: 14),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
+                      children: [
                         Text(
                           'Tambah Jasa Servis',
                           style: TextStyle(
@@ -149,17 +150,17 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                             width: 38,
                             height: 38,
                             decoration: BoxDecoration(
-                              color: const Color(0xFF26190B),
+                              color: AdaptiveColor.resolve(context, Color(0xFF26190B)),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
-                                color: const Color(0xFFD97706),
+                                color: AdaptiveColor.resolve(context, Color(0xFFD97706)),
                                 width: 1.2,
                               ),
                             ),
-                            child: const Center(
+                            child: Center(
                               child: Icon(
                                 Icons.build_rounded,
-                                color: Color(0xFFFBBF24),
+                                color: AdaptiveColor.resolve(context, Color(0xFFFBBF24)),
                                 size: 19,
                               ),
                             ),
@@ -167,7 +168,7 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                           const SizedBox(width: 12),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            children: const [
+                            children: [
                               Text(
                                 'Form Layanan Servis',
                                 style: TextStyle(
@@ -191,7 +192,7 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                       const SizedBox(height: 20),
 
                       // Field 1: Nama Layanan Servis *
-                      const Text(
+                      Text(
                         'Nama Layanan Servis *',
                         style: TextStyle(
                           color: textMuted,
@@ -203,27 +204,27 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                       TextFormField(
                         controller: _nameController,
                         textInputAction: TextInputAction.next,
-                        style: const TextStyle(color: textWhite, fontSize: 13),
+                        style: TextStyle(color: textWhite, fontSize: 13),
                         validator: (val) =>
                             val == null || val.trim().isEmpty
                                 ? 'Nama layanan servis wajib diisi'
                                 : null,
                         decoration: InputDecoration(
                           hintText: 'Contoh: Servis Throttle Body / Injeksi',
-                          hintStyle: const TextStyle(color: textDim, fontSize: 12),
+                          hintStyle: TextStyle(color: textDim, fontSize: 12),
                           filled: true,
                           fillColor: bgDark,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: const BorderSide(color: cardBorder),
+                            borderSide: BorderSide(color: cardBorder),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: const BorderSide(color: cardBorder),
+                            borderSide: BorderSide(color: cardBorder),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: const BorderSide(color: accentRed),
+                            borderSide: BorderSide(color: accentRed),
                           ),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 14,
@@ -234,7 +235,7 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                       const SizedBox(height: 18),
 
                       // Field 2: Tarif Jasa * (Highlight Hijau Khas Ongkos Servis)
-                      const Text(
+                      Text(
                         'Tarif Jasa (Ongkos Kerja) *',
                         style: TextStyle(
                           color: textMuted,
@@ -259,7 +260,7 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                             );
                           }
                         },
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: accentGreen,
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
@@ -275,25 +276,25 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                         decoration: InputDecoration(
                           hintText: '45.000',
                           prefixText: 'Rp  ',
-                          prefixStyle: const TextStyle(
+                          prefixStyle: TextStyle(
                             color: accentGreen,
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
                           ),
-                          hintStyle: const TextStyle(color: textDim, fontSize: 13),
+                          hintStyle: TextStyle(color: textDim, fontSize: 13),
                           filled: true,
                           fillColor: bgDark,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: const BorderSide(color: accentGreen, width: 1.2),
+                            borderSide: BorderSide(color: accentGreen, width: 1.2),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: const BorderSide(color: accentGreen, width: 1.2),
+                            borderSide: BorderSide(color: accentGreen, width: 1.2),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
-                            borderSide: const BorderSide(color: accentGreen, width: 1.5),
+                            borderSide: BorderSide(color: accentGreen, width: 1.5),
                           ),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 14,
@@ -322,7 +323,7 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                       elevation: 0,
                     ),
                     child: _isLoading
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(
@@ -349,12 +350,12 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                     onPressed: _isLoading ? null : () => Navigator.pop(context),
                     style: OutlinedButton.styleFrom(
                       backgroundColor: cardBg,
-                      side: const BorderSide(color: cardBorder, width: 1),
+                      side: BorderSide(color: cardBorder, width: 1),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: const Text(
+                    child: Text(
                       'Batal',
                       style: TextStyle(
                         color: textWhite,

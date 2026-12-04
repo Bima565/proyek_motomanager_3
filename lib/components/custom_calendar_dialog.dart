@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 /// Modal dialog kalender custom tema gelap MotoManage.
 /// Fitur:
@@ -30,13 +31,13 @@ class CustomCalendarDialog extends StatefulWidget {
 }
 
 class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF6B7280);
-  static const Color inputBg = Color(0xFF0E1015);
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF6B7280));
+  Color get inputBg => AdaptiveColor.resolve(context, Color(0xFF0E1015));
 
   late DateTime _tempDate;
   late DateTime _viewMonth;
@@ -67,7 +68,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: cardBorder, width: 1),
+        side: BorderSide(color: cardBorder, width: 1),
       ),
       child: Container(
         width: double.infinity,
@@ -174,11 +175,11 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                       width: 26,
                       height: 26,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E2333),
+                        color: AdaptiveColor.resolve(context, Color(0xFF1E2333)),
                         borderRadius: BorderRadius.circular(6),
                         border: Border.all(color: cardBorder),
                       ),
-                      child: const Center(
+                      child: Center(
                         child: Icon(Icons.chevron_left_rounded, color: textWhite, size: 16),
                       ),
                     ),
@@ -194,11 +195,11 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                       width: 26,
                       height: 26,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E2333),
+                        color: AdaptiveColor.resolve(context, Color(0xFF1E2333)),
                         borderRadius: BorderRadius.circular(6),
                         border: Border.all(color: cardBorder),
                       ),
-                      child: const Center(
+                      child: Center(
                         child: Icon(Icons.chevron_right_rounded, color: textWhite, size: 16),
                       ),
                     ),
@@ -234,17 +235,17 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                       borderRadius: BorderRadius.circular(8),
                       child: Container(
                         decoration: BoxDecoration(
-                          color: isCurrentMonth ? const Color(0xFF007BFF) : inputBg,
+                          color: isCurrentMonth ? AdaptiveColor.resolve(context, Color(0xFF007BFF)) : inputBg,
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
-                            color: isCurrentMonth ? const Color(0xFF007BFF) : cardBorder,
+                            color: isCurrentMonth ? AdaptiveColor.resolve(context, Color(0xFF007BFF)) : cardBorder,
                           ),
                         ),
                         child: Center(
                           child: Text(
                             _monthNames[index],
                             style: TextStyle(
-                              color: isCurrentMonth ? textWhite : const Color(0xFFCBD5E1),
+                              color: isCurrentMonth ? textWhite : AdaptiveColor.resolve(context, Color(0xFFCBD5E1)),
                               fontSize: 12,
                               fontWeight: isCurrentMonth ? FontWeight.bold : FontWeight.w500,
                             ),
@@ -280,17 +281,17 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                       borderRadius: BorderRadius.circular(8),
                       child: Container(
                         decoration: BoxDecoration(
-                          color: isCurrentYear ? const Color(0xFF007BFF) : inputBg,
+                          color: isCurrentYear ? AdaptiveColor.resolve(context, Color(0xFF007BFF)) : inputBg,
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
-                            color: isCurrentYear ? const Color(0xFF007BFF) : cardBorder,
+                            color: isCurrentYear ? AdaptiveColor.resolve(context, Color(0xFF007BFF)) : cardBorder,
                           ),
                         ),
                         child: Center(
                           child: Text(
                             '$year',
                             style: TextStyle(
-                              color: isCurrentYear ? textWhite : const Color(0xFFCBD5E1),
+                              color: isCurrentYear ? textWhite : AdaptiveColor.resolve(context, Color(0xFFCBD5E1)),
                               fontSize: 13,
                               fontWeight: isCurrentYear ? FontWeight.bold : FontWeight.w500,
                             ),
@@ -305,7 +306,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
               // Grid Hari Kalender (Bahasa Indonesia)
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: const [
+                children: [
                   Text('Min', style: TextStyle(color: textDim, fontSize: 11, fontWeight: FontWeight.bold)),
                   Text('Sen', style: TextStyle(color: textDim, fontSize: 11, fontWeight: FontWeight.bold)),
                   Text('Sel', style: TextStyle(color: textDim, fontSize: 11, fontWeight: FontWeight.bold)),
@@ -346,14 +347,14 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                     },
                     child: Container(
                       decoration: BoxDecoration(
-                        color: isSelected ? const Color(0xFF007BFF) : Colors.transparent,
+                        color: isSelected ? AdaptiveColor.resolve(context, Color(0xFF007BFF)) : Colors.transparent,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Center(
                         child: Text(
                           '$dayNumber',
                           style: TextStyle(
-                            color: isSelected ? textWhite : const Color(0xFFCBD5E1),
+                            color: isSelected ? textWhite : AdaptiveColor.resolve(context, Color(0xFFCBD5E1)),
                             fontSize: 12,
                             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                           ),
@@ -379,7 +380,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                     });
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF007BFF),
+                    backgroundColor: AdaptiveColor.resolve(context, Color(0xFF007BFF)),
                     foregroundColor: textWhite,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     minimumSize: Size.zero,
@@ -392,7 +393,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                 ElevatedButton(
                   onPressed: () => Navigator.pop(context, _tempDate),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF007BFF),
+                    backgroundColor: AdaptiveColor.resolve(context, Color(0xFF007BFF)),
                     foregroundColor: textWhite,
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     minimumSize: Size.zero,
@@ -405,7 +406,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                 ElevatedButton(
                   onPressed: () => Navigator.pop(context, null),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF475569),
+                    backgroundColor: AdaptiveColor.resolve(context, Color(0xFF475569)),
                     foregroundColor: textWhite,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     minimumSize: Size.zero,

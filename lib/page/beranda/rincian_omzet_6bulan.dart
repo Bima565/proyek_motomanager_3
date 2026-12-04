@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 import '../../components/rupiah_formatter.dart';
 import '../../services/transaksi_service.dart';
 
@@ -13,15 +14,15 @@ class RincianOmzet6BulanPage extends StatefulWidget {
 }
 
 class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentBlue = Color(0xFF3B82F6);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF64748B);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentBlue => AdaptiveColor.resolve(context, Color(0xFF3B82F6));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF64748B));
 
   String _selectedYear = '2026';
 
@@ -318,7 +319,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
               shape: BoxShape.circle,
               border: Border.all(color: cardBorder, width: 1),
             ),
-            child: const Icon(Icons.chevron_left_rounded, color: textWhite, size: 22),
+            child: Icon(Icons.chevron_left_rounded, color: textWhite, size: 22),
           ),
         ),
         const SizedBox(width: 12),
@@ -326,7 +327,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Rincian Pemasukan 6 Bulan',
                 style: TextStyle(
                   color: textWhite,
@@ -337,7 +338,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
               const SizedBox(height: 2),
               Text(
                 subtitlePeriode,
-                style: const TextStyle(
+                style: TextStyle(
                   color: textMuted,
                   fontSize: 10,
                   fontWeight: FontWeight.w500,
@@ -357,8 +358,8 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
             child: DropdownButton<String>(
               value: sortedYears.contains(_selectedYear) ? _selectedYear : sortedYears.first,
               dropdownColor: cardBg,
-              icon: const Icon(Icons.arrow_drop_down, color: textDim, size: 16),
-              style: const TextStyle(
+              icon: Icon(Icons.arrow_drop_down, color: textDim, size: 16),
+              style: TextStyle(
                 color: textWhite,
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
@@ -396,7 +397,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'TOTAL PEMASUKAN (6 BULAN)',
                 style: TextStyle(
                   color: textMuted,
@@ -408,7 +409,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
               const SizedBox(height: 4),
               Text(
                 formatRupiah(akumulasi),
-                style: const TextStyle(
+                style: TextStyle(
                   color: textWhite,
                   fontSize: 19,
                   fontWeight: FontWeight.w800,
@@ -417,7 +418,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
               const SizedBox(height: 6),
               Text(
                 'Rata-rata per bulan: ${formatRupiah(rataRata)}',
-                style: const TextStyle(
+                style: TextStyle(
                   color: accentGreen,
                   fontSize: 9.5,
                   fontWeight: FontWeight.w600,
@@ -431,13 +432,13 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0D2818),
+                  color: AdaptiveColor.resolve(context, Color(0xFF0D2818)),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: const Color(0xFF166534), width: 1),
+                  border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534)), width: 1),
                 ),
                 child: Text(
                   trendText,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: accentGreen,
                     fontSize: 10.5,
                     fontWeight: FontWeight.bold,
@@ -447,7 +448,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
               const SizedBox(height: 4),
               Text(
                 trendLabel,
-                style: const TextStyle(
+                style: TextStyle(
                   color: textDim,
                   fontSize: 8.5,
                   fontWeight: FontWeight.w500,
@@ -472,7 +473,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
   }) {
     Color compColor = textDim;
     if (isPositive == true) compColor = accentGreen;
-    if (isPositive == false) compColor = const Color(0xFFEF4444);
+    if (isPositive == false) compColor = AdaptiveColor.resolve(context, Color(0xFFEF4444));
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -480,7 +481,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
         color: cardBg,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: isHighlight ? const Color(0xFF166534) : cardBorder,
+          color: isHighlight ? AdaptiveColor.resolve(context, Color(0xFF166534)) : cardBorder,
           width: isHighlight ? 1.5 : 1,
         ),
       ),
@@ -492,7 +493,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
             children: [
               Text(
                 month,
-                style: const TextStyle(
+                style: TextStyle(
                   color: textWhite,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -527,11 +528,11 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
             children: [
               _buildColorIndicator(accentRed),
               const SizedBox(width: 4),
-              Text(servisText, style: const TextStyle(color: textMuted, fontSize: 9.5)),
+              Text(servisText, style: TextStyle(color: textMuted, fontSize: 9.5)),
               const Spacer(),
               _buildColorIndicator(accentBlue),
               const SizedBox(width: 4),
-              Text(partText, style: const TextStyle(color: textMuted, fontSize: 9.5)),
+              Text(partText, style: TextStyle(color: textMuted, fontSize: 9.5)),
             ],
           ),
           const SizedBox(height: 8),

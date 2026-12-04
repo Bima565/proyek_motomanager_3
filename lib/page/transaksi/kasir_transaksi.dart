@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 import '../../components/back_button_circle.dart';
 import '../../components/popup_notifkasi.dart';
 import '../../components/rupiah_formatter.dart';
@@ -30,16 +31,16 @@ class KasirTransaksiPage extends StatefulWidget {
 
 class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentBlue = Color(0xFF38BDF8);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color accentOrange = Color(0xFFF59E0B);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF64748B);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentBlue => AdaptiveColor.resolve(context, Color(0xFF38BDF8));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get accentOrange => AdaptiveColor.resolve(context, Color(0xFFF59E0B));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF64748B));
 
   // 1. Data Pelanggan & Motor (Tanpa Dummy - Murni Input Manual)
   String _customerName = '';
@@ -97,7 +98,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
       context: context,
       isScrollControlled: true,
       backgroundColor: cardBg,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         side: BorderSide(color: cardBorder),
       ),
@@ -135,20 +136,20 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                             width: 36,
                             height: 4,
                             decoration: BoxDecoration(
-                              color: Colors.white38,
+                              color: AdaptiveColor.resolve(context, Colors.white38),
                               borderRadius: BorderRadius.circular(2),
                             ),
                           ),
                         ),
                         const SizedBox(height: 14),
-                        const Row(
+                        Row(
                           children: [
                             Icon(Icons.history_rounded, color: accentGreen, size: 22),
                             SizedBox(width: 8),
                             Text(
                               'Riwayat Pelanggan',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: AdaptiveColor.resolve(context, Colors.white),
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -157,40 +158,40 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                         ),
                         const SizedBox(height: 12),
                         TextField(
-                          style: const TextStyle(color: Colors.white, fontSize: 13),
+                          style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13),
                           onChanged: (val) => setModalState(() => searchQuery = val),
                           decoration: InputDecoration(
                             hintText: 'Cari nama atau nomor pelanggan...',
-                            hintStyle: const TextStyle(color: Colors.white60, fontSize: 12),
-                            prefixIcon: const Icon(Icons.search, color: Colors.white70, size: 18),
+                            hintStyle: TextStyle(color: AdaptiveColor.resolve(context, Colors.white60), fontSize: 12),
+                            prefixIcon: Icon(Icons.search, color: AdaptiveColor.resolve(context, Colors.white70), size: 18),
                             filled: true,
                             fillColor: bgDark,
                             contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(10),
-                              borderSide: const BorderSide(color: cardBorder),
+                              borderSide: BorderSide(color: cardBorder),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(10),
-                              borderSide: const BorderSide(color: cardBorder),
+                              borderSide: BorderSide(color: cardBorder),
                             ),
                           ),
                         ),
                         const SizedBox(height: 12),
                         Expanded(
                           child: snapshot.connectionState == ConnectionState.waiting
-                              ? const Center(child: CircularProgressIndicator(color: accentRed))
+                              ? Center(child: CircularProgressIndicator(color: accentRed))
                               : filtered.isEmpty
-                                  ? const Center(
+                                  ? Center(
                                       child: Text(
                                         'Belum ada data pelanggan di database',
-                                        style: TextStyle(color: Colors.white70, fontSize: 13),
+                                        style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70), fontSize: 13),
                                       ),
                                     )
                                   : ListView.separated(
                                       itemCount: filtered.length,
                                       separatorBuilder: (_, _) =>
-                                          const Divider(color: cardBorder, height: 1),
+                                          Divider(color: cardBorder, height: 1),
                                       itemBuilder: (ctx, index) {
                                         final data =
                                             filtered[index].data() as Map<String, dynamic>? ?? {};
@@ -203,28 +204,28 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                                           contentPadding:
                                               const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                                           leading: CircleAvatar(
-                                            backgroundColor: const Color(0xFF1E293B),
+                                            backgroundColor: AdaptiveColor.resolve(context, Color(0xFF1E293B)),
                                             child: Text(
                                               nama.isNotEmpty ? nama[0].toUpperCase() : 'P',
-                                              style: const TextStyle(
-                                                color: Colors.white,
+                                              style: TextStyle(
+                                                color: AdaptiveColor.resolve(context, Colors.white),
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
                                           ),
                                           title: Text(
                                             nama,
-                                            style: const TextStyle(
-                                              color: Colors.white,
+                                            style: TextStyle(
+                                              color: AdaptiveColor.resolve(context, Colors.white),
                                               fontWeight: FontWeight.bold,
                                               fontSize: 13,
                                             ),
                                           ),
                                           subtitle: Text(
                                             nomor,
-                                            style: const TextStyle(color: Colors.white70, fontSize: 11),
+                                            style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70), fontSize: 11),
                                           ),
-                                          trailing: const Icon(
+                                          trailing: Icon(
                                             Icons.check_circle_outline_rounded,
                                             color: accentGreen,
                                             size: 20,
@@ -265,11 +266,11 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
         backgroundColor: cardBg,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: cardBorder),
+          side: BorderSide(color: cardBorder),
         ),
-        title: const Text(
+        title: Text(
           'Edit Data Pelanggan & Motor',
-          style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 16, fontWeight: FontWeight.bold),
         ),
         content: SingleChildScrollView(
           child: Column(
@@ -288,11 +289,11 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   margin: const EdgeInsets.only(bottom: 14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF142921),
+                    color: AdaptiveColor.resolve(context, Color(0xFF142921)),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xFF166534)),
+                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534))),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.history_rounded, color: accentGreen, size: 16),
@@ -309,28 +310,28 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                   ),
                 ),
               ),
-              const Text('Nama Pelanggan *', style: TextStyle(color: Colors.white, fontSize: 11)),
+              Text('Nama Pelanggan *', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 11)),
               const SizedBox(height: 6),
               TextField(
                 controller: nameCtrl,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13),
                 decoration: _buildInputDecoration('Contoh: Bpk. Budi'),
               ),
               const SizedBox(height: 12),
-              const Text('Motor / Kendaraan', style: TextStyle(color: Colors.white, fontSize: 11)),
+              Text('Motor / Kendaraan', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 11)),
               const SizedBox(height: 6),
               TextField(
                 controller: vehicleCtrl,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13),
                 decoration: _buildInputDecoration('Contoh: Honda Vario 160'),
               ),
               const SizedBox(height: 12),
-              const Text('No. WhatsApp / HP *', style: TextStyle(color: Colors.white, fontSize: 11)),
+              Text('No. WhatsApp / HP *', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 11)),
               const SizedBox(height: 6),
               TextField(
                 controller: phoneCtrl,
                 keyboardType: TextInputType.phone,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13),
                 decoration: _buildInputDecoration('Contoh: 081234567890'),
               ),
             ],
@@ -339,7 +340,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+            child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -354,7 +355,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
               });
               Navigator.pop(ctx);
             },
-            child: const Text('Simpan', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            child: Text('Simpan', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -466,7 +467,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       'Pilih Layanan Jasa Servis',
                       style: TextStyle(
                         color: textWhite,
@@ -477,12 +478,12 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF2E1C14),
+                        color: AdaptiveColor.resolve(context, Color(0xFF2E1C14)),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         '${filtered.length} Jasa',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: accentOrange,
                           fontSize: 10.5,
                           fontWeight: FontWeight.bold,
@@ -503,8 +504,8 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                   ),
                   child: TextField(
                     onChanged: (val) => setSheetState(() => searchQuery = val.trim()),
-                    style: const TextStyle(color: textWhite, fontSize: 12),
-                    decoration: const InputDecoration(
+                    style: TextStyle(color: textWhite, fontSize: 12),
+                    decoration: InputDecoration(
                       hintText: 'Cari layanan jasa servis...',
                       hintStyle: TextStyle(color: textDim, fontSize: 11),
                       prefixIcon: Icon(Icons.search_rounded, color: textDim, size: 18),
@@ -521,9 +522,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                     child: Center(
                       child: Column(
                         children: [
-                          const Icon(Icons.build_circle_outlined, color: textDim, size: 36),
+                          Icon(Icons.build_circle_outlined, color: textDim, size: 36),
                           const SizedBox(height: 8),
-                          const Text(
+                          Text(
                             'Layanan jasa servis tidak ditemukan',
                             style: TextStyle(color: textMuted, fontSize: 12),
                           ),
@@ -544,11 +545,11 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF161A24),
+                                color: AdaptiveColor.resolve(context, Color(0xFF161A24)),
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(color: cardBorder),
                               ),
-                              child: const Text(
+                              child: Text(
                                 '+ Buka Tambah Data Stok & Jasa',
                                 style: TextStyle(color: accentOrange, fontSize: 11, fontWeight: FontWeight.bold),
                               ),
@@ -600,13 +601,13 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                           child: Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF10131B),
+                              color: AdaptiveColor.resolve(context, Color(0xFF10131B)),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(color: cardBorder),
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.build_rounded, color: accentOrange, size: 18),
+                                Icon(Icons.build_rounded, color: accentOrange, size: 18),
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Column(
@@ -614,7 +615,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                                     children: [
                                       Text(
                                         j.name,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: textWhite,
                                           fontSize: 12.5,
                                           fontWeight: FontWeight.bold,
@@ -623,14 +624,14 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                                       const SizedBox(height: 2),
                                       Text(
                                         j.category ?? 'Layanan Servis',
-                                        style: const TextStyle(color: textDim, fontSize: 10),
+                                        style: TextStyle(color: textDim, fontSize: 10),
                                       ),
                                     ],
                                   ),
                                 ),
                                 Text(
                                   _formatRupiah(j.price),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: accentGreen,
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
@@ -695,7 +696,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       'Pilih Barang dari Stok',
                       style: TextStyle(
                         color: textWhite,
@@ -706,12 +707,12 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF142C1B),
+                        color: AdaptiveColor.resolve(context, Color(0xFF142C1B)),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         '${filtered.length} Barang',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: accentGreen,
                           fontSize: 10.5,
                           fontWeight: FontWeight.bold,
@@ -732,8 +733,8 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                   ),
                   child: TextField(
                     onChanged: (val) => setSheetState(() => searchQuery = val.trim()),
-                    style: const TextStyle(color: textWhite, fontSize: 12),
-                    decoration: const InputDecoration(
+                    style: TextStyle(color: textWhite, fontSize: 12),
+                    decoration: InputDecoration(
                       hintText: 'Cari nama barang...',
                       hintStyle: TextStyle(color: textDim, fontSize: 11),
                       prefixIcon: Icon(Icons.search_rounded, color: textDim, size: 18),
@@ -750,9 +751,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                     child: Center(
                       child: Column(
                         children: [
-                          const Icon(Icons.inventory_2_outlined, color: textDim, size: 36),
+                          Icon(Icons.inventory_2_outlined, color: textDim, size: 36),
                           const SizedBox(height: 8),
-                          const Text(
+                          Text(
                             'Barang tidak ditemukan di data stok',
                             style: TextStyle(color: textMuted, fontSize: 12),
                           ),
@@ -773,11 +774,11 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF161A24),
+                                color: AdaptiveColor.resolve(context, Color(0xFF161A24)),
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(color: cardBorder),
                               ),
-                              child: const Text(
+                              child: Text(
                                 '+ Buka Tambah Data Stok & Jasa',
                                 style: TextStyle(color: accentBlue, fontSize: 11, fontWeight: FontWeight.bold),
                               ),
@@ -829,13 +830,13 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                           child: Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF10131B),
+                              color: AdaptiveColor.resolve(context, Color(0xFF10131B)),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(color: cardBorder),
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.token_rounded, color: accentBlue, size: 18),
+                                Icon(Icons.token_rounded, color: accentBlue, size: 18),
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Column(
@@ -843,7 +844,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                                     children: [
                                       Text(
                                         item.name,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: textWhite,
                                           fontSize: 12.5,
                                           fontWeight: FontWeight.bold,
@@ -852,7 +853,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                                       const SizedBox(height: 2),
                                       Text(
                                         '${item.category} • Stok: ${item.stock} ${item.unit}',
-                                        style: const TextStyle(color: textDim, fontSize: 10),
+                                        style: TextStyle(color: textDim, fontSize: 10),
                                       ),
                                     ],
                                   ),
@@ -862,18 +863,18 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                                     margin: const EdgeInsets.only(right: 8),
                                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFF2A1014),
+                                      color: AdaptiveColor.resolve(context, Color(0xFF2A1014)),
                                       borderRadius: BorderRadius.circular(4),
                                       border: Border.all(color: accentRed.withValues(alpha: 0.5)),
                                     ),
-                                    child: const Text(
+                                    child: Text(
                                       'Habis',
                                       style: TextStyle(color: accentRed, fontSize: 9, fontWeight: FontWeight.bold),
                                     ),
                                   ),
                                 Text(
                                   _formatRupiah(item.sellPrice),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: accentGreen,
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
@@ -1017,7 +1018,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
         backgroundColor: cardBg,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: cardBorder),
+          side: BorderSide(color: cardBorder),
         ),
         title: Row(
           children: [
@@ -1029,8 +1030,8 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
             const SizedBox(width: 10),
             Text(
               'Konfirmasi Pembayaran $_paymentMethod',
-              style: const TextStyle(
-                color: Colors.white,
+              style: TextStyle(
+                color: AdaptiveColor.resolve(context, Colors.white),
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
@@ -1043,7 +1044,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
           children: [
             Text(
               'Apakah Anda yakin ingin memproses transaksi $_paymentMethod berikut?',
-              style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.4),
+              style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13, height: 1.4),
             ),
             const SizedBox(height: 12),
             Container(
@@ -1057,10 +1058,10 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'TOTAL TAGIHAN',
                     style: TextStyle(
-                      color: Colors.white70,
+                      color: AdaptiveColor.resolve(context, Colors.white70),
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.5,
@@ -1076,10 +1077,10 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text('Pelanggan : $_customerName', style: const TextStyle(color: Colors.white, fontSize: 12)),
-                  Text('Kontak    : $_customerPhone', style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                  Text('Pelanggan : $_customerName', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 12)),
+                  Text('Kontak    : $_customerPhone', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70), fontSize: 11)),
                   if (_vehicleInfo.isNotEmpty)
-                    Text('Motor     : $_vehicleInfo', style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                    Text('Motor     : $_vehicleInfo', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70), fontSize: 11)),
                 ],
               ),
             ),
@@ -1088,7 +1089,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogCtx, false),
-            child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+            child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -1096,9 +1097,9 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
             onPressed: () => Navigator.pop(dialogCtx, true),
-            child: const Text(
+            child: Text(
               'Ya, Lanjutkan',
-              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+              style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -1185,21 +1186,21 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
     return InputDecoration(
       hintText: hint,
       prefixText: prefix,
-      prefixStyle: const TextStyle(color: accentGreen, fontWeight: FontWeight.bold),
-      hintStyle: const TextStyle(color: textDim, fontSize: 12),
+      prefixStyle: TextStyle(color: accentGreen, fontWeight: FontWeight.bold),
+      hintStyle: TextStyle(color: textDim, fontSize: 12),
       filled: true,
       fillColor: bgDark,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: cardBorder),
+        borderSide: BorderSide(color: cardBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: cardBorder),
+        borderSide: BorderSide(color: cardBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: accentRed),
+        borderSide: BorderSide(color: accentRed),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
     );
@@ -1285,7 +1286,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
+                      Text(
                         'Daftar Item Transaksi',
                         style: TextStyle(
                           color: textWhite,
@@ -1296,13 +1297,13 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF191D2A),
+                          color: AdaptiveColor.resolve(context, Color(0xFF191D2A)),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: cardBorder, width: 1),
                         ),
                         child: Text(
                           '${_items.length} Item',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: textMuted,
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
@@ -1325,7 +1326,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                         border: Border.all(color: cardBorder),
                       ),
                       child: Column(
-                        children: const [
+                        children: [
                           Icon(Icons.shopping_basket_outlined, color: textDim, size: 36),
                           SizedBox(height: 8),
                           Text(
@@ -1348,11 +1349,11 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF11141E),
+                        color: AdaptiveColor.resolve(context, Color(0xFF11141E)),
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: cardBorder, width: 1),
                       ),
-                      child: const Center(
+                      child: Center(
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -1421,7 +1422,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Kasir & Transaksi',
                 style: TextStyle(
                   color: textWhite,
@@ -1434,7 +1435,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
               const SizedBox(height: 2),
               Text(
                 '$_trxCode • Kasir: $kasirName',
-                style: const TextStyle(
+                style: TextStyle(
                   color: textMuted,
                   fontSize: 10,
                   fontWeight: FontWeight.w500,
@@ -1451,11 +1452,11 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             decoration: BoxDecoration(
-              color: const Color(0xFF161B26),
+              color: AdaptiveColor.resolve(context, Color(0xFF161B26)),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: cardBorder),
             ),
-            child: const Row(
+            child: Row(
               children: [
                 Icon(Icons.save_outlined, color: accentGreen, size: 14),
                 SizedBox(width: 5),
@@ -1491,7 +1492,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'DATA PELANGGAN & MOTOR',
                   style: TextStyle(
                     color: textDim,
@@ -1516,7 +1517,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                   hasDetails
                       ? '$_vehicleInfo${_vehicleInfo.isNotEmpty && _customerPhone.isNotEmpty ? ' • ' : ''}$_customerPhone'
                       : 'Ketuk EDIT untuk mengisi info motor & kontak',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textDim,
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
@@ -1536,11 +1537,11 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF142921),
+                    color: AdaptiveColor.resolve(context, Color(0xFF142921)),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFF166534), width: 1),
+                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534)), width: 1),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
                       Icon(Icons.history_rounded, color: accentGreen, size: 13),
                       SizedBox(width: 4),
@@ -1562,14 +1563,14 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF142033),
+                    color: AdaptiveColor.resolve(context, Color(0xFF142033)),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFF1E3A8A), width: 1),
+                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E3A8A)), width: 1),
                   ),
-                  child: const Text(
+                  child: Text(
                     'EDIT',
                     style: TextStyle(
-                      color: Color(0xFF60A5FA),
+                      color: AdaptiveColor.resolve(context, Color(0xFF60A5FA)),
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                     ),
@@ -1620,7 +1621,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  const Icon(Icons.keyboard_arrow_down_rounded, color: textDim, size: 18),
+                  Icon(Icons.keyboard_arrow_down_rounded, color: textDim, size: 18),
                 ],
               ),
             ),
@@ -1635,7 +1636,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
               color: accentRed,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Text(
+            child: Text(
               '+ Tambah',
               style: TextStyle(
                 color: textWhite,
@@ -1668,7 +1669,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFF161B26),
+              color: AdaptiveColor.resolve(context, Color(0xFF161B26)),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: item.isService
@@ -1694,7 +1695,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
               children: [
                 Text(
                   item.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textWhite,
                     fontSize: 12.5,
                     fontWeight: FontWeight.bold,
@@ -1707,7 +1708,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                   item.isService
                       ? '${item.category} • ${item.quantity}x'
                       : 'Barang • Stok: $availableStock • ${item.quantity}x',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textMuted,
                     fontSize: 9.5,
                   ),
@@ -1718,7 +1719,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                     Flexible(
                       child: Text(
                         _formatRupiah(item.total),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: accentGreen,
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
@@ -1743,11 +1744,11 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                         width: 22,
                         height: 22,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF161A24),
+                          color: AdaptiveColor.resolve(context, Color(0xFF161A24)),
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(color: cardBorder),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Icon(Icons.remove, color: textMuted, size: 12),
                         ),
                       ),
@@ -1756,7 +1757,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                       padding: const EdgeInsets.symmetric(horizontal: 7),
                       child: Text(
                         '${item.quantity}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: textWhite,
                           fontSize: 11.5,
                           fontWeight: FontWeight.bold,
@@ -1784,7 +1785,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                         width: 22,
                         height: 22,
                         decoration: BoxDecoration(
-                          color: isMaxReached ? const Color(0xFF161820) : const Color(0xFF161A24),
+                          color: isMaxReached ? AdaptiveColor.resolve(context, Color(0xFF161820)) : AdaptiveColor.resolve(context, Color(0xFF161A24)),
                           borderRadius: BorderRadius.circular(6),
                           border: Border.all(color: isMaxReached ? textDim : cardBorder),
                         ),
@@ -1813,11 +1814,11 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
               width: 28,
               height: 28,
               decoration: BoxDecoration(
-                color: const Color(0xFF281116),
+                color: AdaptiveColor.resolve(context, Color(0xFF281116)),
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFF5A1E24), width: 1),
+                border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF5A1E24)), width: 1),
               ),
-              child: const Center(
+              child: Center(
                 child: Text(
                   '✕',
                   style: TextStyle(color: accentRed, fontSize: 11, fontWeight: FontWeight.bold),
@@ -1848,11 +1849,11 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
             children: [
               Text(
                 'Subtotal (${_items.length} item)',
-                style: const TextStyle(color: textMuted, fontSize: 11),
+                style: TextStyle(color: textMuted, fontSize: 11),
               ),
               Text(
                 _formatRupiah(_totalBayar),
-                style: const TextStyle(color: textWhite, fontSize: 11.5, fontWeight: FontWeight.w600),
+                style: TextStyle(color: textWhite, fontSize: 11.5, fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -1860,13 +1861,13 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Total Bayar',
                 style: TextStyle(color: textWhite, fontSize: 13, fontWeight: FontWeight.bold),
               ),
               Text(
                 _formatRupiah(_totalBayar),
-                style: const TextStyle(
+                style: TextStyle(
                   color: accentGreen,
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
@@ -1886,7 +1887,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 9),
                     decoration: BoxDecoration(
-                      color: _paymentMethod == 'Tunai' ? accentRed : const Color(0xFF101420),
+                      color: _paymentMethod == 'Tunai' ? accentRed : AdaptiveColor.resolve(context, Color(0xFF101420)),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: _paymentMethod == 'Tunai' ? accentRed : cardBorder,
@@ -1915,7 +1916,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 9),
                     decoration: BoxDecoration(
-                      color: _paymentMethod == 'QRIS' ? accentRed : const Color(0xFF101420),
+                      color: _paymentMethod == 'QRIS' ? accentRed : AdaptiveColor.resolve(context, Color(0xFF101420)),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: _paymentMethod == 'QRIS' ? accentRed : cardBorder,
@@ -1944,11 +1945,11 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFF0F1A2E),
+                color: AdaptiveColor.resolve(context, Color(0xFF0F1A2E)),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFF1E3A8A)),
+                border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E3A8A))),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Icon(Icons.qr_code_scanner_rounded, color: accentBlue, size: 24),
                   SizedBox(width: 10),

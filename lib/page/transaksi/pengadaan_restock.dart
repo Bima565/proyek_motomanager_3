@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 import '../../components/back_button_circle.dart';
 import '../../components/custom_calendar_dialog.dart';
 import '../../components/rupiah_formatter.dart';
@@ -20,17 +21,17 @@ class PengadaanRestockPage extends StatefulWidget {
 
 class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color inputBg = Color(0xFF0A0C10);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color accentBlue = Color(0xFF38BDF8);
-  static const Color accentOrange = Color(0xFFF59E0B);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF64748B);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get inputBg => AdaptiveColor.resolve(context, Color(0xFF0A0C10));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get accentBlue => AdaptiveColor.resolve(context, Color(0xFF38BDF8));
+  Color get accentOrange => AdaptiveColor.resolve(context, Color(0xFFF59E0B));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF64748B));
 
   // Input Manual Toko Pembelian (Tidak ada supplier tetap)
   final TextEditingController _tokoController = TextEditingController();
@@ -169,7 +170,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       'Pilih Barang dari Master Data',
                       style: TextStyle(
                         color: textWhite,
@@ -180,12 +181,12 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF142C1B),
+                        color: AdaptiveColor.resolve(context, Color(0xFF142C1B)),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         '${filtered.length} Barang',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: accentGreen,
                           fontSize: 10.5,
                           fontWeight: FontWeight.bold,
@@ -206,8 +207,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                   ),
                   child: TextField(
                     onChanged: (val) => setSheetState(() => searchQuery = val.trim()),
-                    style: const TextStyle(color: textWhite, fontSize: 12),
-                    decoration: const InputDecoration(
+                    style: TextStyle(color: textWhite, fontSize: 12),
+                    decoration: InputDecoration(
                       hintText: 'Cari nama atau kategori barang...',
                       hintStyle: TextStyle(color: textDim, fontSize: 11),
                       prefixIcon: Icon(Icons.search_rounded, color: textDim, size: 18),
@@ -228,20 +229,20 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF161E2E),
+                      color: AdaptiveColor.resolve(context, Color(0xFF161E2E)),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFF1E3A8A)),
+                      border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E3A8A))),
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.add_circle_outline_rounded, color: accentBlue, size: 18),
+                        Icon(Icons.add_circle_outline_rounded, color: accentBlue, size: 18),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             searchQuery.isNotEmpty
                                 ? '+ Tambah Barang Baru: "$searchQuery"'
                                 : '+ Tambah Barang Baru (Belum Terdaftar di Master Data)',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: accentBlue,
                               fontSize: 11.5,
                               fontWeight: FontWeight.bold,
@@ -260,16 +261,16 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                     child: Center(
                       child: Column(
                         children: [
-                          const Icon(Icons.inventory_2_outlined, color: textDim, size: 36),
+                          Icon(Icons.inventory_2_outlined, color: textDim, size: 36),
                           const SizedBox(height: 8),
                           Text(
                             searchQuery.isNotEmpty
                                 ? 'Barang "$searchQuery" belum ada di data stok.'
                                 : 'Master data stok masih kosong.',
-                            style: const TextStyle(color: textMuted, fontSize: 12),
+                            style: TextStyle(color: textMuted, fontSize: 12),
                           ),
                           const SizedBox(height: 4),
-                          const Text(
+                          Text(
                             'Gunakan tombol di atas untuk menambahkan barang baru.',
                             style: TextStyle(color: textDim, fontSize: 11),
                           ),
@@ -298,13 +299,13 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                           child: Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF10131B),
+                              color: AdaptiveColor.resolve(context, Color(0xFF10131B)),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(color: cardBorder),
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.token_rounded, color: accentBlue, size: 18),
+                                Icon(Icons.token_rounded, color: accentBlue, size: 18),
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Column(
@@ -312,7 +313,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                     children: [
                                       Text(
                                         item.name,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: textWhite,
                                           fontSize: 12.5,
                                           fontWeight: FontWeight.bold,
@@ -321,17 +322,17 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                       const SizedBox(height: 2),
                                       Text(
                                         '${item.category} • Stok: ${item.stock} ${item.unit}',
-                                        style: const TextStyle(color: textDim, fontSize: 10),
+                                        style: TextStyle(color: textDim, fontSize: 10),
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
                                         'Beli: ${_formatRupiah(item.buyPrice)} • Jual: ${_formatRupiah(item.sellPrice)}',
-                                        style: const TextStyle(color: textMuted, fontSize: 10),
+                                        style: TextStyle(color: textMuted, fontSize: 10),
                                       ),
                                     ],
                                   ),
                                 ),
-                                const Icon(Icons.chevron_right_rounded, color: textDim, size: 18),
+                                Icon(Icons.chevron_right_rounded, color: textDim, size: 18),
                               ],
                             ),
                           ),
@@ -352,8 +353,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
     final name = _namaBarangController.text.trim();
     if (name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Color(0xFF3B1517),
+        SnackBar(
+          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
           content: Text('Pilih barang dari stok atau ketik nama barang terlebih dahulu!'),
         ),
       );
@@ -363,8 +364,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
     final buyPrice = _parseNominal(_buyPriceController.text);
     if (buyPrice <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Color(0xFF3B1517),
+        SnackBar(
+          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
           content: Text('Harga modal beli harus lebih dari Rp 0!'),
         ),
       );
@@ -422,18 +423,18 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
           backgroundColor: cardBg,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: cardBorder),
+            side: BorderSide(color: cardBorder),
           ),
           title: Text(
             'Edit: ${item.name}',
-            style: const TextStyle(color: textWhite, fontSize: 14, fontWeight: FontWeight.bold),
+            style: TextStyle(color: textWhite, fontSize: 14, fontWeight: FontWeight.bold),
           ),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Harga Modal Beli (Rp)', style: TextStyle(color: Colors.white, fontSize: 11)),
+                Text('Harga Modal Beli (Rp)', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 11)),
                 const SizedBox(height: 6),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -445,8 +446,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                   child: TextField(
                     controller: buyCtrl,
                     keyboardType: TextInputType.number,
-                    style: const TextStyle(color: accentGreen, fontSize: 13, fontWeight: FontWeight.bold),
-                    decoration: const InputDecoration(
+                    style: TextStyle(color: accentGreen, fontSize: 13, fontWeight: FontWeight.bold),
+                    decoration: InputDecoration(
                       prefixText: 'Rp ',
                       prefixStyle: TextStyle(color: accentGreen, fontWeight: FontWeight.bold),
                       border: InputBorder.none,
@@ -467,7 +468,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text('Harga Jual Toko (Rp)', style: TextStyle(color: Colors.white, fontSize: 11)),
+                Text('Harga Jual Toko (Rp)', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 11)),
                 const SizedBox(height: 6),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -479,8 +480,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                   child: TextField(
                     controller: sellCtrl,
                     keyboardType: TextInputType.number,
-                    style: const TextStyle(color: accentBlue, fontSize: 13, fontWeight: FontWeight.bold),
-                    decoration: const InputDecoration(
+                    style: TextStyle(color: accentBlue, fontSize: 13, fontWeight: FontWeight.bold),
+                    decoration: InputDecoration(
                       prefixText: 'Rp ',
                       prefixStyle: TextStyle(color: accentBlue, fontWeight: FontWeight.bold),
                       border: InputBorder.none,
@@ -501,7 +502,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text('Jumlah Restock (Qty)', style: TextStyle(color: textMuted, fontSize: 11)),
+                Text('Jumlah Restock (Qty)', style: TextStyle(color: textMuted, fontSize: 11)),
                 const SizedBox(height: 6),
                 Row(
                   children: [
@@ -509,12 +510,12 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                       onPressed: () {
                         if (qty > 1) setDialogState(() => qty--);
                       },
-                      icon: const Icon(Icons.remove_circle_outline, color: textDim),
+                      icon: Icon(Icons.remove_circle_outline, color: textDim),
                     ),
-                    Text('$qty ${item.unit}', style: const TextStyle(color: textWhite, fontSize: 14, fontWeight: FontWeight.bold)),
+                    Text('$qty ${item.unit}', style: TextStyle(color: textWhite, fontSize: 14, fontWeight: FontWeight.bold)),
                     IconButton(
                       onPressed: () => setDialogState(() => qty++),
-                      icon: const Icon(Icons.add_circle_outline, color: accentGreen),
+                      icon: Icon(Icons.add_circle_outline, color: accentGreen),
                     ),
                   ],
                 ),
@@ -524,7 +525,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+              child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -543,7 +544,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                 }
                 Navigator.pop(ctx);
               },
-              child: const Text('Simpan', style: TextStyle(color: textWhite, fontWeight: FontWeight.bold)),
+              child: Text('Simpan', style: TextStyle(color: textWhite, fontWeight: FontWeight.bold)),
             ),
           ],
         ),
@@ -555,8 +556,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
   void _handleSaveRestock() async {
     if (_restockList.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Color(0xFF3B1517),
+        SnackBar(
+          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
           content: Text('Daftar pasokan barang restock masih kosong! Tambahkan barang terlebih dahulu.'),
         ),
       );
@@ -606,7 +607,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                   const SizedBox(width: 14),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Text(
                         'Pengadaan & Restock',
                         style: TextStyle(
@@ -645,14 +646,14 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Penanggung Jawab',
                           style: TextStyle(color: textMuted, fontSize: 10.5),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           buyer,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: textWhite,
                             fontSize: 13.5,
                             fontWeight: FontWeight.bold,
@@ -672,7 +673,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            const Text(
+                            Text(
                               'Tanggal Pembelian',
                               style: TextStyle(color: textMuted, fontSize: 9.5),
                             ),
@@ -680,11 +681,11 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(Icons.calendar_today_rounded, color: accentGreen, size: 12),
+                                Icon(Icons.calendar_today_rounded, color: accentGreen, size: 12),
                                 const SizedBox(width: 5),
                                 Text(
                                   _formatDateDisplay(_selectedDate),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: accentGreen,
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
@@ -714,7 +715,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      children: const [
+                      children: [
                         Icon(Icons.storefront_rounded, color: accentOrange, size: 16),
                         SizedBox(width: 8),
                         Text(
@@ -737,8 +738,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                       ),
                       child: TextField(
                         controller: _tokoController,
-                        style: const TextStyle(color: textWhite, fontSize: 13),
-                        decoration: const InputDecoration(
+                        style: TextStyle(color: textWhite, fontSize: 13),
+                        decoration: InputDecoration(
                           hintText: 'Masukkan nama toko pembelian (contoh: Toko Sumber Rejeki)...',
                           hintStyle: TextStyle(color: textDim, fontSize: 12),
                           border: InputBorder.none,
@@ -775,7 +776,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 9),
                               decoration: BoxDecoration(
-                                color: _inputMode == 0 ? const Color(0xFF16253B) : inputBg,
+                                color: _inputMode == 0 ? AdaptiveColor.resolve(context, Color(0xFF16253B)) : inputBg,
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   color: _inputMode == 0 ? accentBlue : cardBorder,
@@ -811,7 +812,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 9),
                               decoration: BoxDecoration(
-                                color: _inputMode == 1 ? const Color(0xFF281116) : inputBg,
+                                color: _inputMode == 1 ? AdaptiveColor.resolve(context, Color(0xFF281116)) : inputBg,
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   color: _inputMode == 1 ? accentRed : cardBorder,
@@ -883,7 +884,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                 ),
                               ),
                               const SizedBox(width: 4),
-                              const Icon(Icons.arrow_drop_down, color: textDim),
+                              Icon(Icons.arrow_drop_down, color: textDim),
                             ],
                           ),
                         ),
@@ -893,7 +894,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
 
                     // Input Nama Barang (Hanya jika mode barang baru manual)
                     if (_inputMode == 1) ...[
-                      const Text('Nama Barang Baru', style: TextStyle(color: textMuted, fontSize: 11)),
+                      Text('Nama Barang Baru', style: TextStyle(color: textMuted, fontSize: 11)),
                       const SizedBox(height: 6),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -904,8 +905,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                         ),
                         child: TextField(
                           controller: _namaBarangController,
-                          style: const TextStyle(color: textWhite, fontSize: 13),
-                          decoration: const InputDecoration(
+                          style: TextStyle(color: textWhite, fontSize: 13),
+                          decoration: InputDecoration(
                             hintText: 'Contoh: Kampas Rem Depan Vario 160...',
                             hintStyle: TextStyle(color: textDim, fontSize: 12),
                             border: InputBorder.none,
@@ -916,7 +917,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                       const SizedBox(height: 12),
 
                       // Input Kategori Barang Baru
-                      const Text('Kategori Barang', style: TextStyle(color: textMuted, fontSize: 11)),
+                      Text('Kategori Barang', style: TextStyle(color: textMuted, fontSize: 11)),
                       const SizedBox(height: 6),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -927,8 +928,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                         ),
                         child: TextField(
                           controller: _kategoriController,
-                          style: const TextStyle(color: textWhite, fontSize: 12),
-                          decoration: const InputDecoration(
+                          style: TextStyle(color: textWhite, fontSize: 12),
+                          decoration: InputDecoration(
                             hintText: 'Contoh: Pengereman, Oli, Ban, Kelistrikan...',
                             hintStyle: TextStyle(color: textDim, fontSize: 11),
                             border: InputBorder.none,
@@ -947,7 +948,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text('Harga Modal Beli (Rp)', style: TextStyle(color: textMuted, fontSize: 11)),
+                              Text('Harga Modal Beli (Rp)', style: TextStyle(color: textMuted, fontSize: 11)),
                               const SizedBox(height: 6),
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -958,7 +959,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                 ),
                                 child: Row(
                                   children: [
-                                    const Text(
+                                    Text(
                                       'Rp ',
                                       style: TextStyle(color: accentGreen, fontSize: 11, fontWeight: FontWeight.bold),
                                     ),
@@ -966,8 +967,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                       child: TextField(
                                         controller: _buyPriceController,
                                         keyboardType: TextInputType.number,
-                                        style: const TextStyle(color: accentGreen, fontSize: 12, fontWeight: FontWeight.bold),
-                                        decoration: const InputDecoration(
+                                        style: TextStyle(color: accentGreen, fontSize: 12, fontWeight: FontWeight.bold),
+                                        decoration: InputDecoration(
                                           hintText: '0',
                                           hintStyle: TextStyle(color: textDim, fontSize: 12),
                                           border: InputBorder.none,
@@ -1006,7 +1007,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text('Harga Jual Toko (Rp)', style: TextStyle(color: Colors.white, fontSize: 11)),
+                              Text('Harga Jual Toko (Rp)', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 11)),
                               const SizedBox(height: 6),
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -1017,7 +1018,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                 ),
                                 child: Row(
                                   children: [
-                                    const Text(
+                                    Text(
                                       'Rp ',
                                       style: TextStyle(color: accentBlue, fontSize: 11, fontWeight: FontWeight.bold),
                                     ),
@@ -1025,8 +1026,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                       child: TextField(
                                         controller: _sellPriceController,
                                         keyboardType: TextInputType.number,
-                                        style: const TextStyle(color: accentBlue, fontSize: 12, fontWeight: FontWeight.bold),
-                                        decoration: const InputDecoration(
+                                        style: TextStyle(color: accentBlue, fontSize: 12, fontWeight: FontWeight.bold),
+                                        decoration: InputDecoration(
                                           hintText: '0',
                                           hintStyle: TextStyle(color: textDim, fontSize: 12),
                                           border: InputBorder.none,
@@ -1066,7 +1067,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text('Jumlah Restock (Qty)', style: TextStyle(color: textMuted, fontSize: 11)),
+                              Text('Jumlah Restock (Qty)', style: TextStyle(color: textMuted, fontSize: 11)),
                               const SizedBox(height: 6),
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
@@ -1092,14 +1093,14 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                           borderRadius: BorderRadius.circular(6),
                                           border: Border.all(color: cardBorder),
                                         ),
-                                        child: const Center(
+                                        child: Center(
                                           child: Icon(Icons.remove, color: textMuted, size: 14),
                                         ),
                                       ),
                                     ),
                                     Text(
                                       '$_currentQty',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: textWhite,
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold,
@@ -1117,7 +1118,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                           borderRadius: BorderRadius.circular(6),
                                           border: Border.all(color: cardBorder),
                                         ),
-                                        child: const Center(
+                                        child: Center(
                                           child: Icon(Icons.add, color: textWhite, size: 14),
                                         ),
                                       ),
@@ -1136,7 +1137,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text('Satuan', style: TextStyle(color: textMuted, fontSize: 11)),
+                              Text('Satuan', style: TextStyle(color: textMuted, fontSize: 11)),
                               const SizedBox(height: 6),
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -1147,8 +1148,8 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                 ),
                                 child: TextField(
                                   controller: _unitController,
-                                  style: const TextStyle(color: textWhite, fontSize: 12),
-                                  decoration: const InputDecoration(
+                                  style: TextStyle(color: textWhite, fontSize: 12),
+                                  decoration: InputDecoration(
                                     hintText: 'Pcs',
                                     hintStyle: TextStyle(color: textDim, fontSize: 11),
                                     border: InputBorder.none,
@@ -1191,7 +1192,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Daftar Pasokan Restock',
                     style: TextStyle(
                       color: textWhite,
@@ -1202,14 +1203,14 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1E1418),
+                      color: AdaptiveColor.resolve(context, Color(0xFF1E1418)),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFF4C1D24)),
+                      border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF4C1D24))),
                     ),
                     child: Text(
                       '${_restockList.length} Item • $_totalItemCount Pcs',
-                      style: const TextStyle(
-                        color: Color(0xFFF87171),
+                      style: TextStyle(
+                        color: AdaptiveColor.resolve(context, Color(0xFFF87171)),
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                       ),
@@ -1229,7 +1230,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                     border: Border.all(color: cardBorder),
                   ),
                   child: Column(
-                    children: const [
+                    children: [
                       Icon(Icons.inventory_2_outlined, color: textDim, size: 36),
                       SizedBox(height: 8),
                       Text(
@@ -1266,11 +1267,11 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                             width: 38,
                             height: 38,
                             decoration: BoxDecoration(
-                              color: const Color(0xFF142033),
+                              color: AdaptiveColor.resolve(context, Color(0xFF142033)),
                               borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: const Color(0xFF1E3A8A)),
+                              border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E3A8A))),
                             ),
-                            child: const Center(
+                            child: Center(
                               child: Icon(Icons.token_rounded, color: accentBlue, size: 18),
                             ),
                           ),
@@ -1281,7 +1282,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                               children: [
                                 Text(
                                   item.name,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: textWhite,
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.bold,
@@ -1290,12 +1291,12 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                 const SizedBox(height: 2),
                                 Text(
                                   '${item.category} • Beli: ${_formatRupiah(item.buyPrice)} | Jual: ${_formatRupiah(item.sellPrice)}',
-                                  style: const TextStyle(color: textDim, fontSize: 10),
+                                  style: TextStyle(color: textDim, fontSize: 10),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
                                   '${item.quantity} ${item.unit} × ${_formatRupiah(item.buyPrice)} = ${_formatRupiah(item.subtotal)}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: accentGreen,
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w800,
@@ -1310,14 +1311,14 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF142033),
+                                color: AdaptiveColor.resolve(context, Color(0xFF142033)),
                                 borderRadius: BorderRadius.circular(6),
-                                border: Border.all(color: const Color(0xFF1E3A8A)),
+                                border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E3A8A))),
                               ),
-                              child: const Text(
+                              child: Text(
                                 'Edit',
                                 style: TextStyle(
-                                  color: Color(0xFF60A5FA),
+                                  color: AdaptiveColor.resolve(context, Color(0xFF60A5FA)),
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -1334,11 +1335,11 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                               width: 26,
                               height: 26,
                               decoration: BoxDecoration(
-                                color: const Color(0xFF281116),
+                                color: AdaptiveColor.resolve(context, Color(0xFF281116)),
                                 shape: BoxShape.circle,
-                                border: Border.all(color: const Color(0xFF5A1E24)),
+                                border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF5A1E24))),
                               ),
-                              child: const Center(
+                              child: Center(
                                 child: Text('✕', style: TextStyle(color: accentRed, fontSize: 10, fontWeight: FontWeight.bold)),
                               ),
                             ),
@@ -1364,21 +1365,21 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Total Item Pasokan', style: TextStyle(color: textMuted, fontSize: 11)),
-                        Text('$_totalItemCount Barang (${_restockList.length} Jenis)', style: const TextStyle(color: textWhite, fontSize: 12, fontWeight: FontWeight.bold)),
+                        Text('Total Item Pasokan', style: TextStyle(color: textMuted, fontSize: 11)),
+                        Text('$_totalItemCount Barang (${_restockList.length} Jenis)', style: TextStyle(color: textWhite, fontSize: 12, fontWeight: FontWeight.bold)),
                       ],
                     ),
                     const SizedBox(height: 8),
-                    const Divider(color: cardBorder),
+                    Divider(color: cardBorder),
                     const SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Total Modal Pembelian', style: TextStyle(color: textWhite, fontSize: 13, fontWeight: FontWeight.bold)),
+                        Text('Total Modal Pembelian', style: TextStyle(color: textWhite, fontSize: 13, fontWeight: FontWeight.bold)),
                         Text(
                           _formatRupiah(_totalModal),
-                          style: const TextStyle(
-                            color: Color(0xFFF87171),
+                          style: TextStyle(
+                            color: AdaptiveColor.resolve(context, Color(0xFFF87171)),
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
                           ),

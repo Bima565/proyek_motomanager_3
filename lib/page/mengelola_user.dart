@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../components/moto_bottom_nav.dart';
 import '../hooks/firebase_auth.dart';
 
@@ -19,14 +20,14 @@ class MengelolaUserPage extends StatefulWidget {
 class _MengelolaUserPageState extends State<MengelolaUserPage> {
   final AuthService _authService = AuthService();
 
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF2A35);
-  static const Color accentBlue = Color(0xFF3B82F6);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF9CA3AF);
-  static const Color textDim = Color(0xFF6B7280);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF2A35));
+  Color get accentBlue => AdaptiveColor.resolve(context, Color(0xFF3B82F6));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF9CA3AF));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF6B7280));
 
   Map<String, dynamic>? _liveUserData;
   final TextEditingController _searchController = TextEditingController();
@@ -89,9 +90,9 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
           backgroundColor: cardBg,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: cardBorder),
+            side: BorderSide(color: cardBorder),
           ),
-          title: const Text('Tambah Pengguna Baru',
+          title: Text('Tambah Pengguna Baru',
               style: TextStyle(
                   color: textWhite, fontSize: 16, fontWeight: FontWeight.bold)),
           content: SingleChildScrollView(
@@ -99,83 +100,83 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Nama Lengkap',
+                Text('Nama Lengkap',
                     style: TextStyle(color: textMuted, fontSize: 12)),
                 const SizedBox(height: 6),
                 TextField(
                   controller: nameController,
-                  style: const TextStyle(color: textWhite),
+                  style: TextStyle(color: textWhite),
                   decoration: InputDecoration(
                     hintText: 'Contoh: Budi Santoso',
-                    hintStyle: const TextStyle(color: textDim),
+                    hintStyle: TextStyle(color: textDim),
                     filled: true,
                     fillColor: bgDark,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: cardBorder),
+                      borderSide: BorderSide(color: cardBorder),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text('Email',
+                Text('Email',
                     style: TextStyle(color: textMuted, fontSize: 12)),
                 const SizedBox(height: 6),
                 TextField(
                   controller: emailController,
-                  style: const TextStyle(color: textWhite),
+                  style: TextStyle(color: textWhite),
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
                     hintText: 'user@motomanage.id',
-                    hintStyle: const TextStyle(color: textDim),
+                    hintStyle: TextStyle(color: textDim),
                     filled: true,
                     fillColor: bgDark,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: cardBorder),
+                      borderSide: BorderSide(color: cardBorder),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text('Nomor Telepon',
+                Text('Nomor Telepon',
                     style: TextStyle(color: textMuted, fontSize: 12)),
                 const SizedBox(height: 6),
                 TextField(
                   controller: phoneController,
                   keyboardType: TextInputType.phone,
-                  style: const TextStyle(color: textWhite),
+                  style: TextStyle(color: textWhite),
                   decoration: InputDecoration(
                     hintText: 'Contoh: 081234567890',
-                    hintStyle: const TextStyle(color: textDim),
+                    hintStyle: TextStyle(color: textDim),
                     filled: true,
                     fillColor: bgDark,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: cardBorder),
+                      borderSide: BorderSide(color: cardBorder),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text('Kata Sandi Awal',
+                Text('Kata Sandi Awal',
                     style: TextStyle(color: textMuted, fontSize: 12)),
                 const SizedBox(height: 6),
                 TextField(
                   controller: passwordController,
                   obscureText: obscurePassword,
-                  style: const TextStyle(color: textWhite),
+                  style: TextStyle(color: textWhite),
                   decoration: InputDecoration(
                     hintText: 'Minimal 6 karakter',
-                    hintStyle: const TextStyle(color: textDim),
+                    hintStyle: TextStyle(color: textDim),
                     filled: true,
                     fillColor: bgDark,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: cardBorder),
+                      borderSide: BorderSide(color: cardBorder),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
@@ -198,7 +199,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
           actions: [
             TextButton(
               onPressed: isLoading ? null : () => Navigator.pop(ctx),
-              child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+              child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -216,8 +217,8 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
 
                       if (name.isEmpty || email.isEmpty) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            backgroundColor: Color(0xFF3B1517),
+                          SnackBar(
+                            backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
                             content: Text('Nama dan email wajib diisi!'),
                           ),
                         );
@@ -244,7 +245,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                         if (mounted) {
                           messenger.showSnackBar(
                             SnackBar(
-                              backgroundColor: const Color(0xFF143322),
+                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
                               content: Text(
                                   'Pengguna $name berhasil ditambahkan ke Firebase!'),
                             ),
@@ -255,7 +256,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                         if (mounted) {
                           messenger.showSnackBar(
                             SnackBar(
-                              backgroundColor: const Color(0xFF3B1517),
+                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
                               content: Text('Gagal menambahkan pengguna: $e'),
                             ),
                           );
@@ -263,13 +264,13 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                       }
                     },
               child: isLoading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 18,
                       height: 18,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: Colors.white),
+                          strokeWidth: 2, color: AdaptiveColor.resolve(context, Colors.white)),
                     )
-                  : const Text('Tambah',
+                  : Text('Tambah',
                       style: TextStyle(color: textWhite)),
             ),
           ],
@@ -296,88 +297,88 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
           backgroundColor: cardBg,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: cardBorder),
+            side: BorderSide(color: cardBorder),
           ),
           title: Text('Edit Data ${user['nama_lengkap'] ?? 'Pengguna'}',
-              style: const TextStyle(
+              style: TextStyle(
                   color: textWhite, fontSize: 16, fontWeight: FontWeight.bold)),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Nama Lengkap',
+                Text('Nama Lengkap',
                     style: TextStyle(color: textMuted, fontSize: 12)),
                 const SizedBox(height: 6),
                 TextField(
                   controller: nameController,
-                  style: const TextStyle(color: textWhite),
+                  style: TextStyle(color: textWhite),
                   decoration: InputDecoration(
                     filled: true,
                     fillColor: bgDark,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: cardBorder),
+                      borderSide: BorderSide(color: cardBorder),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text('Email',
+                Text('Email',
                     style: TextStyle(color: textMuted, fontSize: 12)),
                 const SizedBox(height: 6),
                 TextField(
                   controller: emailController,
-                  style: const TextStyle(color: textWhite),
+                  style: TextStyle(color: textWhite),
                   decoration: InputDecoration(
                     filled: true,
                     fillColor: bgDark,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: cardBorder),
+                      borderSide: BorderSide(color: cardBorder),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text('Nomor Telepon',
+                Text('Nomor Telepon',
                     style: TextStyle(color: textMuted, fontSize: 12)),
                 const SizedBox(height: 6),
                 TextField(
                   controller: phoneController,
                   keyboardType: TextInputType.phone,
-                  style: const TextStyle(color: textWhite),
+                  style: TextStyle(color: textWhite),
                   decoration: InputDecoration(
                     hintText: 'Contoh: 081234567890',
-                    hintStyle: const TextStyle(color: textDim),
+                    hintStyle: TextStyle(color: textDim),
                     filled: true,
                     fillColor: bgDark,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: cardBorder),
+                      borderSide: BorderSide(color: cardBorder),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text('Password Baru',
+                Text('Password Baru',
                     style: TextStyle(color: textMuted, fontSize: 12)),
                 const SizedBox(height: 6),
                 TextField(
                   controller: passwordController,
                   obscureText: obscurePassword,
-                  style: const TextStyle(color: textWhite),
+                  style: TextStyle(color: textWhite),
                   decoration: InputDecoration(
                     hintText: 'Kosongkan jika tidak diubah',
-                    hintStyle: const TextStyle(color: textDim, fontSize: 12),
+                    hintStyle: TextStyle(color: textDim, fontSize: 12),
                     filled: true,
                     fillColor: bgDark,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: cardBorder),
+                      borderSide: BorderSide(color: cardBorder),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
@@ -400,7 +401,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
           actions: [
             TextButton(
               onPressed: isLoading ? null : () => Navigator.pop(ctx),
-              child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+              child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -438,7 +439,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                         if (mounted) {
                           messenger.showSnackBar(
                             SnackBar(
-                              backgroundColor: const Color(0xFF143322),
+                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
                               content: Text(
                                   'Data $name berhasil diperbarui di Firebase!'),
                             ),
@@ -449,7 +450,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                         if (mounted) {
                           messenger.showSnackBar(
                             SnackBar(
-                              backgroundColor: const Color(0xFF3B1517),
+                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
                               content: Text(
                                   'Gagal memperbarui pengguna: $e'),
                             ),
@@ -458,13 +459,13 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                       }
                     },
               child: isLoading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 18,
                       height: 18,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: Colors.white),
+                          strokeWidth: 2, color: AdaptiveColor.resolve(context, Colors.white)),
                     )
-                  : const Text('Simpan',
+                  : Text('Simpan',
                       style: TextStyle(color: textWhite)),
             ),
           ],
@@ -483,19 +484,19 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
         backgroundColor: cardBg,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: cardBorder),
+          side: BorderSide(color: cardBorder),
         ),
-        title: const Text('Konfirmasi Hapus',
+        title: Text('Konfirmasi Hapus',
             style: TextStyle(
                 color: textWhite, fontWeight: FontWeight.bold, fontSize: 16)),
         content: Text(
           'Apakah Anda yakin ingin menghapus pengguna $name dari database Firebase?',
-          style: const TextStyle(color: Colors.white, fontSize: 13.5),
+          style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13.5),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+            child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -511,7 +512,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                 if (mounted) {
                   messenger.showSnackBar(
                     SnackBar(
-                      backgroundColor: const Color(0xFF143322),
+                      backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
                       content: Text(
                           'Pengguna $name berhasil dihapus dari Firebase!'),
                     ),
@@ -521,14 +522,14 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                 if (mounted) {
                   messenger.showSnackBar(
                     SnackBar(
-                      backgroundColor: const Color(0xFF3B1517),
+                      backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
                       content: Text('Gagal menghapus pengguna: $e'),
                     ),
                   );
                 }
               }
             },
-            child: const Text('Hapus', style: TextStyle(color: textWhite)),
+            child: Text('Hapus', style: TextStyle(color: textWhite)),
           ),
         ],
       ),
@@ -559,13 +560,13 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
             height: 38,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF192336),
+              color: AdaptiveColor.resolve(context, Color(0xFF192336)),
               border: Border.all(color: accentBlue, width: 1.5),
             ),
             child: Center(
               child: Text(
                 initials,
-                style: const TextStyle(
+                style: TextStyle(
                   color: accentBlue,
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
@@ -585,7 +586,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                     Flexible(
                       child: Text(
                         name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: textWhite,
                           fontSize: 12.5,
                           fontWeight: FontWeight.bold,
@@ -599,14 +600,14 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF132338),
+                        color: AdaptiveColor.resolve(context, Color(0xFF132338)),
                         borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: const Color(0xFF1E3A5F)),
+                        border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E3A5F))),
                       ),
                       child: Text(
                         role,
-                        style: const TextStyle(
-                          color: Color(0xFF60A5FA),
+                        style: TextStyle(
+                          color: AdaptiveColor.resolve(context, Color(0xFF60A5FA)),
                           fontSize: 8.5,
                           fontWeight: FontWeight.w700,
                         ),
@@ -617,7 +618,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                 const SizedBox(height: 3),
                 Text(
                   '$email • $telpDisplay',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textMuted,
                     fontSize: 10,
                     fontWeight: FontWeight.w500,
@@ -635,10 +636,10 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
             child: Container(
               padding: const EdgeInsets.all(7),
               decoration: BoxDecoration(
-                color: const Color(0xFF1D2333),
+                color: AdaptiveColor.resolve(context, Color(0xFF1D2333)),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.edit_rounded,
+              child: Icon(Icons.edit_rounded,
                   color: textMuted, size: 15),
             ),
           ),
@@ -650,10 +651,10 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
             child: Container(
               padding: const EdgeInsets.all(7),
               decoration: BoxDecoration(
-                color: const Color(0xFF2B191E),
+                color: AdaptiveColor.resolve(context, Color(0xFF2B191E)),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.delete_outline_rounded,
+              child: Icon(Icons.delete_outline_rounded,
                   color: accentRed, size: 15),
             ),
           ),
@@ -691,7 +692,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
+                      children: [
                         Text(
                           'Kelola Pengguna',
                           style: TextStyle(
@@ -749,16 +750,16 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                 ),
                 child: TextField(
                   controller: _searchController,
-                  style: const TextStyle(color: textWhite, fontSize: 13),
+                  style: TextStyle(color: textWhite, fontSize: 13),
                   onChanged: (val) => setState(() => _searchQuery = val.trim().toLowerCase()),
                   decoration: InputDecoration(
                     hintText: 'Cari nama atau email pengguna...',
-                    hintStyle: const TextStyle(color: textDim, fontSize: 12),
+                    hintStyle: TextStyle(color: textDim, fontSize: 12),
                     prefixIcon:
-                        const Icon(Icons.search_rounded, color: textDim, size: 18),
+                        Icon(Icons.search_rounded, color: textDim, size: 18),
                     suffixIcon: _searchQuery.isNotEmpty
                         ? IconButton(
-                            icon: const Icon(Icons.close_rounded,
+                            icon: Icon(Icons.close_rounded,
                                 color: textDim, size: 16),
                             onPressed: () {
                               _searchController.clear();
@@ -779,7 +780,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                 stream: _authService.streamUsers(),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Padding(
+                    return Padding(
                       padding: EdgeInsets.symmetric(vertical: 40),
                       child: Center(
                         child: CircularProgressIndicator(
@@ -801,7 +802,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                       ),
                       child: Text(
                         'Gagal memuat pengguna: ${snapshot.error}',
-                        style: const TextStyle(color: accentRed, fontSize: 12),
+                        style: TextStyle(color: accentRed, fontSize: 12),
                       ),
                     );
                   }
@@ -857,14 +858,14 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                       child: Center(
                         child: Column(
                           children: [
-                            const Icon(Icons.people_outline_rounded,
+                            Icon(Icons.people_outline_rounded,
                                 color: textDim, size: 36),
                             const SizedBox(height: 10),
                             Text(
                               _searchQuery.isNotEmpty
                                   ? 'Tidak ada pengguna yang cocok dengan "$_searchQuery"'
                                   : 'Belum ada pengguna kasir/admin terdaftar.',
-                              style: const TextStyle(
+                              style: TextStyle(
                                   color: textMuted, fontSize: 12),
                               textAlign: TextAlign.center,
                             ),
@@ -881,7 +882,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Text(
                           'Daftar Pengguna (${filteredUsers.length})',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: textMuted,
                             fontSize: 11.5,
                             fontWeight: FontWeight.w600,

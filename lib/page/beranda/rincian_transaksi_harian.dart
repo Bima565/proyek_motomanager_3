@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 import '../../components/custom_calendar_dialog.dart';
 import '../../components/rupiah_formatter.dart';
 import '../../services/transaksi_service.dart';
@@ -15,16 +16,16 @@ class RincianTransaksiHarianPage extends StatefulWidget {
 }
 
 class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage> {
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentBlue = Color(0xFF3B82F6);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color accentOrange = Color(0xFFF59E0B);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF64748B);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentBlue => AdaptiveColor.resolve(context, Color(0xFF3B82F6));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get accentOrange => AdaptiveColor.resolve(context, Color(0xFFF59E0B));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF64748B));
 
   late DateTime _selectedDate;
 
@@ -171,7 +172,7 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
+                      Text(
                         'Daftar Transaksi per Jam',
                         style: TextStyle(
                           color: textWhite,
@@ -182,13 +183,13 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF0D2818),
+                          color: AdaptiveColor.resolve(context, Color(0xFF0D2818)),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFF166534), width: 1),
+                          border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534)), width: 1),
                         ),
                         child: Text(
                           '✓ $displayMotorCount Selesai',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: accentGreen,
                             fontSize: 9.5,
                             fontWeight: FontWeight.bold,
@@ -262,19 +263,19 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                       ),
                       child: Column(
                         children: [
-                          const Icon(Icons.receipt_long_outlined, color: textDim, size: 32),
+                          Icon(Icons.receipt_long_outlined, color: textDim, size: 32),
                           const SizedBox(height: 10),
                           Text(
                             'Belum ada transaksi pada ${_selectedDate.day} ${_namaBulanSingkat[_selectedDate.month - 1]} ${_selectedDate.year}',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textWhite,
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           const SizedBox(height: 4),
-                          const Text(
+                          Text(
                             'Ketuk tombol tanggal di pojok kanan atas untuk memilih tanggal lain.',
                             textAlign: TextAlign.center,
                             style: TextStyle(color: textDim, fontSize: 10.5),
@@ -305,7 +306,7 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
               shape: BoxShape.circle,
               border: Border.all(color: cardBorder, width: 1),
             ),
-            child: const Icon(Icons.chevron_left_rounded, color: textWhite, size: 22),
+            child: Icon(Icons.chevron_left_rounded, color: textWhite, size: 22),
           ),
         ),
         const SizedBox(width: 12),
@@ -313,7 +314,7 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Rincian Transaksi',
                 style: TextStyle(
                   color: textWhite,
@@ -324,7 +325,7 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
               const SizedBox(height: 2),
               Text(
                 subtitleDate,
-                style: const TextStyle(
+                style: TextStyle(
                   color: textMuted,
                   fontSize: 10,
                   fontWeight: FontWeight.w500,
@@ -355,18 +356,18 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.calendar_month_outlined, color: accentBlue, size: 14),
+                Icon(Icons.calendar_month_outlined, color: accentBlue, size: 14),
                 const SizedBox(width: 5),
                 Text(
                   '${_selectedDate.day} ${_namaBulanSingkat[_selectedDate.month - 1]}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textWhite,
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(width: 2),
-                const Icon(Icons.arrow_drop_down, color: textDim, size: 16),
+                Icon(Icons.arrow_drop_down, color: textDim, size: 16),
               ],
             ),
           ),
@@ -401,7 +402,7 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Aktivitas Layanan per Jam',
                 style: TextStyle(
                   color: textWhite,
@@ -412,13 +413,13 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0D2818),
+                  color: AdaptiveColor.resolve(context, Color(0xFF0D2818)),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFF166534), width: 1),
+                  border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534)), width: 1),
                 ),
                 child: Text(
                   'Total: ${formatRupiah(totalHarian)}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: accentGreen,
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
@@ -465,12 +466,12 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                       children: [
                         Text(
                           '▼ Part (${(partHarian / 1000).round()}k)',
-                          style: const TextStyle(color: Color(0xFF3B82F6), fontSize: 8.5, fontWeight: FontWeight.w600),
+                          style: TextStyle(color: AdaptiveColor.resolve(context, Color(0xFF3B82F6)), fontSize: 8.5, fontWeight: FontWeight.w600),
                         ),
                         const SizedBox(width: 12),
                         Text(
                           '▲ Servis (${(servisHarian / 1000).round()}k)',
-                          style: const TextStyle(color: accentRed, fontSize: 8.5, fontWeight: FontWeight.w600),
+                          style: TextStyle(color: accentRed, fontSize: 8.5, fontWeight: FontWeight.w600),
                         ),
                       ],
                     ),
@@ -495,7 +496,7 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                           height: 46,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            border: Border.all(color: const Color(0xFF3B82F6), width: 3),
+                            border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF3B82F6)), width: 3),
                           ),
                           child: Center(
                             child: Column(
@@ -503,9 +504,9 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                               children: [
                                 Text(
                                   '$motorCount',
-                                  style: const TextStyle(color: textWhite, fontSize: 13, fontWeight: FontWeight.bold),
+                                  style: TextStyle(color: textWhite, fontSize: 13, fontWeight: FontWeight.bold),
                                 ),
-                                const Text(
+                                Text(
                                   'MOTOR',
                                   style: TextStyle(color: textDim, fontSize: 6.5, fontWeight: FontWeight.bold),
                                 ),
@@ -518,11 +519,11 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Servis ($servisPct%)', style: const TextStyle(color: textMuted, fontSize: 8.5)),
-                              Text(formatRupiah(servisHarian), style: const TextStyle(color: Color(0xFFFF3B44), fontSize: 9.5, fontWeight: FontWeight.bold)),
+                              Text('Servis ($servisPct%)', style: TextStyle(color: textMuted, fontSize: 8.5)),
+                              Text(formatRupiah(servisHarian), style: TextStyle(color: AdaptiveColor.resolve(context, Color(0xFFFF3B44)), fontSize: 9.5, fontWeight: FontWeight.bold)),
                               const SizedBox(height: 3),
-                              Text('Barang ($partPct%)', style: const TextStyle(color: textMuted, fontSize: 8.5)),
-                              Text(formatRupiah(partHarian), style: const TextStyle(color: Color(0xFF60A5FA), fontSize: 9.5, fontWeight: FontWeight.bold)),
+                              Text('Barang ($partPct%)', style: TextStyle(color: textMuted, fontSize: 8.5)),
+                              Text(formatRupiah(partHarian), style: TextStyle(color: AdaptiveColor.resolve(context, Color(0xFF60A5FA)), fontSize: 9.5, fontWeight: FontWeight.bold)),
                             ],
                           ),
                         ),
@@ -531,7 +532,7 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                     const SizedBox(height: 8),
                     Text(
                       'Kasir: $kasirName',
-                      style: const TextStyle(color: textDim, fontSize: 8, fontWeight: FontWeight.w500),
+                      style: TextStyle(color: textDim, fontSize: 8, fontWeight: FontWeight.w500),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -570,7 +571,7 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
         Text(
           label,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: textMuted, fontSize: 7.5, height: 1.05),
+          style: TextStyle(color: textMuted, fontSize: 7.5, height: 1.05),
         ),
       ],
     );
@@ -604,25 +605,25 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1B202D),
+                      color: AdaptiveColor.resolve(context, Color(0xFF1B202D)),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
                       time,
-                      style: const TextStyle(color: textMuted, fontSize: 9, fontWeight: FontWeight.w600),
+                      style: TextStyle(color: textMuted, fontSize: 9, fontWeight: FontWeight.w600),
                     ),
                   ),
                   const SizedBox(width: 6),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                     decoration: BoxDecoration(
-                      color: isQris ? const Color(0xFF112239) : const Color(0xFF0F2B1D),
+                      color: isQris ? AdaptiveColor.resolve(context, Color(0xFF112239)) : AdaptiveColor.resolve(context, Color(0xFF0F2B1D)),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
                       paymentType,
                       style: TextStyle(
-                        color: isQris ? const Color(0xFF60A5FA) : accentGreen,
+                        color: isQris ? AdaptiveColor.resolve(context, Color(0xFF60A5FA)) : accentGreen,
                         fontSize: 9,
                         fontWeight: FontWeight.bold,
                       ),
@@ -632,7 +633,7 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
               ),
               Text(
                 total,
-                style: const TextStyle(
+                style: TextStyle(
                   color: accentGreen,
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
@@ -643,7 +644,7 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
           const SizedBox(height: 8),
           Text(
             customerName,
-            style: const TextStyle(
+            style: TextStyle(
               color: textWhite,
               fontSize: 11.5,
               fontWeight: FontWeight.bold,
@@ -656,14 +657,14 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF26190F),
+                    color: AdaptiveColor.resolve(context, Color(0xFF26190F)),
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: const Color(0xFF5A391A), width: 0.8),
+                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF5A391A)), width: 0.8),
                   ),
                   child: Center(
                     child: Text(
                       servisDesc,
-                      style: const TextStyle(color: accentOrange, fontSize: 8.5, fontWeight: FontWeight.w600),
+                      style: TextStyle(color: accentOrange, fontSize: 8.5, fontWeight: FontWeight.w600),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -675,14 +676,14 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0C192E),
+                    color: AdaptiveColor.resolve(context, Color(0xFF0C192E)),
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: const Color(0xFF1D3B66), width: 0.8),
+                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1D3B66)), width: 0.8),
                   ),
                   child: Center(
                     child: Text(
                       partDesc,
-                      style: const TextStyle(color: Color(0xFF60A5FA), fontSize: 8.5, fontWeight: FontWeight.w600),
+                      style: TextStyle(color: AdaptiveColor.resolve(context, Color(0xFF60A5FA)), fontSize: 8.5, fontWeight: FontWeight.w600),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

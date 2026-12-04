@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 /// Tombol kembali berbentuk lingkaran tema gelap khas MotoManage.
 /// Dipakai seragam di header berbagai halaman navigasi sub-menu.
@@ -20,14 +21,14 @@ class BackButtonCircle extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: const Color(0xFF151821),
+          color: AdaptiveColor.resolve(context, Color(0xFF151821)),
           shape: BoxShape.circle,
-          border: Border.all(color: const Color(0xFF222634), width: 1),
+          border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF222634)), width: 1),
         ),
-        child: const Center(
+        child: Center(
           child: Icon(
             Icons.chevron_left_rounded,
-            color: Color(0xFFFFFFFF),
+            color: AdaptiveColor.resolve(context, Color(0xFFFFFFFF)),
             size: 24,
           ),
         ),

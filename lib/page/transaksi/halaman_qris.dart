@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 import '../../components/back_button_circle.dart';
 import '../../components/rupiah_formatter.dart';
 import '../../services/transaksi_service.dart';
@@ -24,15 +25,15 @@ class HalamanQrisPage extends StatefulWidget {
 
 class _HalamanQrisPageState extends State<HalamanQrisPage> {
   // Palet Warna Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color accentBlue = Color(0xFF38BDF8);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF64748B);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get accentBlue => AdaptiveColor.resolve(context, Color(0xFF38BDF8));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF64748B));
 
   bool _isProcessing = false;
 
@@ -46,9 +47,9 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
           backgroundColor: cardBg,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: cardBorder),
+            side: BorderSide(color: cardBorder),
           ),
-          title: const Row(
+          title: Row(
             children: [
               Icon(Icons.verified_user_rounded, color: accentGreen, size: 24),
               SizedBox(width: 10),
@@ -66,9 +67,9 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Pastikan dana pembayaran telah berhasil masuk ke mutasi/notifikasi bengkel:',
-                style: TextStyle(color: Colors.white, fontSize: 13, height: 1.4),
+                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13, height: 1.4),
               ),
               const SizedBox(height: 14),
               Container(
@@ -82,10 +83,10 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'TOTAL PEMBAYARAN',
                       style: TextStyle(
-                        color: Colors.white70,
+                        color: AdaptiveColor.resolve(context, Colors.white70),
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0.5,
@@ -94,7 +95,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
                     const SizedBox(height: 4),
                     Text(
                       formatRupiah(widget.transaksi.totalBayar),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: accentGreen,
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -103,7 +104,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
                     const SizedBox(height: 6),
                     Text(
                       'Pelanggan: ${widget.transaksi.customerName}',
-                      style: const TextStyle(color: Colors.white, fontSize: 12),
+                      style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 12),
                     ),
                   ],
                 ),
@@ -113,7 +114,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
           actions: [
             TextButton(
               onPressed: _isProcessing ? null : () => Navigator.pop(dialogCtx),
-              child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+              child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
             ),
             ElevatedButton(
               onPressed: _isProcessing
@@ -212,7 +213,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
   Widget _buildHeader() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: bgDark,
         border: Border(bottom: BorderSide(color: cardBorder, width: 1)),
       ),
@@ -224,7 +225,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Pembayaran QRIS',
                   style: TextStyle(
                     color: textWhite,
@@ -234,7 +235,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
                 ),
                 Text(
                   widget.transaksi.code,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: accentBlue,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -246,11 +247,11 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: const Color(0xFF1E293B),
+              color: AdaptiveColor.resolve(context, Color(0xFF1E293B)),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xFF334155)),
+              border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF334155))),
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.qr_code_2_rounded, color: accentBlue, size: 16),
@@ -282,7 +283,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
       ),
       child: Column(
         children: [
-          const Text(
+          Text(
             'TOTAL YANG HARUS DIBAYAR',
             style: TextStyle(
               color: textDim,
@@ -294,7 +295,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
           const SizedBox(height: 6),
           Text(
             formatRupiah(widget.transaksi.totalBayar),
-            style: const TextStyle(
+            style: TextStyle(
               color: textWhite,
               fontSize: 26,
               fontWeight: FontWeight.w900,
@@ -302,7 +303,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
             ),
           ),
           const SizedBox(height: 12),
-          const Divider(color: cardBorder, height: 1),
+          Divider(color: cardBorder, height: 1),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -323,12 +324,12 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
       children: [
         Text(
           label,
-          style: const TextStyle(color: textDim, fontSize: 10),
+          style: TextStyle(color: textDim, fontSize: 10),
         ),
         const SizedBox(height: 2),
         Text(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             color: textWhite,
             fontSize: 12,
             fontWeight: FontWeight.w600,
@@ -355,11 +356,11 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
             width: double.infinity,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AdaptiveColor.resolve(context, Colors.white),
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.3),
+                  color: AdaptiveColor.resolve(context, Colors.black).withValues(alpha: 0.3),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -375,17 +376,17 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
                   return Container(
                     width: double.infinity,
                     height: 320,
-                    color: Colors.grey.shade200,
-                    child: const Center(
+                    color: AdaptiveColor.resolve(context, Colors.grey.shade200),
+                    child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.broken_image_rounded, color: Colors.grey, size: 48),
+                          Icon(Icons.broken_image_rounded, color: AdaptiveColor.resolve(context, Colors.grey), size: 48),
                           SizedBox(height: 8),
                           Text(
                             'Gambar QRIS tidak ditemukan\n(assets/qrris/qris_pembayaran.jpg)',
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.black54, fontSize: 10),
+                            style: TextStyle(color: AdaptiveColor.resolve(context, Colors.black54), fontSize: 10),
                           ),
                         ],
                       ),
@@ -396,7 +397,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
             ),
           ),
           const SizedBox(height: 14),
-          const Text(
+          Text(
             'MotoManage Workshop Digital Pay',
             style: TextStyle(
               color: textWhite,
@@ -405,7 +406,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
             ),
           ),
           const SizedBox(height: 4),
-          const Text(
+          Text(
             'Mendukung GoPay, OVO, DANA, BCA, Mandiri, BRI, & Semua Bank/e-Wallet',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -423,19 +424,19 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFF0F172A),
+        color: AdaptiveColor.resolve(context, Color(0xFF0F172A)),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFF1E293B)),
+        border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E293B))),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.info_outline_rounded, color: accentBlue, size: 20),
+          Icon(Icons.info_outline_rounded, color: accentBlue, size: 20),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
                   'Instruksi Pembayaran Pelanggan:',
                   style: TextStyle(
@@ -464,7 +465,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
   Widget _buildBottomAction() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: bgDark,
         border: Border(top: BorderSide(color: cardBorder, width: 1)),
       ),
@@ -482,7 +483,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
             elevation: 0,
           ),
           child: _isProcessing
-              ? const SizedBox(
+              ? SizedBox(
                   width: 22,
                   height: 22,
                   child: CircularProgressIndicator(

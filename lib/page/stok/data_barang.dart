@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 import '../../components/back_button_circle.dart';
 import '../../components/moto_bottom_nav.dart';
 import '../../components/rupiah_formatter.dart';
@@ -27,15 +28,15 @@ class DataBarangPage extends StatefulWidget {
 
 class _DataBarangPageState extends State<DataBarangPage> {
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentYellow = Color(0xFFFBBF24);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF6B7280);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentYellow => AdaptiveColor.resolve(context, Color(0xFFFBBF24));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF6B7280));
 
   final TextEditingController _searchController = TextEditingController();
   String _selectedCategory = 'Semua';
@@ -55,9 +56,9 @@ class _DataBarangPageState extends State<DataBarangPage> {
         backgroundColor: cardBg,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: cardBorder),
+          side: BorderSide(color: cardBorder),
         ),
-        title: const Row(
+        title: Row(
           children: [
             Icon(Icons.warning_amber_rounded, color: accentRed, size: 22),
             SizedBox(width: 8),
@@ -73,12 +74,12 @@ class _DataBarangPageState extends State<DataBarangPage> {
         ),
         content: Text(
           'Apakah Anda yakin ingin menghapus barang "${item.name}"? Data yang dihapus tidak dapat dikembalikan.',
-          style: const TextStyle(color: Colors.white, fontSize: 13),
+          style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+            child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -105,7 +106,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                 PopupNotifikasi.success(context, 'Barang "${item.name}" berhasil dihapus');
               }
             },
-            child: const Text(
+            child: Text(
               'Hapus',
               style: TextStyle(
                 color: textWhite,
@@ -131,9 +132,9 @@ class _DataBarangPageState extends State<DataBarangPage> {
         backgroundColor: cardBg,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: cardBorder),
+          side: BorderSide(color: cardBorder),
         ),
-        title: const Row(
+        title: Row(
           children: [
             Icon(Icons.warning_amber_rounded, color: accentRed, size: 22),
             SizedBox(width: 8),
@@ -151,12 +152,12 @@ class _DataBarangPageState extends State<DataBarangPage> {
           barangsWithCat.isEmpty
               ? 'Apakah Anda yakin ingin menghapus kategori "$category" dari database Firebase?'
               : 'Apakah Anda yakin ingin menghapus kategori "$category" dari database Firebase?\n\nTerdapat ${barangsWithCat.length} barang pada kategori ini. Kategori barang tersebut akan diubah menjadi "Lainnya".',
-          style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.4),
+          style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13, height: 1.4),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+            child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -176,7 +177,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                 PopupNotifikasi.success(context, 'Kategori "$category" berhasil dihapus dari Firebase');
               }
             },
-            child: const Text(
+            child: Text(
               'Hapus',
               style: TextStyle(
                 color: textWhite,
@@ -262,7 +263,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                     // 4. Daftar Barang Cards
                     Expanded(
                       child: filtered.isEmpty
-                          ? const Center(
+                          ? Center(
                               child: Text(
                                 'Tidak ada barang yang sesuai.',
                                 style: TextStyle(color: textDim, fontSize: 13),
@@ -322,7 +323,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Data Barang',
                 style: TextStyle(
                   color: textWhite,
@@ -333,7 +334,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
               const SizedBox(height: 2),
               Text(
                 '$totalProduk Total Produk • $totalKritis Kritis',
-                style: const TextStyle(
+                style: TextStyle(
                   color: textMuted,
                   fontSize: 11,
                   fontWeight: FontWeight.w500,
@@ -360,12 +361,12 @@ class _DataBarangPageState extends State<DataBarangPage> {
           controller: _searchController,
           textAlignVertical: TextAlignVertical.center,
           onChanged: (_) => setState(() {}),
-          style: const TextStyle(color: textWhite, fontSize: 13),
+          style: TextStyle(color: textWhite, fontSize: 13),
           decoration: InputDecoration(
             isDense: true,
             hintText: 'Cari nama barang atau kode...',
-            hintStyle: const TextStyle(color: textDim, fontSize: 12),
-            prefixIcon: const Icon(Icons.search_rounded, color: textDim, size: 18),
+            hintStyle: TextStyle(color: textDim, fontSize: 12),
+            prefixIcon: Icon(Icons.search_rounded, color: textDim, size: 18),
             prefixIconConstraints: const BoxConstraints(minWidth: 42, minHeight: 44),
             suffixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 44),
             suffixIcon: _searchController.text.isNotEmpty
@@ -375,7 +376,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                       _searchController.clear();
                       setState(() {});
                     },
-                    child: const Center(
+                    child: Center(
                       child: Icon(
                         Icons.close_rounded,
                         color: textDim,
@@ -447,10 +448,10 @@ class _DataBarangPageState extends State<DataBarangPage> {
                       child: Container(
                         padding: const EdgeInsets.all(2),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.25),
+                          color: AdaptiveColor.resolve(context, Colors.black).withValues(alpha: 0.25),
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.close_rounded,
                           size: 13,
                           color: textWhite,
@@ -474,15 +475,15 @@ class _DataBarangPageState extends State<DataBarangPage> {
     if (item.isCritical) {
       iconBorderColor = accentRed;
       stockBadgeColor = accentRed;
-      stockBadgeBg = const Color(0xFF3A161B);
+      stockBadgeBg = AdaptiveColor.resolve(context, Color(0xFF3A161B));
     } else if (item.isWarning) {
       iconBorderColor = accentYellow;
       stockBadgeColor = accentYellow;
-      stockBadgeBg = const Color(0xFF3A2F16);
+      stockBadgeBg = AdaptiveColor.resolve(context, Color(0xFF3A2F16));
     } else {
       iconBorderColor = accentGreen;
       stockBadgeColor = accentGreen;
-      stockBadgeBg = const Color(0xFF132F1F);
+      stockBadgeBg = AdaptiveColor.resolve(context, Color(0xFF132F1F));
     }
 
     return Container(
@@ -503,7 +504,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFF191D2A),
+              color: AdaptiveColor.resolve(context, Color(0xFF191D2A)),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: iconBorderColor.withValues(alpha: 0.7), width: 1.5),
             ),
@@ -524,7 +525,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
               children: [
                 Text(
                   item.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textWhite,
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
@@ -535,7 +536,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                 const SizedBox(height: 2),
                 Text(
                   item.category,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textDim,
                     fontSize: 11,
                   ),
@@ -545,7 +546,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                   children: [
                     Text(
                       _formatRupiah(item.sellPrice),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: accentGreen,
                         fontSize: 12.5,
                         fontWeight: FontWeight.w800,
@@ -555,7 +556,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                     Expanded(
                       child: Text(
                         item.lastUpdated,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: textDim,
                           fontSize: 10,
                         ),
@@ -607,14 +608,14 @@ class _DataBarangPageState extends State<DataBarangPage> {
                       width: 28,
                       height: 28,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF142033),
+                        color: AdaptiveColor.resolve(context, Color(0xFF142033)),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: const Color(0xFF1E3A8A)),
+                        border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E3A8A))),
                       ),
-                      child: const Center(
+                      child: Center(
                         child: Icon(
                           Icons.edit_rounded,
-                          color: Color(0xFF60A5FA),
+                          color: AdaptiveColor.resolve(context, Color(0xFF60A5FA)),
                           size: 14,
                         ),
                       ),
@@ -629,11 +630,11 @@ class _DataBarangPageState extends State<DataBarangPage> {
                       width: 28,
                       height: 28,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF281116),
+                        color: AdaptiveColor.resolve(context, Color(0xFF281116)),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: const Color(0xFF5A1E24)),
+                        border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF5A1E24))),
                       ),
-                      child: const Center(
+                      child: Center(
                         child: Icon(
                           Icons.delete_outline_rounded,
                           color: accentRed,
@@ -675,7 +676,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
       context: context,
       isScrollControlled: true,
       backgroundColor: cardBg,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         side: BorderSide(color: cardBorder),
       ),
@@ -702,16 +703,16 @@ class _DataBarangPageState extends State<DataBarangPage> {
                 ),
               ),
               const SizedBox(height: 14),
-              const Text(
+              Text(
                 'Edit Data Barang',
                 style: TextStyle(color: textWhite, fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 14),
-              const Text('Nama Barang', style: TextStyle(color: textMuted, fontSize: 11)),
+              Text('Nama Barang', style: TextStyle(color: textMuted, fontSize: 11)),
               const SizedBox(height: 4),
               TextField(
                 controller: nameCtrl,
-                style: const TextStyle(color: textWhite, fontSize: 13),
+                style: TextStyle(color: textWhite, fontSize: 13),
                 decoration: _buildInputDeco('Nama barang'),
               ),
               const SizedBox(height: 10),
@@ -721,12 +722,12 @@ class _DataBarangPageState extends State<DataBarangPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Harga Beli', style: TextStyle(color: textMuted, fontSize: 11)),
+                        Text('Harga Beli', style: TextStyle(color: textMuted, fontSize: 11)),
                         const SizedBox(height: 4),
                         TextField(
                           controller: buyPriceCtrl,
                           keyboardType: TextInputType.number,
-                          style: const TextStyle(color: textWhite, fontSize: 13),
+                          style: TextStyle(color: textWhite, fontSize: 13),
                           decoration: _buildInputDeco('Harga Beli', prefix: 'Rp '),
                           onChanged: (val) {
                             final clean = val.replaceAll(RegExp(r'[^0-9]'), '');
@@ -749,12 +750,12 @@ class _DataBarangPageState extends State<DataBarangPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Harga Jual', style: TextStyle(color: textMuted, fontSize: 11)),
+                        Text('Harga Jual', style: TextStyle(color: textMuted, fontSize: 11)),
                         const SizedBox(height: 4),
                         TextField(
                           controller: sellPriceCtrl,
                           keyboardType: TextInputType.number,
-                          style: const TextStyle(color: textWhite, fontSize: 13),
+                          style: TextStyle(color: textWhite, fontSize: 13),
                           decoration: _buildInputDeco('Harga Jual', prefix: 'Rp '),
                           onChanged: (val) {
                             final clean = val.replaceAll(RegExp(r'[^0-9]'), '');
@@ -784,12 +785,12 @@ class _DataBarangPageState extends State<DataBarangPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Beli Tambah Stok', style: TextStyle(color: textMuted, fontSize: 11)),
+                        Text('Beli Tambah Stok', style: TextStyle(color: textMuted, fontSize: 11)),
                         const SizedBox(height: 4),
                         TextField(
                           controller: tambahStokCtrl,
                           keyboardType: TextInputType.number,
-                          style: const TextStyle(color: textWhite, fontSize: 13),
+                          style: TextStyle(color: textWhite, fontSize: 13),
                           decoration: _buildInputDeco('0', suffix: 'Pcs'),
                           onChanged: (_) => setModalState(() {}),
                         ),
@@ -806,20 +807,20 @@ class _DataBarangPageState extends State<DataBarangPage> {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Biaya Beli Stok', style: TextStyle(color: textMuted, fontSize: 11)),
+                          Text('Biaya Beli Stok', style: TextStyle(color: textMuted, fontSize: 11)),
                           const SizedBox(height: 4),
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                             decoration: BoxDecoration(
-                              color: totalBeli > 0 ? const Color(0xFF22161A) : bgDark,
+                              color: totalBeli > 0 ? AdaptiveColor.resolve(context, Color(0xFF22161A)) : bgDark,
                               borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: totalBeli > 0 ? const Color(0xFF5A1E27) : cardBorder),
+                              border: Border.all(color: totalBeli > 0 ? AdaptiveColor.resolve(context, Color(0xFF5A1E27)) : cardBorder),
                             ),
                             child: Text(
                               totalBeli > 0 ? formatRupiah(totalBeli) : 'Rp 0',
                               style: TextStyle(
-                                color: totalBeli > 0 ? const Color(0xFFF87171) : textDim,
+                                color: totalBeli > 0 ? AdaptiveColor.resolve(context, Color(0xFFF87171)) : textDim,
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -833,7 +834,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
               ),
               const SizedBox(height: 10),
 
-              const Text('Kategori Barang', style: TextStyle(color: textMuted, fontSize: 11)),
+              Text('Kategori Barang', style: TextStyle(color: textMuted, fontSize: 11)),
               const SizedBox(height: 4),
               Container(
                 width: double.infinity,
@@ -848,8 +849,8 @@ class _DataBarangPageState extends State<DataBarangPage> {
                     value: selectedCat,
                     isExpanded: true,
                     dropdownColor: cardBg,
-                    icon: const Icon(Icons.keyboard_arrow_down, color: textDim, size: 18),
-                    style: const TextStyle(color: textWhite, fontSize: 12),
+                    icon: Icon(Icons.keyboard_arrow_down, color: textDim, size: 18),
+                    style: TextStyle(color: textWhite, fontSize: 12),
                     items: availableCats
                         .map((c) => DropdownMenuItem(
                               value: c,
@@ -873,7 +874,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                       style: TextButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
-                      child: const Text('Batal', style: TextStyle(color: textDim)),
+                      child: Text('Batal', style: TextStyle(color: textDim)),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -941,7 +942,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                                     : 'Barang "$n" berhasil diperbarui!');
                         }
                       },
-                      child: const Text('Simpan Perubahan', style: TextStyle(color: textWhite, fontSize: 12.5, fontWeight: FontWeight.bold)),
+                      child: Text('Simpan Perubahan', style: TextStyle(color: textWhite, fontSize: 12.5, fontWeight: FontWeight.bold)),
                     ),
                   ),
                 ],
@@ -957,24 +958,24 @@ class _DataBarangPageState extends State<DataBarangPage> {
     return InputDecoration(
       hintText: hint,
       prefixText: prefix,
-      prefixStyle: const TextStyle(color: textWhite, fontSize: 13),
+      prefixStyle: TextStyle(color: textWhite, fontSize: 13),
       suffixText: suffix,
-      suffixStyle: const TextStyle(color: textDim, fontSize: 11),
-      hintStyle: const TextStyle(color: textDim, fontSize: 12),
+      suffixStyle: TextStyle(color: textDim, fontSize: 11),
+      hintStyle: TextStyle(color: textDim, fontSize: 12),
       filled: true,
       fillColor: bgDark,
       contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: cardBorder),
+        borderSide: BorderSide(color: cardBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: cardBorder),
+        borderSide: BorderSide(color: cardBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: accentRed),
+        borderSide: BorderSide(color: accentRed),
       ),
     );
   }
@@ -984,8 +985,8 @@ class _DataBarangPageState extends State<DataBarangPage> {
       onPressed: _openTambahBarang,
       backgroundColor: accentRed,
       elevation: 4,
-      icon: const Icon(Icons.add_rounded, color: textWhite, size: 20),
-      label: const Text(
+      icon: Icon(Icons.add_rounded, color: textWhite, size: 20),
+      label: Text(
         'Tambah Barang',
         style: TextStyle(
           color: textWhite,

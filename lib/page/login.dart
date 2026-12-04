@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../components/create_password_dialog.dart';
 import '../components/password_forget.dart';
 import '../components/popup_notifkasi.dart';
@@ -30,13 +31,13 @@ class _LoginPageState extends State<LoginPage> {
   bool _isLoading = false;
 
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0F1015);
-  static const Color inputBg = Color(0xFF151821);
-  static const Color inputBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF2026);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF8E95A2);
-  static const Color textDim = Color(0xFF6B7280);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0F1015));
+  Color get inputBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get inputBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF2026));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF8E95A2));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF6B7280));
 
   @override
   void initState() {
@@ -132,20 +133,20 @@ class _LoginPageState extends State<LoginPage> {
 
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              backgroundColor: const Color(0xFF143322),
+              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
-                side: const BorderSide(color: Color(0xFF22C55E), width: 1),
+                side: BorderSide(color: AdaptiveColor.resolve(context, Color(0xFF22C55E)), width: 1),
               ),
               content: Row(
                 children: [
-                  const Icon(Icons.check_circle_outline, color: Color(0xFF22C55E)),
+                  Icon(Icons.check_circle_outline, color: AdaptiveColor.resolve(context, Color(0xFF22C55E))),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       'Pendaftaran berhasil! Selamat datang, $nama',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: textWhite,
                         fontWeight: FontWeight.w500,
                       ),
@@ -176,20 +177,20 @@ class _LoginPageState extends State<LoginPage> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: const Color(0xFF3B1517),
+            backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: accentRed, width: 1),
+              side: BorderSide(color: accentRed, width: 1),
             ),
             content: Row(
               children: [
-                const Icon(Icons.error_outline_rounded, color: accentRed),
+                Icon(Icons.error_outline_rounded, color: accentRed),
                 SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     errorMessage,
-                    style: const TextStyle(color: textWhite),
+                    style: TextStyle(color: textWhite),
                   ),
                 ),
               ],
@@ -240,8 +241,8 @@ class _LoginPageState extends State<LoginPage> {
             await _authService.signOut();
             if (!mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                backgroundColor: Color(0xFF3B1517),
+              SnackBar(
+                backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
                 behavior: SnackBarBehavior.floating,
                 content: Text(
                   'Pendaftaran belum selesai: Kata sandi wajib dibuat untuk akun baru.',
@@ -262,20 +263,20 @@ class _LoginPageState extends State<LoginPage> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: const Color(0xFF143322),
+            backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: Color(0xFF22C55E), width: 1),
+              side: BorderSide(color: AdaptiveColor.resolve(context, Color(0xFF22C55E)), width: 1),
             ),
             content: Row(
               children: [
-                const Icon(Icons.check_circle_outline, color: Color(0xFF22C55E)),
+                Icon(Icons.check_circle_outline, color: AdaptiveColor.resolve(context, Color(0xFF22C55E))),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     'Berhasil masuk Google: $nama ($role)',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: textWhite,
                       fontWeight: FontWeight.w500,
                     ),
@@ -331,11 +332,11 @@ class _LoginPageState extends State<LoginPage> {
                           width: 52,
                           height: 52,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF13151D),
+                            color: AdaptiveColor.resolve(context, Color(0xFF13151D)),
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(color: accentRed, width: 1.5),
                           ),
-                          child: const Center(
+                          child: Center(
                             child: Icon(
                               Icons.two_wheeler_rounded,
                               color: accentRed,
@@ -344,7 +345,7 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                         ),
                         const SizedBox(width: 14),
-                        const Column(
+                        Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
@@ -444,7 +445,7 @@ class _LoginPageState extends State<LoginPage> {
                     // --- 3. HEADING ---
                     Text(
                       _isRegisterMode ? 'Daftar Akun Baru' : 'Masuk ke Akun',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: textWhite,
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
@@ -456,7 +457,7 @@ class _LoginPageState extends State<LoginPage> {
                       _isRegisterMode
                           ? 'Daftarkan akun bengkel baru dengan kata sandi terverifikasi'
                           : 'Silakan masukkan password akun bengkel Anda',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: textMuted,
                         fontSize: 13.5,
                         fontWeight: FontWeight.w400,
@@ -466,7 +467,7 @@ class _LoginPageState extends State<LoginPage> {
 
                     // --- 4. INPUT NAMA LENGKAP (KHUSUS REGISTER) ---
                     if (_isRegisterMode) ...[
-                      const Text(
+                      Text(
                         'Nama Lengkap',
                         style: TextStyle(
                           color: textWhite,
@@ -477,11 +478,11 @@ class _LoginPageState extends State<LoginPage> {
                       const SizedBox(height: 8),
                       TextFormField(
                         controller: _nameRegisterController,
-                        style: const TextStyle(color: textWhite, fontSize: 14),
+                        style: TextStyle(color: textWhite, fontSize: 14),
                         decoration: InputDecoration(
                           hintText: 'Contoh: Sugeng Santoso',
-                          hintStyle: const TextStyle(color: textDim, fontSize: 13.5),
-                          prefixIcon: const Icon(
+                          hintStyle: TextStyle(color: textDim, fontSize: 13.5),
+                          prefixIcon: Icon(
                             Icons.person_outline_rounded,
                             color: textDim,
                             size: 20,
@@ -494,20 +495,20 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: inputBorder, width: 1),
+                            borderSide: BorderSide(color: inputBorder, width: 1),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: accentRed, width: 1.5),
+                            borderSide: BorderSide(color: accentRed, width: 1.5),
                           ),
                           errorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: Colors.redAccent),
+                            borderSide: BorderSide(color: AdaptiveColor.resolve(context, Colors.redAccent)),
                           ),
                           focusedErrorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide:
-                                const BorderSide(color: Colors.redAccent, width: 1.5),
+                                BorderSide(color: AdaptiveColor.resolve(context, Colors.redAccent), width: 1.5),
                           ),
                         ),
                         validator: (value) {
@@ -521,7 +522,7 @@ class _LoginPageState extends State<LoginPage> {
                     ],
 
                     // --- 5. INPUT EMAIL ---
-                    const Text(
+                    Text(
                       'Email',
                       style: TextStyle(
                         color: textWhite,
@@ -532,12 +533,12 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 8),
                     TextFormField(
                       controller: _emailController,
-                      style: const TextStyle(color: textWhite, fontSize: 14),
+                      style: TextStyle(color: textWhite, fontSize: 14),
                       keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
                         hintText: 'Masukan Email',
-                        hintStyle: const TextStyle(color: textDim, fontSize: 13.5),
-                        prefixIcon: const Icon(
+                        hintStyle: TextStyle(color: textDim, fontSize: 13.5),
+                        prefixIcon: Icon(
                           Icons.mail_outline_rounded,
                           color: textDim,
                           size: 20,
@@ -550,20 +551,20 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: inputBorder, width: 1),
+                          borderSide: BorderSide(color: inputBorder, width: 1),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: accentRed, width: 1.5),
+                          borderSide: BorderSide(color: accentRed, width: 1.5),
                         ),
                         errorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.redAccent),
+                          borderSide: BorderSide(color: AdaptiveColor.resolve(context, Colors.redAccent)),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide:
-                              const BorderSide(color: Colors.redAccent, width: 1.5),
+                              BorderSide(color: AdaptiveColor.resolve(context, Colors.redAccent), width: 1.5),
                         ),
                       ),
                       validator: (value) {
@@ -580,7 +581,7 @@ class _LoginPageState extends State<LoginPage> {
 
                     // --- 6. INPUT NO TELEPON (KHUSUS REGISTER) ---
                     if (_isRegisterMode) ...[
-                      const Text(
+                      Text(
                         'No Telepon (WhatsApp)',
                         style: TextStyle(
                           color: textWhite,
@@ -591,12 +592,12 @@ class _LoginPageState extends State<LoginPage> {
                       const SizedBox(height: 8),
                       TextFormField(
                         controller: _phoneRegisterController,
-                        style: const TextStyle(color: textWhite, fontSize: 14),
+                        style: TextStyle(color: textWhite, fontSize: 14),
                         keyboardType: TextInputType.phone,
                         decoration: InputDecoration(
                           hintText: '081234567890',
-                          hintStyle: const TextStyle(color: textDim, fontSize: 13.5),
-                          prefixIcon: const Icon(
+                          hintStyle: TextStyle(color: textDim, fontSize: 13.5),
+                          prefixIcon: Icon(
                             Icons.phone_outlined,
                             color: textDim,
                             size: 20,
@@ -609,20 +610,20 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: inputBorder, width: 1),
+                            borderSide: BorderSide(color: inputBorder, width: 1),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: accentRed, width: 1.5),
+                            borderSide: BorderSide(color: accentRed, width: 1.5),
                           ),
                           errorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: Colors.redAccent),
+                            borderSide: BorderSide(color: AdaptiveColor.resolve(context, Colors.redAccent)),
                           ),
                           focusedErrorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide:
-                                const BorderSide(color: Colors.redAccent, width: 1.5),
+                                BorderSide(color: AdaptiveColor.resolve(context, Colors.redAccent), width: 1.5),
                           ),
                         ),
                       ),
@@ -630,7 +631,7 @@ class _LoginPageState extends State<LoginPage> {
                     ],
 
                     // --- 7. INPUT KATA SANDI ---
-                    const Text(
+                    Text(
                       'Kata Sandi',
                       style: TextStyle(
                         color: textWhite,
@@ -642,11 +643,11 @@ class _LoginPageState extends State<LoginPage> {
                     TextFormField(
                       controller: _passwordController,
                       obscureText: _obscurePassword,
-                      style: const TextStyle(color: textWhite, fontSize: 14),
+                      style: TextStyle(color: textWhite, fontSize: 14),
                       decoration: InputDecoration(
                         hintText: 'Masukan Password',
-                        hintStyle: const TextStyle(color: textDim, fontSize: 13.5),
-                        prefixIcon: const Icon(
+                        hintStyle: TextStyle(color: textDim, fontSize: 13.5),
+                        prefixIcon: Icon(
                           Icons.lock_outline_rounded,
                           color: textDim,
                           size: 20,
@@ -673,20 +674,20 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: inputBorder, width: 1),
+                          borderSide: BorderSide(color: inputBorder, width: 1),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: accentRed, width: 1.5),
+                          borderSide: BorderSide(color: accentRed, width: 1.5),
                         ),
                         errorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Colors.redAccent),
+                          borderSide: BorderSide(color: AdaptiveColor.resolve(context, Colors.redAccent)),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide:
-                              const BorderSide(color: Colors.redAccent, width: 1.5),
+                              BorderSide(color: AdaptiveColor.resolve(context, Colors.redAccent), width: 1.5),
                         ),
                       ),
                       validator: (value) {
@@ -714,7 +715,7 @@ class _LoginPageState extends State<LoginPage> {
                     // --- 8. INPUT KONFIRMASI KATA SANDI (KHUSUS REGISTER) ---
                     if (_isRegisterMode) ...[
                       const SizedBox(height: 18),
-                      const Text(
+                      Text(
                         'Konfirmasi Kata Sandi',
                         style: TextStyle(
                           color: textWhite,
@@ -726,11 +727,11 @@ class _LoginPageState extends State<LoginPage> {
                       TextFormField(
                         controller: _confirmPasswordController,
                         obscureText: _obscureConfirmPassword,
-                        style: const TextStyle(color: textWhite, fontSize: 14),
+                        style: TextStyle(color: textWhite, fontSize: 14),
                         decoration: InputDecoration(
                           hintText: '••••••••••',
-                          hintStyle: const TextStyle(color: textDim, fontSize: 16),
-                          prefixIcon: const Icon(
+                          hintStyle: TextStyle(color: textDim, fontSize: 16),
+                          prefixIcon: Icon(
                             Icons.lock_reset_rounded,
                             color: textDim,
                             size: 20,
@@ -757,20 +758,20 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: inputBorder, width: 1),
+                            borderSide: BorderSide(color: inputBorder, width: 1),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: accentRed, width: 1.5),
+                            borderSide: BorderSide(color: accentRed, width: 1.5),
                           ),
                           errorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: Colors.redAccent),
+                            borderSide: BorderSide(color: AdaptiveColor.resolve(context, Colors.redAccent)),
                           ),
                           focusedErrorBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide:
-                                const BorderSide(color: Colors.redAccent, width: 1.5),
+                                BorderSide(color: AdaptiveColor.resolve(context, Colors.redAccent), width: 1.5),
                           ),
                         ),
                         validator: (value) {
@@ -802,8 +803,8 @@ class _LoginPageState extends State<LoginPage> {
                               _passwordController.clear();
                               if (context.mounted) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    backgroundColor: Color(0xFF143322),
+                                  SnackBar(
+                                    backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
                                     behavior: SnackBarBehavior.floating,
                                     content: Text(
                                       'Password berhasil diperbarui! Silakan masuk dengan password baru Anda.',
@@ -813,7 +814,7 @@ class _LoginPageState extends State<LoginPage> {
                               }
                             }
                           },
-                          child: const Padding(
+                          child: Padding(
                             padding: EdgeInsets.symmetric(vertical: 4.0),
                             child: Text(
                               'Lupa kata sandi?',
@@ -842,13 +843,13 @@ class _LoginPageState extends State<LoginPage> {
                           backgroundColor: accentRed,
                           foregroundColor: textWhite,
                           elevation: 0,
-                          disabledBackgroundColor: const Color(0x80FF2026),
+                          disabledBackgroundColor: AdaptiveColor.resolve(context, Color(0x80FF2026)),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
                         child: _isLoading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 22,
                                 height: 22,
                                 child: CircularProgressIndicator(
@@ -881,14 +882,14 @@ class _LoginPageState extends State<LoginPage> {
                             text: _isRegisterMode
                                 ? 'Sudah memiliki akun? '
                                 : 'Belum memiliki akun? ',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textMuted,
                               fontSize: 13,
                             ),
                             children: [
                               TextSpan(
                                 text: _isRegisterMode ? 'Masuk' : 'Daftar Sekarang',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: accentRed,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -901,7 +902,7 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 20),
 
                     // --- 12. DIVIDER "atau" ---
-                    const Row(
+                    Row(
                       children: [
                         Expanded(
                           child: Divider(
@@ -939,12 +940,12 @@ class _LoginPageState extends State<LoginPage> {
                         style: OutlinedButton.styleFrom(
                           backgroundColor: inputBg,
                           foregroundColor: textWhite,
-                          side: const BorderSide(color: inputBorder, width: 1),
+                          side: BorderSide(color: inputBorder, width: 1),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             GoogleIconWidget(size: 22),
@@ -983,7 +984,7 @@ class GoogleIconWidget extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: Colors.white,
         shape: BoxShape.circle,
       ),
@@ -1003,7 +1004,7 @@ class _GoogleLogoPainter extends CustomPainter {
     canvas.scale(scale, scale);
 
     // 1. Blue Path (#4285F4)
-    final bluePaint = Paint()..color = const Color(0xFF4285F4);
+    final bluePaint = Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF4285F4));
     final bluePath = Path()
       ..moveTo(46.98, 24.55)
       ..cubicTo(46.98, 22.98, 46.83, 21.46, 46.6, 20.0)
@@ -1017,7 +1018,7 @@ class _GoogleLogoPainter extends CustomPainter {
     canvas.drawPath(bluePath, bluePaint);
 
     // 2. Green Path (#34A853)
-    final greenPaint = Paint()..color = const Color(0xFF34A853);
+    final greenPaint = Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF34A853));
     final greenPath = Path()
       ..moveTo(24.0, 48.0)
       ..cubicTo(30.48, 48.0, 35.93, 45.87, 39.89, 42.2)
@@ -1030,7 +1031,7 @@ class _GoogleLogoPainter extends CustomPainter {
     canvas.drawPath(greenPath, greenPaint);
 
     // 3. Yellow Path (#FBBC05)
-    final yellowPaint = Paint()..color = const Color(0xFFFBBC05);
+    final yellowPaint = Paint()..color = AdaptiveColor.resolveStatic(Color(0xFFFBBC05));
     final yellowPath = Path()
       ..moveTo(10.53, 28.59)
       ..cubicTo(10.05, 27.14, 9.77, 25.6, 9.77, 24.0)
@@ -1043,7 +1044,7 @@ class _GoogleLogoPainter extends CustomPainter {
     canvas.drawPath(yellowPath, yellowPaint);
 
     // 4. Red Path (#EA4335)
-    final redPaint = Paint()..color = const Color(0xFFEA4335);
+    final redPaint = Paint()..color = AdaptiveColor.resolveStatic(Color(0xFFEA4335));
     final redPath = Path()
       ..moveTo(24.0, 9.5)
       ..cubicTo(27.54, 9.5, 30.71, 10.72, 33.21, 13.1)

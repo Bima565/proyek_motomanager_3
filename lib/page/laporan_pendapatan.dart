@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../components/custom_calendar_dialog.dart';
 import '../components/moto_bottom_nav.dart';
 import '../components/rupiah_formatter.dart';
@@ -27,16 +28,16 @@ class LaporanPendapatanPage extends StatefulWidget {
 
 class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentBlue = Color(0xFF38BDF8);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color accentYellow = Color(0xFFFBBF24);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF64748B);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentBlue => AdaptiveColor.resolve(context, Color(0xFF38BDF8));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get accentYellow => AdaptiveColor.resolve(context, Color(0xFFFBBF24));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF64748B));
 
   String _selectedFilter = '30 Hari';
   String _adminCashFilter = 'Semua'; // 'Semua' | 'Masuk' | 'Keluar'
@@ -510,7 +511,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Laporan Arus Kas',
                       style: TextStyle(
                         color: textWhite,
@@ -524,7 +525,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       _currentUserName.isNotEmpty
                           ? 'Kasir / Admin: $_currentUserName'
                           : 'Keuangan Masuk & Keluar Bengkel',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: textMuted,
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
@@ -536,13 +537,13 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF132238),
+                  color: AdaptiveColor.resolve(context, Color(0xFF132238)),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: accentBlue.withValues(alpha: 0.5)),
                 ),
                 child: Text(
                   roleLabel.toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: accentBlue,
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
@@ -568,7 +569,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 child: Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0F1E17),
+                    color: AdaptiveColor.resolve(context, Color(0xFF0F1E17)),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: accentGreen.withValues(alpha: 0.7), width: 1.2),
                   ),
@@ -578,17 +579,17 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Icon(Icons.south_west_rounded, color: accentGreen, size: 18),
+                          Icon(Icons.south_west_rounded, color: accentGreen, size: 18),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF0B291A),
+                              color: AdaptiveColor.resolve(context, Color(0xFF0B291A)),
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: const Color(0xFF15803D)),
+                              border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF15803D))),
                             ),
                             child: Text(
                               '${filteredTrx.length} Trx',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: accentGreen,
                                 fontSize: 9,
                                 fontWeight: FontWeight.bold,
@@ -598,7 +599,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                         ],
                       ),
                       const SizedBox(height: 10),
-                      const Text(
+                      Text(
                         'UANG MASUK',
                         style: TextStyle(
                           color: accentGreen,
@@ -610,14 +611,14 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       const SizedBox(height: 4),
                       Text(
                         formatRupiah(totalUangMasuk),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: textWhite,
                           fontSize: 16,
                           fontWeight: FontWeight.w900,
                         ),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
+                      Text(
                         'Penjualan Servis & Part',
                         style: TextStyle(color: textDim, fontSize: 9),
                         maxLines: 1,
@@ -632,9 +633,9 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 child: Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF22161A),
+                    color: AdaptiveColor.resolve(context, Color(0xFF22161A)),
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: const Color(0xFF5A2028), width: 1.2),
+                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF5A2028)), width: 1.2),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -642,18 +643,18 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Icon(Icons.north_east_rounded, color: Color(0xFFF87171), size: 18),
+                          Icon(Icons.north_east_rounded, color: AdaptiveColor.resolve(context, Color(0xFFF87171)), size: 18),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF3B1820),
+                              color: AdaptiveColor.resolve(context, Color(0xFF3B1820)),
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: const Color(0xFF991B1B)),
+                              border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF991B1B))),
                             ),
                             child: Text(
                               '${filteredPembelian.length} Beli',
-                              style: const TextStyle(
-                                color: Color(0xFFF87171),
+                              style: TextStyle(
+                                color: AdaptiveColor.resolve(context, Color(0xFFF87171)),
                                 fontSize: 9,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -662,10 +663,10 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                         ],
                       ),
                       const SizedBox(height: 10),
-                      const Text(
+                      Text(
                         'UANG KELUAR',
                         style: TextStyle(
-                          color: Color(0xFFF87171),
+                          color: AdaptiveColor.resolve(context, Color(0xFFF87171)),
                           fontSize: 9.5,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.3,
@@ -674,14 +675,14 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       const SizedBox(height: 4),
                       Text(
                         formatRupiah(totalUangKeluar),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: textWhite,
                           fontSize: 16,
                           fontWeight: FontWeight.w900,
                         ),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
+                      Text(
                         'Pembelian Sparepart Stok',
                         style: TextStyle(color: textDim, fontSize: 9),
                         maxLines: 1,
@@ -750,7 +751,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Rincian Masuk & Keluar',
                 style: TextStyle(
                   color: textWhite,
@@ -760,7 +761,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
               ),
               Text(
                 '${cashEntries.length} catatan',
-                style: const TextStyle(color: textDim, fontSize: 11),
+                style: TextStyle(color: textDim, fontSize: 11),
               ),
             ],
           ),
@@ -785,7 +786,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: cardBorder),
               ),
-              child: const Column(
+              child: Column(
                 children: [
                   Icon(Icons.account_balance_wallet_outlined, color: textDim, size: 32),
                   SizedBox(height: 10),
@@ -809,7 +810,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
           else
             ...cashEntries.map((entry) {
               final bool isMasuk = entry['isMasuk'] as bool;
-              final Color accent = isMasuk ? accentGreen : const Color(0xFFF87171);
+              final Color accent = isMasuk ? accentGreen : AdaptiveColor.resolve(context, Color(0xFFF87171));
               return Container(
                 margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.all(12),
@@ -840,7 +841,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                         children: [
                           Text(
                             entry['title'] as String,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textWhite,
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
@@ -851,7 +852,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                           const SizedBox(height: 3),
                           Text(
                             entry['subtitle'] as String,
-                            style: const TextStyle(color: textDim, fontSize: 10),
+                            style: TextStyle(color: textDim, fontSize: 10),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -906,7 +907,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
   Widget _buildHeader() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: const [
+      children: [
         Text(
           'Laporan Pendapatan',
           style: TextStyle(
@@ -966,7 +967,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Aktivitas Pendapatan Harian',
                       style: TextStyle(
                         color: textWhite,
@@ -988,7 +989,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                             : 'Periode ${_startDate.day}/${_startDate.month} – ${_endDate.day}/${_endDate.month}';
                         return Text(
                           periodInfo,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: textDim,
                             fontSize: 10,
                           ),
@@ -1137,7 +1138,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 return Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1E2433),
+                    color: AdaptiveColor.resolve(context, Color(0xFF1E2433)),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: accentYellow.withValues(alpha: 0.5)),
                   ),
@@ -1146,12 +1147,12 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.calendar_today_rounded, color: accentYellow, size: 13),
+                          Icon(Icons.calendar_today_rounded, color: accentYellow, size: 13),
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
                               dateLabel,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: textWhite,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
@@ -1163,7 +1164,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                           const SizedBox(width: 8),
                           Text(
                             formatRupiah(totVal),
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: accentYellow,
                               fontSize: 11.5,
                               fontWeight: FontWeight.w800,
@@ -1176,14 +1177,14 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                                 _tappedDayIndex = null;
                               });
                             },
-                            child: const Icon(Icons.close_rounded, color: textDim, size: 14),
+                            child: Icon(Icons.close_rounded, color: textDim, size: 14),
                           ),
                         ],
                       ),
                       const SizedBox(height: 4),
                       Text(
                         'Jasa Servis: ${formatRupiah(srvVal)}  •  Sparepart: ${formatRupiah(prtVal)}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: textMuted,
                           fontSize: 10,
                         ),
@@ -1337,7 +1338,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 },
               ),
             ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: 8),
               child: Icon(
                 Icons.arrow_forward_rounded,
@@ -1388,18 +1389,18 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0xFF19202E),
+              color: AdaptiveColor.resolve(context, Color(0xFF19202E)),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: accentBlue.withValues(alpha: 0.3)),
             ),
             child: Row(
               children: [
-                const Icon(Icons.info_outline_rounded, color: accentBlue, size: 16),
+                Icon(Icons.info_outline_rounded, color: accentBlue, size: 16),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'Belum ada transaksi di rentang tanggal ini. Ketuk tombol untuk melihat seluruh data:',
-                    style: const TextStyle(color: textMuted, fontSize: 10.5),
+                    style: TextStyle(color: textMuted, fontSize: 10.5),
                   ),
                 ),
                 GestureDetector(
@@ -1410,7 +1411,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       color: accentBlue.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: const Text(
+                    child: Text(
                       '30 Hari',
                       style: TextStyle(
                         color: accentBlue,
@@ -1443,7 +1444,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
           children: [
             Text(
               dateText,
-              style: const TextStyle(
+              style: TextStyle(
                 color: textWhite,
                 fontSize: 11.5,
                 fontWeight: FontWeight.w700,
@@ -1452,16 +1453,16 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: isHighlighted ? const Color(0xFF0E2A32) : const Color(0xFF1B202D),
+                color: isHighlighted ? AdaptiveColor.resolve(context, Color(0xFF0E2A32)) : AdaptiveColor.resolve(context, Color(0xFF1B202D)),
                 borderRadius: BorderRadius.circular(6),
                 border: Border.all(
-                  color: isHighlighted ? const Color(0xFF14B8A6) : const Color(0xFF2D3548),
+                  color: isHighlighted ? AdaptiveColor.resolve(context, Color(0xFF14B8A6)) : AdaptiveColor.resolve(context, Color(0xFF2D3548)),
                   width: 1,
                 ),
               ),
               child: Icon(
                 Icons.calendar_month_outlined,
-                color: isHighlighted ? const Color(0xFF14B8A6) : textDim,
+                color: isHighlighted ? AdaptiveColor.resolve(context, Color(0xFF14B8A6)) : textDim,
                 size: 14,
               ),
             ),
@@ -1520,7 +1521,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
+            Text(
               'Ringkasan Portofolio Keuangan',
               style: TextStyle(
                 color: textWhite,
@@ -1551,7 +1552,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                   ),
                 );
               },
-              child: const Text(
+              child: Text(
                 'Lihat Rincian ›',
                 style: TextStyle(
                   color: accentBlue,
@@ -1572,9 +1573,9 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
               child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF131926),
+                  color: AdaptiveColor.resolve(context, Color(0xFF131926)),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFF1E283C), width: 1.2),
+                  border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E283C)), width: 1.2),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1582,7 +1583,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.monetization_on_outlined,
                           color: accentBlue,
                           size: 18,
@@ -1590,13 +1591,13 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF0C2338),
+                            color: AdaptiveColor.resolve(context, Color(0xFF0C2338)),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFF0369A1), width: 1),
+                            border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF0369A1)), width: 1),
                           ),
                           child: Text(
                             'Margin ${marginOmzet.toStringAsFixed(1)}%',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: accentBlue,
                               fontSize: 9,
                               fontWeight: FontWeight.bold,
@@ -1606,7 +1607,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    const Text(
+                    Text(
                       'OMZET',
                       style: TextStyle(
                         color: textMuted,
@@ -1618,14 +1619,14 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                     const SizedBox(height: 4),
                     Text(
                       formatRupiah(omzet),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: textWhite,
                         fontSize: 16,
                         fontWeight: FontWeight.w900,
                       ),
                     ),
                     const SizedBox(height: 4),
-                    const Text(
+                    Text(
                       'Total Penjualan Kotor',
                       style: TextStyle(
                         color: textDim,
@@ -1645,9 +1646,9 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
               child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF22161A),
+                  color: AdaptiveColor.resolve(context, Color(0xFF22161A)),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFF3F1F27), width: 1.2),
+                  border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF3F1F27)), width: 1.2),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1655,22 +1656,22 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.shopping_bag_outlined,
-                          color: Color(0xFFF87171),
+                          color: AdaptiveColor.resolve(context, Color(0xFFF87171)),
                           size: 18,
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF3B1820),
+                            color: AdaptiveColor.resolve(context, Color(0xFF3B1820)),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFF991B1B), width: 1),
+                            border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF991B1B)), width: 1),
                           ),
                           child: Text(
                             countBeli > 0 ? '$countBeli Pembelian' : '0 Pembelian',
-                            style: const TextStyle(
-                              color: Color(0xFFF87171),
+                            style: TextStyle(
+                              color: AdaptiveColor.resolve(context, Color(0xFFF87171)),
                               fontSize: 9,
                               fontWeight: FontWeight.bold,
                             ),
@@ -1679,10 +1680,10 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    const Text(
+                    Text(
                       'PENGELUARAN',
                       style: TextStyle(
-                        color: Color(0xFFF87171),
+                        color: AdaptiveColor.resolve(context, Color(0xFFF87171)),
                         fontSize: 9.5,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.3,
@@ -1691,14 +1692,14 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                     const SizedBox(height: 4),
                     Text(
                       formatRupiah(pengeluaran),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: textWhite,
                         fontSize: 16,
                         fontWeight: FontWeight.w900,
                       ),
                     ),
                     const SizedBox(height: 4),
-                    const Text(
+                    Text(
                       'Beli Sparepart Stok',
                       style: TextStyle(
                         color: textDim,
@@ -1720,7 +1721,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
           width: double.infinity,
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: const Color(0xFF0F1E17),
+            color: AdaptiveColor.resolve(context, Color(0xFF0F1E17)),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: accentGreen, width: 1.2),
           ),
@@ -1733,13 +1734,13 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                   children: [
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.trending_up_rounded,
                           color: accentGreen,
                           size: 18,
                         ),
                         const SizedBox(width: 6),
-                        const Text(
+                        Text(
                           'KEUNTUNGAN BERSIH',
                           style: TextStyle(
                             color: accentGreen,
@@ -1752,11 +1753,11 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF0B291A),
+                            color: AdaptiveColor.resolve(context, Color(0xFF0B291A)),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFF15803D), width: 1),
+                            border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF15803D)), width: 1),
                           ),
-                          child: const Text(
+                          child: Text(
                             'Kas Bersih',
                             style: TextStyle(
                               color: accentGreen,
@@ -1770,14 +1771,14 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                     const SizedBox(height: 6),
                     Text(
                       formatRupiah(pendapatan),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: textWhite,
                         fontSize: 18,
                         fontWeight: FontWeight.w900,
                       ),
                     ),
                     const SizedBox(height: 2),
-                    const Text(
+                    Text(
                       'Keuntungan Bersih (Omzet - Operasional - Belanja Stok)',
                       style: TextStyle(
                         color: textDim,
@@ -1817,7 +1818,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Sumber Pendapatan',
             style: TextStyle(
               color: textWhite,
@@ -1844,13 +1845,13 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       children: [
                         Text(
                           '$roundPartPct%',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: textWhite,
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const Text(
+                        Text(
                           'Part',
                           style: TextStyle(
                             color: textDim,
@@ -1890,7 +1891,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                             children: [
                               Text(
                                 'Jasa Servis ($roundServisPct%)',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: textWhite,
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -1899,7 +1900,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                               const SizedBox(height: 2),
                               Text(
                                 '${formatRupiah(displayedOmzetJasa)} • $displayedCountServis servis',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: textMuted,
                                   fontSize: 10.5,
                                 ),
@@ -1931,7 +1932,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                             children: [
                               Text(
                                 'Sparepart ($roundPartPct%)',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: textWhite,
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -1940,7 +1941,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                               const SizedBox(height: 2),
                               Text(
                                 '${formatRupiah(displayedOmzetPart)} • $displayedCountPart pcs',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: textMuted,
                                   fontSize: 10.5,
                                 ),
@@ -1968,9 +1969,9 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
         backgroundColor: cardBg,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: cardBorder),
+          side: BorderSide(color: cardBorder),
         ),
-        title: const Text(
+        title: Text(
           'Ketik Tahun',
           style: TextStyle(color: textWhite, fontSize: 16, fontWeight: FontWeight.bold),
         ),
@@ -1978,27 +1979,27 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
           controller: controller,
           keyboardType: TextInputType.number,
           autofocus: true,
-          style: const TextStyle(color: textWhite, fontSize: 16, fontWeight: FontWeight.bold),
+          style: TextStyle(color: textWhite, fontSize: 16, fontWeight: FontWeight.bold),
           decoration: InputDecoration(
             hintText: 'Contoh: 2026',
-            hintStyle: const TextStyle(color: textDim),
+            hintStyle: TextStyle(color: textDim),
             filled: true,
-            fillColor: const Color(0xFF0E1015),
+            fillColor: AdaptiveColor.resolve(context, Color(0xFF0E1015)),
             contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: cardBorder),
+              borderSide: BorderSide(color: cardBorder),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: accentBlue),
+              borderSide: BorderSide(color: accentBlue),
             ),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, null),
-            child: const Text('Batal', style: TextStyle(color: textDim)),
+            child: Text('Batal', style: TextStyle(color: textDim)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -2039,7 +2040,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: const Color(0xFF1B202D),
+        color: AdaptiveColor.resolve(context, Color(0xFF1B202D)),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: cardBorder, width: 1),
       ),
@@ -2048,8 +2049,8 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
           value: '$_selectedTrenYear',
           dropdownColor: cardBg,
           isDense: true,
-          icon: const Icon(Icons.arrow_drop_down, color: textDim, size: 16),
-          style: const TextStyle(
+          icon: Icon(Icons.arrow_drop_down, color: textDim, size: 16),
+          style: TextStyle(
             color: textWhite,
             fontSize: 10.5,
             fontWeight: FontWeight.w600,
@@ -2060,7 +2061,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 value: '$yr',
                 child: Text(
                   'Tahun $yr',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textWhite,
                     fontSize: 10.5,
                     fontWeight: FontWeight.w500,
@@ -2068,7 +2069,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 ),
               );
             }),
-            const DropdownMenuItem<String>(
+            DropdownMenuItem<String>(
               value: 'custom',
               child: Row(
                 children: [
@@ -2107,7 +2108,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
       height: 32,
       padding: const EdgeInsets.all(2.5),
       decoration: BoxDecoration(
-        color: const Color(0xFF0D121D),
+        color: AdaptiveColor.resolve(context, Color(0xFF0D121D)),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: cardBorder, width: 1),
       ),
@@ -2138,7 +2139,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF162338) : Colors.transparent,
+          color: isSelected ? AdaptiveColor.resolve(context, Color(0xFF162338)) : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
           border: isSelected
               ? Border.all(color: accentBlue.withValues(alpha: 0.6), width: 1)
@@ -2149,7 +2150,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (isSelected) ...[
-                const Icon(Icons.check_circle_rounded, color: accentBlue, size: 11),
+                Icon(Icons.check_circle_rounded, color: accentBlue, size: 11),
                 const SizedBox(width: 4),
               ],
               Text(
@@ -2297,7 +2298,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -2344,11 +2345,11 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0F2033),
+                        color: AdaptiveColor.resolve(context, Color(0xFF0F2033)),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: const Color(0xFF1E3A5F)),
+                        border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E3A5F))),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Detail ›',
                         style: TextStyle(
                           color: accentBlue,
@@ -2440,7 +2441,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
             children: [
               Container(width: 14, height: 2.5, color: accentBlue),
               const SizedBox(width: 4),
-              const Text(
+              Text(
                 'Omzet',
                 style: TextStyle(
                   color: accentBlue,
@@ -2451,7 +2452,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
               const SizedBox(width: 16),
               Container(width: 14, height: 2.5, color: accentGreen),
               const SizedBox(width: 4),
-              const Text(
+              Text(
                 'Keuntungan Bersih',
                 style: TextStyle(
                   color: accentGreen,
@@ -2472,7 +2473,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                   margin: const EdgeInsets.only(bottom: 10),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF101928),
+                    color: AdaptiveColor.resolve(context, Color(0xFF101928)),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: accentBlue.withValues(alpha: 0.5)),
                   ),
@@ -2483,11 +2484,11 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.touch_app_rounded, color: accentBlue, size: 14),
+                          Icon(Icons.touch_app_rounded, color: accentBlue, size: 14),
                           const SizedBox(width: 6),
                           Text(
                             '${displayMonths[_tappedMonthIndex!]} $_selectedTrenYear',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textWhite,
                               fontSize: 11.5,
                               fontWeight: FontWeight.bold,
@@ -2504,7 +2505,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                           children: [
                             Text(
                               'Omzet: ${formatRupiah(monthlyKotor[tappedRealMonth] ?? 0)}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: accentBlue,
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.bold,
@@ -2512,7 +2513,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                             ),
                             Text(
                               'Keuntungan: ${formatRupiah(monthlyBersih[tappedRealMonth] ?? 0)}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: accentGreen,
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.bold,
@@ -2532,7 +2533,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
               child: Center(
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  children: const [
+                  children: [
                     Icon(Icons.swipe_outlined, color: textDim, size: 12),
                     SizedBox(width: 5),
                     Text(
@@ -2554,13 +2555,13 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
             decoration: BoxDecoration(
-              color: const Color(0xFF0F131D),
+              color: AdaptiveColor.resolve(context, Color(0xFF0F131D)),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Center(
               child: Text(
                 'Rata-rata: ${formatRupiah(avgKotor)} / bln ($_selectedTrenYear)',
-                style: const TextStyle(
+                style: TextStyle(
                   color: textDim,
                   fontSize: 10.5,
                   fontWeight: FontWeight.w600,
@@ -2584,7 +2585,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
         const SizedBox(width: 5),
         Text(
           label,
-          style: const TextStyle(color: textMuted, fontSize: 10),
+          style: TextStyle(color: textMuted, fontSize: 10),
         ),
       ],
     );
@@ -2607,7 +2608,7 @@ class _DonutChartPainter extends CustomPainter {
     final radius = size.width / 2 - 6;
 
     final paintBg = Paint()
-      ..color = const Color(0xFF1C2232)
+      ..color = AdaptiveColor.resolveStatic(Color(0xFF1C2232))
       ..style = PaintingStyle.stroke
       ..strokeWidth = 9;
 
@@ -2623,7 +2624,7 @@ class _DonutChartPainter extends CustomPainter {
     // Blue arc (Sparepart)
     if (barangPercent > 0) {
       final paintBlue = Paint()
-        ..color = const Color(0xFF38BDF8)
+        ..color = AdaptiveColor.resolveStatic(Color(0xFF38BDF8))
         ..style = PaintingStyle.stroke
         ..strokeWidth = 9
         ..strokeCap = StrokeCap.round;
@@ -2635,7 +2636,7 @@ class _DonutChartPainter extends CustomPainter {
     // Red arc (Servis)
     if (servisPercent > 0) {
       final paintRed = Paint()
-        ..color = const Color(0xFFFF1E27)
+        ..color = AdaptiveColor.resolveStatic(Color(0xFFFF1E27))
         ..style = PaintingStyle.stroke
         ..strokeWidth = 9
         ..strokeCap = StrokeCap.round;
@@ -2686,7 +2687,7 @@ class _TrenLabaBulananPainter extends CustomPainter {
 
     // 1. Gambar Y-Axis Labels & Horizontal Grid Lines (Bersih & Bebas Overload)
     final gridPaint = Paint()
-      ..color = const Color(0xFF1E2433)
+      ..color = AdaptiveColor.resolveStatic(Color(0xFF1E2433))
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.8;
 
@@ -2697,8 +2698,8 @@ class _TrenLabaBulananPainter extends CustomPainter {
       // Label teks Y
       final textSpan = TextSpan(
         text: yPercentages[i],
-        style: const TextStyle(
-          color: Color(0xFF64748B),
+        style: TextStyle(
+          color: AdaptiveColor.resolveStatic(Color(0xFF64748B)),
           fontSize: 7.5,
           fontWeight: FontWeight.w500,
         ),
@@ -2763,11 +2764,11 @@ class _TrenLabaBulananPainter extends CustomPainter {
       fillPath.close();
 
       final fillPaint = Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Color(0x3522C55E),
+            AdaptiveColor.resolveStatic(Color(0x3522C55E)),
             Colors.transparent,
           ],
         ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
@@ -2779,20 +2780,20 @@ class _TrenLabaBulananPainter extends CustomPainter {
     if (pointsKotor.length >= 2) {
       final pathKotor = _createCurvedPath(pointsKotor);
       final paintKotor = Paint()
-        ..color = const Color(0xFF38BDF8)
+        ..color = AdaptiveColor.resolveStatic(Color(0xFF38BDF8))
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.0;
       canvas.drawPath(pathKotor, paintKotor);
 
       final pathBersih = _createCurvedPath(pointsBersih);
       final paintBersih = Paint()
-        ..color = const Color(0xFF22C55E)
+        ..color = AdaptiveColor.resolveStatic(Color(0xFF22C55E))
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.0;
       canvas.drawPath(pathBersih, paintBersih);
     } else if (pointsKotor.length == 1) {
-      canvas.drawCircle(pointsKotor.first, 3.5, Paint()..color = const Color(0xFF38BDF8));
-      canvas.drawCircle(pointsBersih.first, 3.5, Paint()..color = const Color(0xFF22C55E));
+      canvas.drawCircle(pointsKotor.first, 3.5, Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF38BDF8)));
+      canvas.drawCircle(pointsBersih.first, 3.5, Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF22C55E)));
     }
 
     // 5. Garis Indikator Vertikal & Tooltip jika ada bulan yang ditekan
@@ -2802,7 +2803,7 @@ class _TrenLabaBulananPainter extends CustomPainter {
 
       // Garis vertikal putus-putus halus
       final guidePaint = Paint()
-        ..color = const Color(0xFF38BDF8).withValues(alpha: 0.45)
+        ..color = AdaptiveColor.resolveStatic(Color(0xFF38BDF8)).withValues(alpha: 0.45)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.0;
 
@@ -2829,19 +2830,19 @@ class _TrenLabaBulananPainter extends CustomPainter {
           children: [
             TextSpan(
               text: '${months[tappedIndex!]}: ',
-              style: const TextStyle(color: Colors.white, fontSize: 8.5, fontWeight: FontWeight.bold),
+              style: TextStyle(color: AdaptiveColor.resolveStatic(Colors.white), fontSize: 8.5, fontWeight: FontWeight.bold),
             ),
             TextSpan(
               text: 'Omzet ${formatRupiah(kotorRp)} ',
-              style: const TextStyle(color: Color(0xFF38BDF8), fontSize: 8.5, fontWeight: FontWeight.bold),
+              style: TextStyle(color: AdaptiveColor.resolveStatic(Color(0xFF38BDF8)), fontSize: 8.5, fontWeight: FontWeight.bold),
             ),
-            const TextSpan(
+            TextSpan(
               text: '• ',
-              style: TextStyle(color: Color(0xFF64748B), fontSize: 8.5),
+              style: TextStyle(color: AdaptiveColor.resolveStatic(Color(0xFF64748B)), fontSize: 8.5),
             ),
             TextSpan(
               text: 'Keuntungan ${formatRupiah(bersihRp)}',
-              style: const TextStyle(color: Color(0xFF22C55E), fontSize: 8.5, fontWeight: FontWeight.bold),
+              style: TextStyle(color: AdaptiveColor.resolveStatic(Color(0xFF22C55E)), fontSize: 8.5, fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -2858,11 +2859,11 @@ class _TrenLabaBulananPainter extends CustomPainter {
         const Radius.circular(5),
       );
 
-      canvas.drawRRect(pillRRect, Paint()..color = const Color(0xFF0F172A));
+      canvas.drawRRect(pillRRect, Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF0F172A)));
       canvas.drawRRect(
         pillRRect,
         Paint()
-          ..color = const Color(0xFF38BDF8).withValues(alpha: 0.7)
+          ..color = AdaptiveColor.resolveStatic(Color(0xFF38BDF8)).withValues(alpha: 0.7)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1,
       );
@@ -2877,25 +2878,25 @@ class _TrenLabaBulananPainter extends CustomPainter {
 
       if (isTapped) {
         // Glowing halo saat ditekan
-        canvas.drawCircle(p, 8.0, Paint()..color = const Color(0x4038BDF8));
+        canvas.drawCircle(p, 8.0, Paint()..color = AdaptiveColor.resolveStatic(Color(0x4038BDF8)));
         canvas.drawCircle(
           p,
           5.0,
           Paint()
-            ..color = const Color(0xFF38BDF8)
+            ..color = AdaptiveColor.resolveStatic(Color(0xFF38BDF8))
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2.0,
         );
-        canvas.drawCircle(p, 2.5, Paint()..color = Colors.white);
+        canvas.drawCircle(p, 2.5, Paint()..color = AdaptiveColor.resolveStatic(Colors.white));
       } else if (isLast && !hasTap && maxMonthToDraw > 0) {
         final ringPaint = Paint()
-          ..color = const Color(0xFF38BDF8)
+          ..color = AdaptiveColor.resolveStatic(Color(0xFF38BDF8))
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.8;
         canvas.drawCircle(p, 4.5, ringPaint);
-        canvas.drawCircle(p, 2.5, Paint()..color = const Color(0xFF38BDF8));
+        canvas.drawCircle(p, 2.5, Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF38BDF8)));
       } else {
-        canvas.drawCircle(p, 2.5, Paint()..color = const Color(0xFF38BDF8));
+        canvas.drawCircle(p, 2.5, Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF38BDF8)));
       }
     }
 
@@ -2907,25 +2908,25 @@ class _TrenLabaBulananPainter extends CustomPainter {
 
       if (isTapped) {
         // Glowing halo saat ditekan
-        canvas.drawCircle(p, 8.0, Paint()..color = const Color(0x4022C55E));
+        canvas.drawCircle(p, 8.0, Paint()..color = AdaptiveColor.resolveStatic(Color(0x4022C55E)));
         canvas.drawCircle(
           p,
           5.0,
           Paint()
-            ..color = const Color(0xFF22C55E)
+            ..color = AdaptiveColor.resolveStatic(Color(0xFF22C55E))
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2.0,
         );
-        canvas.drawCircle(p, 2.5, Paint()..color = Colors.white);
+        canvas.drawCircle(p, 2.5, Paint()..color = AdaptiveColor.resolveStatic(Colors.white));
       } else if (isLast && !hasTap && maxMonthToDraw > 0) {
         final ringPaint = Paint()
-          ..color = const Color(0xFF22C55E)
+          ..color = AdaptiveColor.resolveStatic(Color(0xFF22C55E))
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.8;
         canvas.drawCircle(p, 4.5, ringPaint);
-        canvas.drawCircle(p, 2.5, Paint()..color = const Color(0xFF22C55E));
+        canvas.drawCircle(p, 2.5, Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF22C55E)));
       } else {
-        canvas.drawCircle(p, 2.5, Paint()..color = const Color(0xFF22C55E));
+        canvas.drawCircle(p, 2.5, Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF22C55E)));
       }
     }
 
@@ -2939,10 +2940,10 @@ class _TrenLabaBulananPainter extends CustomPainter {
         text: months[i],
         style: TextStyle(
           color: isTapped
-              ? const Color(0xFF38BDF8)
+              ? AdaptiveColor.resolveStatic(Color(0xFF38BDF8))
               : (isCurrentOrLast
-                  ? const Color(0xFF22C55E)
-                  : (isPastOrActive ? const Color(0xFF94A3B8) : const Color(0xFF475569))),
+                  ? AdaptiveColor.resolveStatic(Color(0xFF22C55E))
+                  : (isPastOrActive ? AdaptiveColor.resolveStatic(Color(0xFF94A3B8)) : AdaptiveColor.resolveStatic(Color(0xFF475569)))),
           fontSize: isTapped ? 9.0 : 8.0,
           fontWeight: (isTapped || isCurrentOrLast) ? FontWeight.bold : FontWeight.w500,
         ),

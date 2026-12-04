@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/services.dart';
 import '../api/email_service.dart';
 
@@ -55,14 +56,14 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
   bool _hasSymbol = false;
 
   // Warna Design System MotoManage
-  static const Color bgDark = Color(0xFF151821);
-  static const Color inputBg = Color(0xFF0F1015);
-  static const Color inputBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF2026);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF8E95A2);
-  static const Color textDim = Color(0xFF6B7280);
-  static const Color greenCheck = Color(0xFF22C55E);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get inputBg => AdaptiveColor.resolve(context, Color(0xFF0F1015));
+  Color get inputBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF2026));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF8E95A2));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF6B7280));
+  Color get greenCheck => AdaptiveColor.resolve(context, Color(0xFF22C55E));
 
   @override
   void initState() {
@@ -332,7 +333,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
             size: 16,
             color: isValid
                 ? greenCheck
-                : (isOptional ? textMuted : const Color(0xFF6B7280)),
+                : (isOptional ? textMuted : AdaptiveColor.resolve(context, Color(0xFF6B7280))),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -342,7 +343,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                 fontSize: 12.5,
                 color: isValid
                     ? textWhite
-                    : (isOptional ? textMuted : const Color(0xFF9CA3AF)),
+                    : (isOptional ? textMuted : AdaptiveColor.resolve(context, Color(0xFF9CA3AF))),
                 fontWeight: isValid ? FontWeight.w500 : FontWeight.w400,
               ),
             ),
@@ -359,7 +360,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
       insetPadding: const EdgeInsets.symmetric(horizontal: 20),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: inputBorder),
+        side: BorderSide(color: inputBorder),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
@@ -375,12 +376,12 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: const Color(0x22FF2026),
+                      color: AdaptiveColor.resolve(context, Color(0x22FF2026)),
                       borderRadius: BorderRadius.circular(12),
                       border:
                           Border.all(color: accentRed.withValues(alpha: 0.5)),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.lock_reset_rounded,
                       color: accentRed,
                       size: 24,
@@ -391,7 +392,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Lupa Kata Sandi',
                           style: TextStyle(
                             color: textWhite,
@@ -406,7 +407,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                               : (_currentStep == 2
                                   ? 'Langkah 2: Verifikasi Kode'
                                   : 'Langkah 3: Buat Password Baru'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: textMuted,
                             fontSize: 12.5,
                           ),
@@ -421,12 +422,12 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
               // --- KONTEN SESUAI STEP ---
               if (_currentStep == 1) ...[
                 // STEP 1: INPUT EMAIL
-                const Text(
+                Text(
                   'Masukkan email akun bengkel Anda. Kami akan mengirimkan 5-digit kode verifikasi.',
                   style: TextStyle(color: textMuted, fontSize: 13),
                 ),
                 const SizedBox(height: 18),
-                const Text(
+                Text(
                   'Email Pengguna',
                   style: TextStyle(
                     color: textWhite,
@@ -437,13 +438,13 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                 const SizedBox(height: 6),
                 TextFormField(
                   controller: _emailController,
-                  style: const TextStyle(color: textWhite, fontSize: 14),
+                  style: TextStyle(color: textWhite, fontSize: 14),
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
                     hintText: 'nama@motomanage.id',
                     hintStyle:
-                        const TextStyle(color: textDim, fontSize: 13),
-                    prefixIcon: const Icon(
+                        TextStyle(color: textDim, fontSize: 13),
+                    prefixIcon: Icon(
                       Icons.mail_outline_rounded,
                       color: textDim,
                       size: 20,
@@ -454,12 +455,12 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                         horizontal: 14, vertical: 14),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: inputBorder),
+                      borderSide: BorderSide(color: inputBorder),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide:
-                          const BorderSide(color: accentRed, width: 1.5),
+                          BorderSide(color: accentRed, width: 1.5),
                     ),
                   ),
                 ),
@@ -467,7 +468,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                 // STEP 2: INPUT KODE 5 DIGIT & RESEND
                 Text(
                   'Kode 5-digit telah dikirim ke ${_emailController.text}. Masukkan kode tersebut di bawah ini:',
-                  style: const TextStyle(color: textMuted, fontSize: 13),
+                  style: TextStyle(color: textMuted, fontSize: 13),
                 ),
                 const SizedBox(height: 20),
                 Center(
@@ -479,7 +480,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                       textAlign: TextAlign.center,
                       maxLength: 5,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: textWhite,
                         fontSize: 26,
                         letterSpacing: 10,
@@ -488,7 +489,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                       decoration: InputDecoration(
                         counterText: '',
                         hintText: '•••••',
-                        hintStyle: const TextStyle(
+                        hintStyle: TextStyle(
                           color: textDim,
                           letterSpacing: 10,
                           fontSize: 26,
@@ -499,12 +500,12 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                             const EdgeInsets.symmetric(vertical: 14),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(color: inputBorder),
+                          borderSide: BorderSide(color: inputBorder),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                           borderSide:
-                              const BorderSide(color: accentRed, width: 2),
+                              BorderSide(color: accentRed, width: 2),
                         ),
                       ),
                     ),
@@ -531,12 +532,12 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                 ),
               ] else ...[
                 // STEP 3: BUAT PASSWORD BARU
-                const Text(
+                Text(
                   'Buat kata sandi baru untuk akun Anda.',
                   style: TextStyle(color: textMuted, fontSize: 13),
                 ),
                 const SizedBox(height: 16),
-                const Text(
+                Text(
                   'Password Baru',
                   style: TextStyle(
                     color: textWhite,
@@ -548,12 +549,12 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                 TextFormField(
                   controller: _passwordController,
                   obscureText: _obscurePassword,
-                  style: const TextStyle(color: textWhite, fontSize: 14),
+                  style: TextStyle(color: textWhite, fontSize: 14),
                   decoration: InputDecoration(
                     hintText: 'Minimal 6 karakter',
                     hintStyle:
-                        const TextStyle(color: textDim, fontSize: 13),
-                    prefixIcon: const Icon(Icons.lock_outline_rounded,
+                        TextStyle(color: textDim, fontSize: 13),
+                    prefixIcon: Icon(Icons.lock_outline_rounded,
                         color: textDim, size: 20),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -573,17 +574,17 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                         horizontal: 14, vertical: 14),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: inputBorder),
+                      borderSide: BorderSide(color: inputBorder),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide:
-                          const BorderSide(color: accentRed, width: 1.5),
+                          BorderSide(color: accentRed, width: 1.5),
                     ),
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text(
+                Text(
                   'Konfirmasi Password Baru',
                   style: TextStyle(
                     color: textWhite,
@@ -595,12 +596,12 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                 TextFormField(
                   controller: _confirmController,
                   obscureText: _obscureConfirm,
-                  style: const TextStyle(color: textWhite, fontSize: 14),
+                  style: TextStyle(color: textWhite, fontSize: 14),
                   decoration: InputDecoration(
                     hintText: 'Ulangi password baru',
                     hintStyle:
-                        const TextStyle(color: textDim, fontSize: 13),
-                    prefixIcon: const Icon(Icons.lock_outline_rounded,
+                        TextStyle(color: textDim, fontSize: 13),
+                    prefixIcon: Icon(Icons.lock_outline_rounded,
                         color: textDim, size: 20),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -620,12 +621,12 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                         horizontal: 14, vertical: 14),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: inputBorder),
+                      borderSide: BorderSide(color: inputBorder),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide:
-                          const BorderSide(color: accentRed, width: 1.5),
+                          BorderSide(color: accentRed, width: 1.5),
                     ),
                   ),
                 ),
@@ -641,7 +642,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Ketentuan Password:',
                         style: TextStyle(
                           color: textMuted,
@@ -680,7 +681,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                 const SizedBox(height: 12),
                 Text(
                   _errorMessage!,
-                  style: const TextStyle(color: accentRed, fontSize: 12.5),
+                  style: TextStyle(color: accentRed, fontSize: 12.5),
                 ),
               ],
 
@@ -705,7 +706,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                             },
                       style: OutlinedButton.styleFrom(
                         foregroundColor: textMuted,
-                        side: const BorderSide(color: inputBorder),
+                        side: BorderSide(color: inputBorder),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -741,7 +742,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                         ),
                       ),
                       child: _isLoading
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 20,
                               height: 20,
                               child: CircularProgressIndicator(

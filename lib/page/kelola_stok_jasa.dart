@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../components/moto_bottom_nav.dart';
 import 'stok/data_barang.dart';
 import 'stok/master_jasa.dart';
@@ -22,12 +23,12 @@ class KelolaStokJasaPage extends StatefulWidget {
 
 class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentBlue = Color(0xFF38BDF8);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentBlue => AdaptiveColor.resolve(context, Color(0xFF38BDF8));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +42,7 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // 1. Header Judul
-              const Text(
+              Text(
                 'Tambah Data Stok & Jasa',
                 style: TextStyle(
                   color: textWhite,
@@ -59,11 +60,11 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                     'Input stok baru suku cadang, oli, ban, busi, aki, kampas rem, serta atur harga modal & jual.',
                 icon: Icons.all_inbox_rounded,
                 iconColor: accentBlue,
-                iconBg: const Color(0xFF101B2B),
-                borderColor: const Color(0xFF1E3A5F),
+                iconBg: AdaptiveColor.resolve(context, Color(0xFF101B2B)),
+                borderColor: AdaptiveColor.resolve(context, Color(0xFF1E3A5F)),
                 buttonLabel: 'Buka Data Barang ›',
-                buttonBg: const Color(0xFF0F1E33),
-                buttonTextColor: const Color(0xFF60A5FA),
+                buttonBg: AdaptiveColor.resolve(context, Color(0xFF0F1E33)),
+                buttonTextColor: AdaptiveColor.resolve(context, Color(0xFF60A5FA)),
                 onCardTap: () async {
                   final result = await Navigator.push(
                     context,
@@ -75,19 +76,19 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        backgroundColor: const Color(0xFF143322),
+                        backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
                         content: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.check_circle_rounded,
-                              color: Color(0xFF22C55E),
+                              color: AdaptiveColor.resolve(context, Color(0xFF22C55E)),
                               size: 18,
                             ),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
                                 'Barang "${result.name}" berhasil ditambahkan ke database!',
-                                style: const TextStyle(color: Colors.white),
+                                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white)),
                               ),
                             ),
                           ],
@@ -115,11 +116,11 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                     'Input jenis pengerjaan servis baru, tune-up, servis CVT, overhaul mesin, tambal ban, dan tarif jasa.',
                 icon: Icons.construction_rounded,
                 iconColor: accentRed,
-                iconBg: const Color(0xFF281116),
-                borderColor: const Color(0xFF4A1A22),
+                iconBg: AdaptiveColor.resolve(context, Color(0xFF281116)),
+                borderColor: AdaptiveColor.resolve(context, Color(0xFF4A1A22)),
                 buttonLabel: 'Buka Master Jasa ›',
-                buttonBg: const Color(0xFF281116),
-                buttonTextColor: const Color(0xFFF87171),
+                buttonBg: AdaptiveColor.resolve(context, Color(0xFF281116)),
+                buttonTextColor: AdaptiveColor.resolve(context, Color(0xFFF87171)),
                 onCardTap: () async {
                   final result = await Navigator.push(
                     context,
@@ -131,19 +132,19 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        backgroundColor: const Color(0xFF143322),
+                        backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
                         content: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.check_circle_rounded,
-                              color: Color(0xFF22C55E),
+                              color: AdaptiveColor.resolve(context, Color(0xFF22C55E)),
                               size: 18,
                             ),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
                                 'Layanan "${result.name}" berhasil ditambahkan ke database!',
-                                style: const TextStyle(color: Colors.white),
+                                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white)),
                               ),
                             ),
                           ],
@@ -226,7 +227,7 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                     children: [
                       Text(
                         title,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: textWhite,
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
@@ -235,7 +236,7 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                       const SizedBox(height: 6),
                       Text(
                         description,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: textMuted,
                           fontSize: 11.5,
                           height: 1.35,

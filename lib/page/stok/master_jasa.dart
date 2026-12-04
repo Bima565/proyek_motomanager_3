@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 import '../../services/jasa_service.dart';
 import 'tambah_jasa.dart';
 
@@ -20,14 +21,14 @@ class MasterJasaPage extends StatefulWidget {
 
 class _MasterJasaPageState extends State<MasterJasaPage> {
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF64748B);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF64748B));
 
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
@@ -72,9 +73,9 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
         backgroundColor: cardBg,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: cardBorder),
+          side: BorderSide(color: cardBorder),
         ),
-        title: const Row(
+        title: Row(
           children: [
             Icon(Icons.warning_amber_rounded, color: accentRed, size: 22),
             SizedBox(width: 8),
@@ -90,12 +91,12 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
         ),
         content: Text(
           'Apakah Anda yakin ingin menghapus layanan "${item.name}"? Data yang dihapus tidak dapat dikembalikan.',
-          style: const TextStyle(color: Colors.white, fontSize: 13),
+          style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+            child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -112,7 +113,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                 PopupNotifikasi.success(context, 'Layanan "${item.name}" berhasil dihapus');
               }
             },
-            child: const Text(
+            child: Text(
               'Hapus',
               style: TextStyle(
                 color: textWhite,
@@ -157,7 +158,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
             right: 20,
             top: 12,
           ),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: cardBg,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             border: Border(
@@ -190,14 +191,14 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF26190B),
+                      color: AdaptiveColor.resolve(context, Color(0xFF26190B)),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFFD97706), width: 1.2),
+                      border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFFD97706)), width: 1.2),
                     ),
-                    child: const Center(
+                    child: Center(
                       child: Icon(
                         Icons.build_rounded,
-                        color: Color(0xFFFBBF24),
+                        color: AdaptiveColor.resolve(context, Color(0xFFFBBF24)),
                         size: 20,
                       ),
                     ),
@@ -209,14 +210,14 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                       children: [
                         Text(
                           isEdit ? 'Ubah Jasa Servis' : 'Tambah Jasa Servis',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: textWhite,
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 2),
-                        const Text(
+                        Text(
                           'Input jenis servis & ongkos kerja',
                           style: TextStyle(
                             color: textMuted,
@@ -231,11 +232,11 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                     child: Container(
                       width: 28,
                       height: 28,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF1E2330),
+                      decoration: BoxDecoration(
+                        color: AdaptiveColor.resolve(context, Color(0xFF1E2330)),
                         shape: BoxShape.circle,
                       ),
-                      child: const Center(
+                      child: Center(
                         child: Icon(
                           Icons.close_rounded,
                           color: textMuted,
@@ -249,7 +250,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
               const SizedBox(height: 20),
 
               // Field 1: Nama Layanan Servis *
-              const Text(
+              Text(
                 'Nama Layanan Servis *',
                 style: TextStyle(
                   color: textMuted,
@@ -266,8 +267,8 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                 ),
                 child: TextField(
                   controller: nameController,
-                  style: const TextStyle(color: textWhite, fontSize: 13),
-                  decoration: const InputDecoration(
+                  style: TextStyle(color: textWhite, fontSize: 13),
+                  decoration: InputDecoration(
                     hintText: 'Contoh: Servis Throttle Body / Injeksi',
                     hintStyle: TextStyle(color: textDim, fontSize: 12),
                     border: InputBorder.none,
@@ -278,7 +279,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
               const SizedBox(height: 14),
 
               // Field 2: Tarif Jasa (Border Hijau)
-              const Text(
+              Text(
                 'Tarif Jasa',
                 style: TextStyle(
                   color: textMuted,
@@ -296,7 +297,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 child: Row(
                   children: [
-                    const Text(
+                    Text(
                       'Rp  ',
                       style: TextStyle(
                         color: accentGreen,
@@ -321,12 +322,12 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                             selection: TextSelection.collapsed(offset: formatted.length),
                           );
                         },
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: accentGreen,
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText: '45.000',
                           hintStyle: TextStyle(color: textDim, fontSize: 13),
                           border: InputBorder.none,
@@ -361,8 +362,8 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
 
                     if (name.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          backgroundColor: Color(0xFF3B1517),
+                        SnackBar(
+                          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
                           content: Text('Nama layanan servis wajib diisi!'),
                         ),
                       );
@@ -371,8 +372,8 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
 
                     if (price <= 0) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          backgroundColor: Color(0xFF3B1517),
+                        SnackBar(
+                          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
                           content: Text('Tarif jasa harus lebih dari 0!'),
                         ),
                       );
@@ -396,7 +397,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                   },
                   child: Text(
                     isEdit ? 'Simpan Perubahan' : 'Simpan Layanan Jasa',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: textWhite,
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
@@ -412,13 +413,13 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                 height: 42,
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: cardBorder),
+                    side: BorderSide(color: cardBorder),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   onPressed: () => Navigator.pop(ctx),
-                  child: const Text(
+                  child: Text(
                     'Batal',
                     style: TextStyle(
                       color: textMuted,
@@ -467,7 +468,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(color: cardBorder),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.arrow_back_ios_new_rounded,
                             color: textWhite,
                             size: 15,
@@ -478,7 +479,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
+                            Text(
                               'Layanan Jasa Servis',
                               style: TextStyle(
                                 color: textWhite,
@@ -489,7 +490,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                             const SizedBox(height: 2),
                             Text(
                               '${services.length} Jenis Layanan Aktif',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: textMuted,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w500,
@@ -513,13 +514,13 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                     child: TextField(
                       controller: _searchController,
                       textAlignVertical: TextAlignVertical.center,
-                      style: const TextStyle(color: textWhite, fontSize: 13),
+                      style: TextStyle(color: textWhite, fontSize: 13),
                       onChanged: (val) => setState(() => _searchQuery = val),
                       decoration: InputDecoration(
                         isDense: true,
                         hintText: 'Cari jenis layanan jasa...',
-                        hintStyle: const TextStyle(color: textDim, fontSize: 12),
-                        prefixIcon: const Icon(
+                        hintStyle: TextStyle(color: textDim, fontSize: 12),
+                        prefixIcon: Icon(
                           Icons.search_rounded,
                           color: textDim,
                           size: 18,
@@ -539,7 +540,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                                   _searchController.clear();
                                   setState(() => _searchQuery = '');
                                 },
-                                child: const Center(
+                                child: Center(
                                   child: Icon(
                                     Icons.close_rounded,
                                     color: textDim,
@@ -568,7 +569,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.build_circle_outlined,
                             color: textDim,
                             size: 40,
@@ -578,7 +579,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                             _searchQuery.isNotEmpty
                                 ? 'Tidak ada jasa cocok dengan "$_searchQuery"'
                                 : 'Belum ada data jasa',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textMuted,
                               fontSize: 12,
                             ),
@@ -617,7 +618,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                 ),
               ],
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.add, color: textWhite, size: 16),
@@ -656,14 +657,14 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
             width: 42,
             height: 42,
             decoration: BoxDecoration(
-              color: const Color(0xFF26190B),
+              color: AdaptiveColor.resolve(context, Color(0xFF26190B)),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: const Color(0xFFD97706), width: 1.2),
+              border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFFD97706)), width: 1.2),
             ),
-            child: const Center(
+            child: Center(
               child: Icon(
                 Icons.build_rounded,
-                color: Color(0xFFFBBF24),
+                color: AdaptiveColor.resolve(context, Color(0xFFFBBF24)),
                 size: 20,
               ),
             ),
@@ -677,7 +678,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
               children: [
                 Text(
                   item.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textWhite,
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
@@ -690,7 +691,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                   children: [
                     Text(
                       'Rp ${_formatRupiah(item.price)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: accentGreen,
                         fontSize: 12.5,
                         fontWeight: FontWeight.w800,
@@ -700,7 +701,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                     Expanded(
                       child: Text(
                         '• ${item.lastEdited}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: textDim,
                           fontSize: 9.5,
                         ),
@@ -726,11 +727,11 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                   width: 32,
                   height: 32,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1E2332),
+                    color: AdaptiveColor.resolve(context, Color(0xFF1E2332)),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFF293042)),
+                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF293042))),
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Icon(
                       Icons.edit_rounded,
                       color: textWhite,
@@ -748,11 +749,11 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                   width: 32,
                   height: 32,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF2B191E),
+                    color: AdaptiveColor.resolve(context, Color(0xFF2B191E)),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFF5A1E24)),
+                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF5A1E24))),
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Icon(
                       Icons.delete_outline_rounded,
                       color: accentRed,

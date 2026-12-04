@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../hooks/firebase_auth.dart';
 
 class CreatePasswordDialog extends StatefulWidget {
@@ -52,13 +53,13 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
   bool _hasNumber = false;
   bool _hasSymbol = false;
 
-  static const Color bgDark = Color(0xFF151821);
-  static const Color inputBg = Color(0xFF0F1015);
-  static const Color inputBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF2026);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF8E95A2);
-  static const Color greenCheck = Color(0xFF22C55E);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get inputBg => AdaptiveColor.resolve(context, Color(0xFF0F1015));
+  Color get inputBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF2026));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF8E95A2));
+  Color get greenCheck => AdaptiveColor.resolve(context, Color(0xFF22C55E));
 
   @override
   void initState() {
@@ -180,7 +181,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
             size: 16,
             color: isValid
                 ? greenCheck
-                : (isOptional ? textMuted : const Color(0xFF6B7280)),
+                : (isOptional ? textMuted : AdaptiveColor.resolve(context, Color(0xFF6B7280))),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -190,7 +191,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                 fontSize: 12.5,
                 color: isValid
                     ? textWhite
-                    : (isOptional ? textMuted : const Color(0xFF9CA3AF)),
+                    : (isOptional ? textMuted : AdaptiveColor.resolve(context, Color(0xFF9CA3AF))),
                 fontWeight: isValid ? FontWeight.w500 : FontWeight.w400,
               ),
             ),
@@ -207,7 +208,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
       insetPadding: const EdgeInsets.symmetric(horizontal: 20),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: inputBorder),
+        side: BorderSide(color: inputBorder),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
@@ -225,11 +226,11 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: const Color(0x22FF2026),
+                        color: AdaptiveColor.resolve(context, Color(0x22FF2026)),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: accentRed.withValues(alpha: 0.5)),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.lock_reset_rounded,
                         color: accentRed,
                         size: 24,
@@ -244,7 +245,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                             widget.isChangePassword
                                 ? 'Ubah Password Akun'
                                 : 'Buat Password Akun',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textWhite,
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
@@ -253,7 +254,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                           const SizedBox(height: 2),
                           Text(
                             widget.email,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textMuted,
                               fontSize: 12.5,
                             ),
@@ -270,13 +271,13 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                   widget.isChangePassword
                       ? 'Masukkan password saat ini dan password baru untuk akun Anda.'
                       : 'Akun Google Anda perlu membuat password agar dapat login langsung dengan email & password native.',
-                  style: const TextStyle(color: textMuted, fontSize: 13),
+                  style: TextStyle(color: textMuted, fontSize: 13),
                 ),
                 const SizedBox(height: 18),
 
                 // Input Password Saat Ini (Khusus saat Ubah Password)
                 if (widget.isChangePassword) ...[
-                  const Text(
+                  Text(
                     'Password Saat Ini',
                     style: TextStyle(
                       color: textWhite,
@@ -288,13 +289,13 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                   TextFormField(
                     controller: _currentPasswordController,
                     obscureText: _obscureCurrentPassword,
-                    style: const TextStyle(color: textWhite, fontSize: 14),
+                    style: TextStyle(color: textWhite, fontSize: 14),
                     decoration: InputDecoration(
                       hintText: 'Masukkan password saat ini',
-                      hintStyle: const TextStyle(color: Color(0xFF6B7280), fontSize: 13),
-                      prefixIcon: const Icon(
+                      hintStyle: TextStyle(color: AdaptiveColor.resolve(context, Color(0xFF6B7280)), fontSize: 13),
+                      prefixIcon: Icon(
                         Icons.lock_clock_outlined,
-                        color: Color(0xFF6B7280),
+                        color: AdaptiveColor.resolve(context, Color(0xFF6B7280)),
                         size: 20,
                       ),
                       suffixIcon: IconButton(
@@ -302,7 +303,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                           _obscureCurrentPassword
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined,
-                          color: const Color(0xFF6B7280),
+                          color: AdaptiveColor.resolve(context, Color(0xFF6B7280)),
                           size: 20,
                         ),
                         onPressed: () {
@@ -315,11 +316,11 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                           const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: inputBorder),
+                        borderSide: BorderSide(color: inputBorder),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: accentRed, width: 1.5),
+                        borderSide: BorderSide(color: accentRed, width: 1.5),
                       ),
                     ),
                     validator: (value) {
@@ -335,7 +336,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                 // Input Password Baru
                 Text(
                   widget.isChangePassword ? 'Password Baru' : 'Password Baru',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textWhite,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -345,13 +346,13 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                 TextFormField(
                   controller: _passwordController,
                   obscureText: _obscurePassword,
-                  style: const TextStyle(color: textWhite, fontSize: 14),
+                  style: TextStyle(color: textWhite, fontSize: 14),
                   decoration: InputDecoration(
                     hintText: 'Minimal 6 karakter',
-                    hintStyle: const TextStyle(color: Color(0xFF6B7280), fontSize: 13),
-                    prefixIcon: const Icon(
+                    hintStyle: TextStyle(color: AdaptiveColor.resolve(context, Color(0xFF6B7280)), fontSize: 13),
+                    prefixIcon: Icon(
                       Icons.lock_outline_rounded,
-                      color: Color(0xFF6B7280),
+                      color: AdaptiveColor.resolve(context, Color(0xFF6B7280)),
                       size: 20,
                     ),
                     suffixIcon: IconButton(
@@ -359,7 +360,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                         _obscurePassword
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
-                        color: const Color(0xFF6B7280),
+                        color: AdaptiveColor.resolve(context, Color(0xFF6B7280)),
                         size: 20,
                       ),
                       onPressed: () {
@@ -372,18 +373,18 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: inputBorder),
+                      borderSide: BorderSide(color: inputBorder),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: accentRed, width: 1.5),
+                      borderSide: BorderSide(color: accentRed, width: 1.5),
                     ),
                   ),
                 ),
                 const SizedBox(height: 14),
 
                 // Input Konfirmasi Password
-                const Text(
+                Text(
                   'Konfirmasi Password',
                   style: TextStyle(
                     color: textWhite,
@@ -395,13 +396,13 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                 TextFormField(
                   controller: _confirmController,
                   obscureText: _obscureConfirm,
-                  style: const TextStyle(color: textWhite, fontSize: 14),
+                  style: TextStyle(color: textWhite, fontSize: 14),
                   decoration: InputDecoration(
                     hintText: 'Ulangi password baru',
-                    hintStyle: const TextStyle(color: Color(0xFF6B7280), fontSize: 13),
-                    prefixIcon: const Icon(
+                    hintStyle: TextStyle(color: AdaptiveColor.resolve(context, Color(0xFF6B7280)), fontSize: 13),
+                    prefixIcon: Icon(
                       Icons.lock_outline_rounded,
-                      color: Color(0xFF6B7280),
+                      color: AdaptiveColor.resolve(context, Color(0xFF6B7280)),
                       size: 20,
                     ),
                     suffixIcon: IconButton(
@@ -409,7 +410,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                         _obscureConfirm
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
-                        color: const Color(0xFF6B7280),
+                        color: AdaptiveColor.resolve(context, Color(0xFF6B7280)),
                         size: 20,
                       ),
                       onPressed: () {
@@ -422,11 +423,11 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: inputBorder),
+                      borderSide: BorderSide(color: inputBorder),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: accentRed, width: 1.5),
+                      borderSide: BorderSide(color: accentRed, width: 1.5),
                     ),
                   ),
                 ),
@@ -443,7 +444,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Ketentuan Password:',
                         style: TextStyle(
                           color: textMuted,
@@ -481,7 +482,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                   const SizedBox(height: 12),
                   Text(
                     _errorMessage!,
-                    style: const TextStyle(color: accentRed, fontSize: 12.5),
+                    style: TextStyle(color: accentRed, fontSize: 12.5),
                   ),
                 ],
 
@@ -497,7 +498,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                             : () => Navigator.of(context).pop(false),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: textMuted,
-                          side: const BorderSide(color: inputBorder),
+                          side: BorderSide(color: inputBorder),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -523,7 +524,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                           ),
                         ),
                         child: _isLoading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 20,
                                 height: 20,
                                 child: CircularProgressIndicator(

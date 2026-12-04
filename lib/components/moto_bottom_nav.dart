@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../hooks/firebase_auth.dart';
 import '../page/beranda.dart';
 
@@ -19,11 +20,11 @@ class MotoBottomNav extends StatefulWidget {
 }
 
 class _MotoBottomNavState extends State<MotoBottomNav> {
-  static const Color navBg = Color(0xFF0C0E13);
-  static const Color navBorder = Color(0xFF1B202D);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textDim = Color(0xFF64748B);
+  Color get navBg => AdaptiveColor.resolve(context, Color(0xFF0C0E13));
+  Color get navBorder => AdaptiveColor.resolve(context, Color(0xFF1B202D));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF64748B));
 
   Map<String, dynamic>? _liveUserData;
 
@@ -84,7 +85,7 @@ class _MotoBottomNavState extends State<MotoBottomNav> {
     final isSuperAdmin = _isSuperAdmin;
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: navBg,
         border: Border(top: BorderSide(color: navBorder, width: 1)),
       ),

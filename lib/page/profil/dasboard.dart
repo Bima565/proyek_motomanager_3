@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 import '../../components/create_password_dialog.dart';
 import '../../hooks/firebase_auth.dart';
 import '../login.dart';
@@ -43,8 +44,8 @@ class _DasboardPageState extends State<DasboardPage> {
     if (result == true && mounted) {
       setState(() => _hasPassword = true);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Color(0xFF143322),
+        SnackBar(
+          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
           content: Text('Password berhasil diperbarui!'),
         ),
       );
@@ -62,11 +63,11 @@ class _DasboardPageState extends State<DasboardPage> {
     final String role = widget.userData?['role'] ?? 'Kasir';
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F1015),
+      backgroundColor: AdaptiveColor.resolve(context, Color(0xFF0F1015)),
       appBar: AppBar(
         title: const Text('Dashboard Test'),
-        backgroundColor: const Color(0xFF151821),
-        foregroundColor: Colors.white,
+        backgroundColor: AdaptiveColor.resolve(context, Color(0xFF151821)),
+        foregroundColor: AdaptiveColor.resolve(context, Colors.white),
         elevation: 0,
         centerTitle: true,
       ),
@@ -81,13 +82,13 @@ class _DasboardPageState extends State<DasboardPage> {
                 width: 70,
                 height: 70,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF151821),
+                  color: AdaptiveColor.resolve(context, Color(0xFF151821)),
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFF222634), width: 2),
+                  border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF222634)), width: 2),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.person_outline_rounded,
-                  color: Color(0xFFFF2026),
+                  color: AdaptiveColor.resolve(context, Color(0xFFFF2026)),
                   size: 38,
                 ),
               ),
@@ -96,8 +97,8 @@ class _DasboardPageState extends State<DasboardPage> {
               // Username / Nama Lengkap
               Text(
                 username,
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: AdaptiveColor.resolve(context, Colors.white),
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                 ),
@@ -108,8 +109,8 @@ class _DasboardPageState extends State<DasboardPage> {
               // Email Login
               Text(
                 email,
-                style: const TextStyle(
-                  color: Color(0xFF8E95A2),
+                style: TextStyle(
+                  color: AdaptiveColor.resolve(context, Color(0xFF8E95A2)),
                   fontSize: 14.5,
                 ),
                 textAlign: TextAlign.center,
@@ -120,14 +121,14 @@ class _DasboardPageState extends State<DasboardPage> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0x22FF2026),
+                  color: AdaptiveColor.resolve(context, Color(0x22FF2026)),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFFF2026).withValues(alpha: 0.4)),
+                  border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFFFF2026)).withValues(alpha: 0.4)),
                 ),
                 child: Text(
                   'Role: $role',
-                  style: const TextStyle(
-                    color: Color(0xFFFF2026),
+                  style: TextStyle(
+                    color: AdaptiveColor.resolve(context, Color(0xFFFF2026)),
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -139,9 +140,9 @@ class _DasboardPageState extends State<DasboardPage> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF151821),
+                  color: AdaptiveColor.resolve(context, Color(0xFF151821)),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFF222634)),
+                  border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF222634))),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -154,10 +155,10 @@ class _DasboardPageState extends State<DasboardPage> {
                               : Icons.warning_amber_rounded),
                       size: 20,
                       color: _isCheckingPassword
-                          ? const Color(0xFF8E95A2)
+                          ? AdaptiveColor.resolve(context, Color(0xFF8E95A2))
                           : (_hasPassword
-                              ? const Color(0xFF22C55E)
-                              : const Color(0xFFF59E0B)),
+                              ? AdaptiveColor.resolve(context, Color(0xFF22C55E))
+                              : AdaptiveColor.resolve(context, Color(0xFFF59E0B))),
                     ),
                     const SizedBox(width: 10),
                     Text(
@@ -166,8 +167,8 @@ class _DasboardPageState extends State<DasboardPage> {
                           : (_hasPassword
                               ? 'Password Native: Aktif'
                               : 'Password Native: Belum Ada'),
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: AdaptiveColor.resolve(context, Colors.white),
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
                       ),
@@ -180,11 +181,11 @@ class _DasboardPageState extends State<DasboardPage> {
               // Tombol Buat / Ubah Password
               TextButton.icon(
                 onPressed: () => _handleChangePassword(email),
-                icon: const Icon(Icons.key_rounded, size: 16, color: Color(0xFFFF2026)),
+                icon: Icon(Icons.key_rounded, size: 16, color: AdaptiveColor.resolve(context, Color(0xFFFF2026))),
                 label: Text(
                   _hasPassword ? 'Ubah Password' : 'Buat Password Sekarang',
-                  style: const TextStyle(
-                    color: Color(0xFFFF2026),
+                  style: TextStyle(
+                    color: AdaptiveColor.resolve(context, Color(0xFFFF2026)),
                     fontWeight: FontWeight.w600,
                     fontSize: 13,
                   ),
@@ -215,8 +216,8 @@ class _DasboardPageState extends State<DasboardPage> {
                     style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF2026),
-                    foregroundColor: Colors.white,
+                    backgroundColor: AdaptiveColor.resolve(context, Color(0xFFFF2026)),
+                    foregroundColor: AdaptiveColor.resolve(context, Colors.white),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),

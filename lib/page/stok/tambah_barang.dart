@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 import '../../components/back_button_circle.dart';
 import '../../components/rupiah_formatter.dart';
 import '../../services/barang_service.dart';
@@ -15,15 +16,15 @@ class TambahBarangPage extends StatefulWidget {
 
 class _TambahBarangPageState extends State<TambahBarangPage> {
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color accentBlue = Color(0xFF38BDF8);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF6B7280);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get accentBlue => AdaptiveColor.resolve(context, Color(0xFF38BDF8));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF6B7280));
 
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _nameController = TextEditingController();
@@ -151,7 +152,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                     const SizedBox(width: 14),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
+                      children: [
                         Text(
                           'Tambah Barang',
                           style: TextStyle(
@@ -187,7 +188,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Field 1: Nama Barang
-                      const Text(
+                      Text(
                         'Nama Barang',
                         style: TextStyle(
                           color: textMuted,
@@ -198,7 +199,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                       const SizedBox(height: 8),
                       TextFormField(
                         controller: _nameController,
-                        style: const TextStyle(color: textWhite, fontSize: 13),
+                        style: TextStyle(color: textWhite, fontSize: 13),
                         validator: (val) => val == null || val.trim().isEmpty
                             ? 'Nama barang wajib diisi'
                             : null,
@@ -207,7 +208,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                       const SizedBox(height: 18),
 
                       // Field 2: Kategori (Satu Textbox terpadu dengan Dropdown Kategori Firestore)
-                      const Text(
+                      Text(
                         'Kategori Barang',
                         style: TextStyle(
                           color: textMuted,
@@ -221,7 +222,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                         builder: (context, categories, _) {
                           return TextFormField(
                             controller: _categoryController,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textWhite,
                               fontSize: 13,
                             ),
@@ -231,7 +232,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                                     : null,
                             decoration: InputDecoration(
                               hintText: 'Ketik atau pilih kategori...',
-                              hintStyle: const TextStyle(
+                              hintStyle: TextStyle(
                                 color: textDim,
                                 fontSize: 12,
                               ),
@@ -240,17 +241,17 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                    const BorderSide(color: cardBorder),
+                                    BorderSide(color: cardBorder),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                    const BorderSide(color: cardBorder),
+                                    BorderSide(color: cardBorder),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                    const BorderSide(color: accentRed),
+                                    BorderSide(color: accentRed),
                               ),
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 14,
@@ -259,7 +260,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                               suffixIcon: categories.isEmpty
                                   ? null
                                   : PopupMenuButton<String>(
-                                      icon: const Icon(
+                                      icon: Icon(
                                         Icons.keyboard_arrow_down_rounded,
                                         color: textMuted,
                                         size: 22,
@@ -269,7 +270,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                                       shape: RoundedRectangleBorder(
                                         borderRadius:
                                             BorderRadius.circular(12),
-                                        side: const BorderSide(
+                                        side: BorderSide(
                                           color: cardBorder,
                                           width: 1.2,
                                         ),
@@ -282,7 +283,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                                       },
                                       itemBuilder: (context) {
                                         return [
-                                          const PopupMenuItem<String>(
+                                          PopupMenuItem<String>(
                                             enabled: false,
                                             height: 28,
                                             child: Text(
@@ -302,7 +303,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                                               height: 38,
                                               child: Row(
                                                 children: [
-                                                  const Icon(
+                                                  Icon(
                                                     Icons.category_rounded,
                                                     color: textDim,
                                                     size: 16,
@@ -310,7 +311,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                                                   const SizedBox(width: 8),
                                                   Text(
                                                     cat,
-                                                    style: const TextStyle(
+                                                    style: TextStyle(
                                                       color: textWhite,
                                                       fontSize: 12.5,
                                                       fontWeight:
@@ -331,7 +332,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                       const SizedBox(height: 18),
 
                       // Field 3: Harga Beli
-                      const Text(
+                      Text(
                         'Harga Beli',
                         style: TextStyle(
                           color: textMuted,
@@ -343,7 +344,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                       TextFormField(
                         controller: _buyPriceController,
                         keyboardType: TextInputType.number,
-                        style: const TextStyle(color: textWhite, fontSize: 13),
+                        style: TextStyle(color: textWhite, fontSize: 13),
                         validator: (val) {
                           if (val == null || val.trim().isEmpty) {
                             return 'Harga beli wajib diisi';
@@ -378,7 +379,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                       const SizedBox(height: 18),
 
                       // Field 4: Harga Jual
-                      const Text(
+                      Text(
                         'Harga Jual',
                         style: TextStyle(
                           color: textMuted,
@@ -390,7 +391,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                       TextFormField(
                         controller: _sellPriceController,
                         keyboardType: TextInputType.number,
-                        style: const TextStyle(color: textWhite, fontSize: 13),
+                        style: TextStyle(color: textWhite, fontSize: 13),
                         validator: (val) {
                           if (val == null || val.trim().isEmpty) {
                             return 'Harga jual wajib diisi';
@@ -432,7 +433,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'Jumlah Stok Beli',
                                   style: TextStyle(
                                     color: textMuted,
@@ -444,7 +445,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                                 TextFormField(
                                   controller: _stockController,
                                   keyboardType: TextInputType.number,
-                                  style: const TextStyle(color: textWhite, fontSize: 13),
+                                  style: TextStyle(color: textWhite, fontSize: 13),
                                   validator: (val) {
                                     if (val == null || val.trim().isEmpty) {
                                       return 'Stok wajib diisi';
@@ -467,7 +468,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
+                                Text(
                                   'Toko / Pemasok (Supplier)',
                                   style: TextStyle(
                                     color: textMuted,
@@ -478,7 +479,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                                 const SizedBox(height: 8),
                                 TextFormField(
                                   controller: _supplierController,
-                                  style: const TextStyle(color: textWhite, fontSize: 13),
+                                  style: TextStyle(color: textWhite, fontSize: 13),
                                   decoration: _buildInputDecoration('Toko Sumber Jaya'),
                                 ),
                               ],
@@ -504,10 +505,10 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                           return Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: totalBiaya > 0 ? const Color(0xFF1E1418) : const Color(0xFF12151D),
+                              color: totalBiaya > 0 ? AdaptiveColor.resolve(context, Color(0xFF1E1418)) : AdaptiveColor.resolve(context, Color(0xFF12151D)),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: totalBiaya > 0 ? const Color(0xFF5A1E27) : cardBorder,
+                                color: totalBiaya > 0 ? AdaptiveColor.resolve(context, Color(0xFF5A1E27)) : cardBorder,
                                 width: 1.2,
                               ),
                             ),
@@ -515,7 +516,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                               children: [
                                 Icon(
                                   totalBiaya > 0 ? Icons.shopping_bag_rounded : Icons.info_outline_rounded,
-                                  color: totalBiaya > 0 ? const Color(0xFFF87171) : textDim,
+                                  color: totalBiaya > 0 ? AdaptiveColor.resolve(context, Color(0xFFF87171)) : textDim,
                                   size: 20,
                                 ),
                                 const SizedBox(width: 10),
@@ -528,7 +529,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                                             ? 'Pengeluaran Beli: ${formatRupiah(totalBiaya)}'
                                             : 'Total Pengeluaran: Rp 0',
                                         style: TextStyle(
-                                          color: totalBiaya > 0 ? const Color(0xFFF87171) : textWhite,
+                                          color: totalBiaya > 0 ? AdaptiveColor.resolve(context, Color(0xFFF87171)) : textWhite,
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -571,7 +572,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                       elevation: 0,
                     ),
                     child: _isLoading
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(
@@ -601,39 +602,39 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
     return InputDecoration(
       hintText: hint,
       prefixText: prefixText,
-      prefixStyle: const TextStyle(
+      prefixStyle: TextStyle(
         color: textWhite,
         fontSize: 13,
         fontWeight: FontWeight.w600,
       ),
       suffixText: suffixText,
-      suffixStyle: const TextStyle(
+      suffixStyle: TextStyle(
         color: textMuted,
         fontSize: 12,
         fontWeight: FontWeight.w600,
       ),
-      hintStyle: const TextStyle(color: textDim, fontSize: 12),
+      hintStyle: TextStyle(color: textDim, fontSize: 12),
       filled: true,
       fillColor: bgDark,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: cardBorder),
+        borderSide: BorderSide(color: cardBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: cardBorder),
+        borderSide: BorderSide(color: cardBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: accentRed),
+        borderSide: BorderSide(color: accentRed),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: accentRed),
+        borderSide: BorderSide(color: accentRed),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: accentRed),
+        borderSide: BorderSide(color: accentRed),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
     );

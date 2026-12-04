@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
@@ -44,14 +45,14 @@ class NotaPembayaranPage extends StatefulWidget {
 
 class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color waGreen = Color(0xFF16A34A);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF9CA3AF);
-  static const Color textDim = Color(0xFF6B7280);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get waGreen => AdaptiveColor.resolve(context, Color(0xFF16A34A));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF9CA3AF));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF6B7280));
 
   final GlobalKey _receiptKey = GlobalKey();
   bool _isGeneratingImage = false;
@@ -196,7 +197,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
     showModalBottomSheet(
       context: context,
       backgroundColor: cardBg,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         side: BorderSide(color: cardBorder),
       ),
@@ -222,18 +223,18 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0F2B1D),
+                    color: AdaptiveColor.resolve(context, Color(0xFF0F2B1D)),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xFF166534)),
+                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534))),
                   ),
-                  child: const Icon(Icons.chat_rounded, color: waGreen, size: 22),
+                  child: Icon(Icons.chat_rounded, color: waGreen, size: 22),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Kirim Nota ke WhatsApp',
                         style: TextStyle(
                           color: textWhite,
@@ -265,22 +266,22 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                 contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
-                  side: const BorderSide(color: Color(0xFF166534), width: 1.5),
+                  side: BorderSide(color: AdaptiveColor.resolve(context, Color(0xFF166534)), width: 1.5),
                 ),
-                tileColor: const Color(0xFF0F2B1D),
-                leading: const CircleAvatar(
-                  backgroundColor: Color(0xFF16A34A),
-                  child: Icon(Icons.chat_bubble_rounded, color: Colors.white, size: 20),
+                tileColor: AdaptiveColor.resolve(context, Color(0xFF0F2B1D)),
+                leading: CircleAvatar(
+                  backgroundColor: AdaptiveColor.resolve(context, Color(0xFF16A34A)),
+                  child: Icon(Icons.chat_bubble_rounded, color: AdaptiveColor.resolve(context, Colors.white), size: 20),
                 ),
                 title: Text(
                   'Chat Langsung ke WhatsApp (+$cleanPhone)',
-                  style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
+                  style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13, fontWeight: FontWeight.bold),
                 ),
-                subtitle: const Text(
+                subtitle: Text(
                   'Langsung buka chat WhatsApp pembeli dengan nota teks lengkap',
-                  style: TextStyle(color: Colors.white70, fontSize: 10.5),
+                  style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70), fontSize: 10.5),
                 ),
-                trailing: const Icon(Icons.send_rounded, color: Colors.white, size: 18),
+                trailing: Icon(Icons.send_rounded, color: AdaptiveColor.resolve(context, Colors.white), size: 18),
                 onTap: () async {
                   Navigator.pop(ctx);
                   final waUri = Uri.parse(
@@ -292,8 +293,8 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                     Clipboard.setData(ClipboardData(text: invoiceText));
                     if (!mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        backgroundColor: Color(0xFF142033),
+                      SnackBar(
+                        backgroundColor: AdaptiveColor.resolve(context, Color(0xFF142033)),
                         content: Text('Teks nota telah disalin ke Clipboard!'),
                       ),
                     );
@@ -308,22 +309,22 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
               contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
-                side: const BorderSide(color: cardBorder),
+                side: BorderSide(color: cardBorder),
               ),
-              tileColor: const Color(0xFF10131B),
-              leading: const CircleAvatar(
-                backgroundColor: Color(0xFF1E2330),
+              tileColor: AdaptiveColor.resolve(context, Color(0xFF10131B)),
+              leading: CircleAvatar(
+                backgroundColor: AdaptiveColor.resolve(context, Color(0xFF1E2330)),
                 child: Icon(Icons.image_rounded, color: accentGreen, size: 20),
               ),
-              title: const Text(
+              title: Text(
                 'Bagikan Gambar Nota PNG (Menu Berbagi)',
-                style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
+                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13, fontWeight: FontWeight.bold),
               ),
-              subtitle: const Text(
+              subtitle: Text(
                 'Kirim file gambar struk digital PNG via menu Berbagi Gambar Android',
-                style: TextStyle(color: Colors.white70, fontSize: 10.5),
+                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70), fontSize: 10.5),
               ),
-              trailing: const Icon(Icons.chevron_right_rounded, color: Colors.white70),
+              trailing: Icon(Icons.chevron_right_rounded, color: AdaptiveColor.resolve(context, Colors.white70)),
               onTap: () async {
                 Navigator.pop(ctx);
                 if (pngFile != null) {
@@ -349,18 +350,18 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
               contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
-                side: const BorderSide(color: cardBorder),
+                side: BorderSide(color: cardBorder),
               ),
-              tileColor: const Color(0xFF10131B),
-              leading: const CircleAvatar(
-                backgroundColor: Color(0xFF1E2330),
+              tileColor: AdaptiveColor.resolve(context, Color(0xFF10131B)),
+              leading: CircleAvatar(
+                backgroundColor: AdaptiveColor.resolve(context, Color(0xFF1E2330)),
                 child: Icon(Icons.copy_rounded, color: textMuted, size: 18),
               ),
-              title: const Text(
+              title: Text(
                 'Salin Teks Nota Lengkap',
                 style: TextStyle(color: textWhite, fontSize: 13, fontWeight: FontWeight.w600),
               ),
-              subtitle: const Text(
+              subtitle: Text(
                 'Salin rincian format teks ke clipboard HP',
                 style: TextStyle(color: textDim, fontSize: 10.5),
               ),
@@ -368,8 +369,8 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                 Navigator.pop(ctx);
                 Clipboard.setData(ClipboardData(text: invoiceText));
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    backgroundColor: Color(0xFF0F2B1D),
+                  SnackBar(
+                    backgroundColor: AdaptiveColor.resolve(context, Color(0xFF0F2B1D)),
                     content: Text('Teks nota berhasil disalin ke Clipboard!'),
                   ),
                 );
@@ -401,7 +402,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Text(
                         'Nota Pembayaran',
                         style: TextStyle(
@@ -428,10 +429,10 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                     height: 44,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color(0xFF0F2B1D),
-                      border: Border.all(color: const Color(0xFF166534), width: 1.5),
+                      color: AdaptiveColor.resolve(context, Color(0xFF0F2B1D)),
+                      border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534)), width: 1.5),
                     ),
-                    child: const Center(
+                    child: Center(
                       child: Icon(
                         Icons.check_rounded,
                         color: accentGreen,
@@ -460,7 +461,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                       // Identitas Bengkel (Centered)
                       Center(
                         child: Column(
-                          children: const [
+                          children: [
                             Text(
                               'BENGKEL ZALZABILA MOTOR',
                               style: TextStyle(
@@ -509,7 +510,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                       // Header Tabel Item
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: const [
+                        children: [
                           Text(
                             'RINCIAN BARANG / JASA',
                             style: TextStyle(
@@ -547,7 +548,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                                   Expanded(
                                     child: Text(
                                       '$idx. ${item.name}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: textWhite,
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
@@ -556,7 +557,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                                   ),
                                   Text(
                                     _formatRupiah(item.total),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: textWhite,
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
@@ -569,7 +570,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                                 padding: const EdgeInsets.only(left: 14),
                                 child: Text(
                                   '${item.quantity}x ${_formatRupiah(item.price)}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: textMuted,
                                     fontSize: 9,
                                   ),
@@ -589,7 +590,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
+                          Text(
                             'TOTAL PEMBAYARAN',
                             style: TextStyle(
                               color: textWhite,
@@ -599,7 +600,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                           ),
                           Text(
                             _formatRupiah(effectiveTotalBayar),
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: accentGreen,
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
@@ -617,7 +618,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                             effectivePaymentMethod == 'Tunai'
                                 ? 'Tunai Diterima'
                                 : 'Metode Pembayaran',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textMuted,
                               fontSize: 10,
                               fontWeight: FontWeight.w500,
@@ -627,7 +628,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                             effectivePaymentMethod == 'Tunai'
                                 ? _formatRupiah(effectiveTunaiDiterima)
                                 : '$effectivePaymentMethod / Non-Tunai',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textWhite,
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
@@ -640,7 +641,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text(
+                            Text(
                               'Kembalian',
                               style: TextStyle(
                                 color: textMuted,
@@ -650,7 +651,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                             ),
                             Text(
                               _formatRupiah(kembalian),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: accentGreen,
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
@@ -672,19 +673,19 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                 child: ElevatedButton.icon(
                   onPressed: _isGeneratingImage ? null : _handleShareWhatsApp,
                   icon: _isGeneratingImage
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 18,
                           height: 18,
                           child: CircularProgressIndicator(color: textWhite, strokeWidth: 2),
                         )
-                      : const Icon(Icons.chat_rounded, color: textWhite, size: 18),
+                      : Icon(Icons.chat_rounded, color: textWhite, size: 18),
                   label: Text(
                     _isGeneratingImage
                         ? 'Membuat Gambar Nota PNG...'
                         : (effectivePhone.isNotEmpty
                             ? 'Kirim Nota ke WA ($effectivePhone)'
                             : 'Bagikan Nota via WhatsApp'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: textWhite,
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
@@ -710,13 +711,13 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                     Navigator.pop(context);
                   },
                   style: OutlinedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0F121A),
-                    side: const BorderSide(color: cardBorder, width: 1),
+                    backgroundColor: AdaptiveColor.resolve(context, Color(0xFF0F121A)),
+                    side: BorderSide(color: cardBorder, width: 1),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: const Text(
+                  child: Text(
                     'Kembali',
                     style: TextStyle(
                       color: textWhite,
@@ -739,7 +740,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             color: textMuted,
             fontSize: 10,
             fontWeight: FontWeight.w500,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../components/create_password_dialog.dart';
 import '../components/moto_bottom_nav.dart';
@@ -27,14 +28,14 @@ class _ProfilPageState extends State<ProfilPage> {
   final AuthService _authService = AuthService();
 
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF2A35);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF9CA3AF);
-  static const Color textDim = Color(0xFF6B7280);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF2A35));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF9CA3AF));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF6B7280));
 
   static const String privacyPolicyUrl =
       'https://motomanagekel3.web.app/privacy-policy.html';
@@ -95,8 +96,8 @@ class _ProfilPageState extends State<ProfilPage> {
 
     if (result == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Color(0xFF143322),
+        SnackBar(
+          backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
           content: Text('Kata sandi akun Anda berhasil diperbarui!'),
         ),
       );
@@ -115,35 +116,35 @@ class _ProfilPageState extends State<ProfilPage> {
           backgroundColor: cardBg,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: cardBorder),
+            side: BorderSide(color: cardBorder),
           ),
-          title: const Text('Ganti Email Akun',
+          title: Text('Ganti Email Akun',
               style: TextStyle(color: textWhite, fontSize: 16, fontWeight: FontWeight.bold)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Email Saat Ini', style: TextStyle(color: Colors.white, fontSize: 12)),
+              Text('Email Saat Ini', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 12)),
               const SizedBox(height: 4),
               Text(
                 currentEmail,
-                style: const TextStyle(color: Colors.white70, fontSize: 13),
+                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70), fontSize: 13),
               ),
               const SizedBox(height: 14),
-              const Text('Email Baru', style: TextStyle(color: Colors.white, fontSize: 12)),
+              Text('Email Baru', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 12)),
               const SizedBox(height: 6),
               TextField(
                 controller: emailController,
-                style: const TextStyle(color: textWhite),
+                style: TextStyle(color: textWhite),
                 keyboardType: TextInputType.emailAddress,
                 decoration: InputDecoration(
                   hintText: 'user@motomanage.id',
-                  hintStyle: const TextStyle(color: textDim),
+                  hintStyle: TextStyle(color: textDim),
                   filled: true,
                   fillColor: bgDark,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: cardBorder),
+                    borderSide: BorderSide(color: cardBorder),
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 ),
@@ -153,7 +154,7 @@ class _ProfilPageState extends State<ProfilPage> {
           actions: [
             TextButton(
               onPressed: isLoading ? null : () => Navigator.pop(ctx),
-              child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+              child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -166,8 +167,8 @@ class _ProfilPageState extends State<ProfilPage> {
                       final newEmail = emailController.text.trim();
                       if (newEmail.isEmpty || !newEmail.contains('@')) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            backgroundColor: Color(0xFF3B1517),
+                          SnackBar(
+                            backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
                             content: Text('Masukkan alamat email yang valid!'),
                           ),
                         );
@@ -176,8 +177,8 @@ class _ProfilPageState extends State<ProfilPage> {
 
                       if (newEmail.toLowerCase() == currentEmail.toLowerCase()) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            backgroundColor: Color(0xFF3B1517),
+                          SnackBar(
+                            backgroundColor: AdaptiveColor.resolve(context, Color(0xFF3B1517)),
                             content: Text('Email baru sama dengan email saat ini!'),
                           ),
                         );
@@ -199,8 +200,8 @@ class _ProfilPageState extends State<ProfilPage> {
                           });
                           Navigator.pop(ctx);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              backgroundColor: Color(0xFF143322),
+                            SnackBar(
+                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
                               content: Text('Email berhasil diperbarui di database Firebase!'),
                             ),
                           );
@@ -213,12 +214,12 @@ class _ProfilPageState extends State<ProfilPage> {
                       }
                     },
               child: isLoading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 18,
                       height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                      child: CircularProgressIndicator(strokeWidth: 2, color: AdaptiveColor.resolve(context, Colors.white)),
                     )
-                  : const Text('Simpan', style: TextStyle(color: textWhite)),
+                  : Text('Simpan', style: TextStyle(color: textWhite)),
             ),
           ],
         ),
@@ -240,61 +241,61 @@ class _ProfilPageState extends State<ProfilPage> {
           backgroundColor: cardBg,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: cardBorder),
+            side: BorderSide(color: cardBorder),
           ),
-          title: const Text('Ubah Data Diri',
+          title: Text('Ubah Data Diri',
               style: TextStyle(color: textWhite, fontSize: 16, fontWeight: FontWeight.bold)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Nama Lengkap', style: TextStyle(color: Colors.white, fontSize: 12)),
+              Text('Nama Lengkap', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 12)),
               const SizedBox(height: 6),
               TextField(
                 controller: nameController,
-                style: const TextStyle(color: textWhite),
+                style: TextStyle(color: textWhite),
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: bgDark,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: cardBorder),
+                    borderSide: BorderSide(color: cardBorder),
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 ),
               ),
               const SizedBox(height: 12),
-              const Text('Nomor Telepon', style: TextStyle(color: Colors.white, fontSize: 12)),
+              Text('Nomor Telepon', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 12)),
               const SizedBox(height: 6),
               TextField(
                 controller: phoneController,
                 keyboardType: TextInputType.phone,
-                style: const TextStyle(color: textWhite),
+                style: TextStyle(color: textWhite),
                 decoration: InputDecoration(
                   hintText: 'Contoh: 081234567890',
-                  hintStyle: const TextStyle(color: textDim),
+                  hintStyle: TextStyle(color: textDim),
                   filled: true,
                   fillColor: bgDark,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: cardBorder),
+                    borderSide: BorderSide(color: cardBorder),
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 ),
               ),
               const SizedBox(height: 12),
-              const Text('Email', style: TextStyle(color: Colors.white, fontSize: 12)),
+              Text('Email', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 12)),
               const SizedBox(height: 4),
               Text(
                 currentEmail,
-                style: const TextStyle(color: Colors.white70, fontSize: 13),
+                style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70), fontSize: 13),
               ),
             ],
           ),
           actions: [
             TextButton(
               onPressed: isLoading ? null : () => Navigator.pop(ctx),
-              child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+              child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -330,8 +331,8 @@ class _ProfilPageState extends State<ProfilPage> {
                           });
                           Navigator.pop(ctx);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              backgroundColor: Color(0xFF143322),
+                            SnackBar(
+                              backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
                               content: Text('Data profil berhasil disimpan di Firebase!'),
                             ),
                           );
@@ -344,12 +345,12 @@ class _ProfilPageState extends State<ProfilPage> {
                       }
                     },
               child: isLoading
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 18,
                       height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                      child: CircularProgressIndicator(strokeWidth: 2, color: AdaptiveColor.resolve(context, Colors.white)),
                     )
-                  : const Text('Simpan', style: TextStyle(color: textWhite)),
+                  : Text('Simpan', style: TextStyle(color: textWhite)),
             ),
           ],
         ),
@@ -364,18 +365,18 @@ class _ProfilPageState extends State<ProfilPage> {
         backgroundColor: cardBg,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: cardBorder),
+          side: BorderSide(color: cardBorder),
         ),
-        title: const Text('Konfirmasi Keluar',
+        title: Text('Konfirmasi Keluar',
             style: TextStyle(color: textWhite, fontWeight: FontWeight.bold, fontSize: 16)),
-        content: const Text(
+        content: Text(
           'Apakah Anda yakin ingin keluar dari akun MotoManage?',
-          style: TextStyle(color: Colors.white, fontSize: 13.5),
+          style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13.5),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+            child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -395,7 +396,7 @@ class _ProfilPageState extends State<ProfilPage> {
                 );
               }
             },
-            child: const Text('Keluar', style: TextStyle(color: textWhite)),
+            child: Text('Keluar', style: TextStyle(color: textWhite)),
           ),
         ],
       ),
@@ -420,20 +421,20 @@ class _ProfilPageState extends State<ProfilPage> {
         backgroundColor: cardBg,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: cardBorder),
+          side: BorderSide(color: cardBorder),
         ),
-        title: const Text('Hapus Akun Permanen',
+        title: Text('Hapus Akun Permanen',
             style: TextStyle(
                 color: textWhite, fontWeight: FontWeight.bold, fontSize: 16)),
-        content: const Text(
+        content: Text(
           'Seluruh data akun dan data bengkel pada database akan dihapus permanen '
           'dan tidak dapat dikembalikan. Lanjutkan?',
-          style: TextStyle(color: Colors.white, fontSize: 13.5),
+          style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 13.5),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: Colors.white70)),
+            child: Text('Batal', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white70))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -453,8 +454,8 @@ class _ProfilPageState extends State<ProfilPage> {
                   (route) => false,
                 );
                 messenger.showSnackBar(
-                  const SnackBar(
-                    backgroundColor: Color(0xFF143322),
+                  SnackBar(
+                    backgroundColor: AdaptiveColor.resolve(context, Color(0xFF143322)),
                     content: Text('Akun Anda berhasil dihapus permanen.'),
                   ),
                 );
@@ -463,7 +464,7 @@ class _ProfilPageState extends State<ProfilPage> {
                 PopupNotifikasi.error(context, 'Gagal menghapus akun: $e');
               }
             },
-            child: const Text('Hapus Akun',
+            child: Text('Hapus Akun',
                 style: TextStyle(color: textWhite)),
           ),
         ],
@@ -505,7 +506,7 @@ class _ProfilPageState extends State<ProfilPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // 1. Header (Pengaturan & Akun)
-              const Text(
+              Text(
                 'Pengaturan & Akun',
                 style: TextStyle(
                   color: textWhite,
@@ -514,7 +515,7 @@ class _ProfilPageState extends State<ProfilPage> {
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
+              Text(
                 'Kelola Profil & Pengguna Sistem',
                 style: TextStyle(
                   color: textMuted,
@@ -528,8 +529,21 @@ class _ProfilPageState extends State<ProfilPage> {
               _buildUserProfileCard(initials, username, email, role),
               const SizedBox(height: 24),
 
+              // 2b. Pengaturan Tema Tampilan
+              Text(
+                'Tema Tampilan',
+                style: TextStyle(
+                  color: textWhite,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 12),
+              _buildThemeSelector(),
+              const SizedBox(height: 24),
+
               // 3. Section Pengaturan Akun Mandiri
-              const Text(
+              Text(
                 'Pengaturan Akun Mandiri',
                 style: TextStyle(
                   color: textWhite,
@@ -600,6 +614,102 @@ class _ProfilPageState extends State<ProfilPage> {
 
   // --- WIDGET KOMPONEN ---
 
+  Widget _buildThemeSelector() {
+    return ListenableBuilder(
+      listenable: ThemeController.instance,
+      builder: (context, _) {
+        final AppThemeMode selected = ThemeController.instance.mode;
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: cardBg,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: cardBorder, width: 1),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.palette_outlined, color: accentRed, size: 16),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Mode Warna Aplikasi',
+                    style: TextStyle(
+                      color: textWhite,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Berlaku untuk semua halaman aplikasi',
+                style: TextStyle(color: textDim, fontSize: 10.5),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: AppThemeMode.values.map((mode) {
+                  final bool active = mode == selected;
+                  return Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        right: mode == AppThemeMode.values.last ? 0 : 8,
+                      ),
+                      child: GestureDetector(
+                        onTap: () => ThemeController.instance.setMode(mode),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          curve: Curves.easeOut,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          decoration: BoxDecoration(
+                            color: active
+                                ? accentRed.withValues(alpha: 0.14)
+                                : bgDark,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color: active ? accentRed : cardBorder,
+                              width: active ? 1.4 : 1,
+                            ),
+                          ),
+                          child: Column(
+                            children: [
+                              Icon(
+                                mode.icon,
+                                size: 20,
+                                color: active ? accentRed : textDim,
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                mode.label,
+                                style: TextStyle(
+                                  color: active ? accentRed : textMuted,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                selected.description,
+                style: TextStyle(color: textDim, fontSize: 10),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   Widget _buildUserProfileCard(
     String initials,
     String username,
@@ -628,7 +738,7 @@ class _ProfilPageState extends State<ProfilPage> {
             child: Center(
               child: Text(
                 initials,
-                style: const TextStyle(
+                style: TextStyle(
                   color: textWhite,
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
@@ -645,7 +755,7 @@ class _ProfilPageState extends State<ProfilPage> {
               children: [
                 Text(
                   username,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textWhite,
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -654,7 +764,7 @@ class _ProfilPageState extends State<ProfilPage> {
                 const SizedBox(height: 4),
                 Text(
                   email,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textMuted,
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
@@ -674,7 +784,7 @@ class _ProfilPageState extends State<ProfilPage> {
             ),
             child: Text(
               role,
-              style: const TextStyle(
+              style: TextStyle(
                 color: accentRed,
                 fontSize: 9,
                 fontWeight: FontWeight.w700,
@@ -705,13 +815,13 @@ class _ProfilPageState extends State<ProfilPage> {
           children: [
             Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 color: textWhite,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
             ),
-            const Text(
+            Text(
               '›',
               style: TextStyle(
                 color: textDim,
@@ -736,7 +846,7 @@ class _ProfilPageState extends State<ProfilPage> {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: const [
+        children: [
           Text(
             'Pencadangan Data Basis Data',
             style: TextStyle(
@@ -767,13 +877,13 @@ class _ProfilPageState extends State<ProfilPage> {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: const Color(0xFF181013),
+          color: AdaptiveColor.resolve(context, Color(0xFF181013)),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: accentRed, width: 1.2),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
+          children: [
             Icon(Icons.logout_rounded, color: accentRed, size: 17),
             SizedBox(width: 8),
             Text(

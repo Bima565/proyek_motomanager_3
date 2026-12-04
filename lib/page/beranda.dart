@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../components/create_password_dialog.dart';
 import '../components/moto_bottom_nav.dart';
 import '../components/rupiah_formatter.dart';
@@ -38,16 +39,16 @@ class _BerandaPageState extends State<BerandaPage> {
   int? _tappedHourIndex;
 
   // Warna Design System Penpot MotoManage
-  static const Color bgDark = Color(0xFF0E1015);
-  static const Color cardBg = Color(0xFF151821);
-  static const Color cardBorder = Color(0xFF222634);
-  static const Color accentRed = Color(0xFFFF1E27);
-  static const Color accentBlue = Color(0xFF3B82F6);
-  static const Color accentGreen = Color(0xFF22C55E);
-  static const Color accentYellow = Color(0xFFEAB308);
-  static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color textMuted = Color(0xFF94A3B8);
-  static const Color textDim = Color(0xFF64748B);
+  Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
+  Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
+  Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
+  Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF1E27));
+  Color get accentBlue => AdaptiveColor.resolve(context, Color(0xFF3B82F6));
+  Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
+  Color get accentYellow => AdaptiveColor.resolve(context, Color(0xFFEAB308));
+  Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
+  Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF94A3B8));
+  Color get textDim => AdaptiveColor.resolve(context, Color(0xFF64748B));
 
   @override
   void initState() {
@@ -520,7 +521,7 @@ class _BerandaPageState extends State<BerandaPage> {
             child: Center(
               child: Text(
                 initials,
-                style: const TextStyle(
+                style: TextStyle(
                   color: textWhite,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -537,7 +538,7 @@ class _BerandaPageState extends State<BerandaPage> {
             children: [
               Text(
                 username,
-                style: const TextStyle(
+                style: TextStyle(
                   color: textWhite,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -555,7 +556,7 @@ class _BerandaPageState extends State<BerandaPage> {
                 ),
                 child: Text(
                   role,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: accentRed,
                     fontSize: 10,
                     fontWeight: FontWeight.w600,
@@ -595,7 +596,7 @@ class _BerandaPageState extends State<BerandaPage> {
             end: Alignment.bottomRight,
             colors: [
               cardBg,
-              hasTrx ? const Color(0xFF13221C) : const Color(0xFF141822),
+              hasTrx ? AdaptiveColor.resolve(context, Color(0xFF13221C)) : AdaptiveColor.resolve(context, Color(0xFF141822)),
             ],
           ),
           borderRadius: BorderRadius.circular(18),
@@ -610,7 +611,7 @@ class _BerandaPageState extends State<BerandaPage> {
           children: [
             Text(
               _isSuperAdmin ? 'Omzet Hari Ini' : 'Pendapatan Hari Ini',
-              style: const TextStyle(
+              style: TextStyle(
                 color: textMuted,
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
@@ -636,12 +637,12 @@ class _BerandaPageState extends State<BerandaPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: hasTrx
-                        ? const Color(0xFF0F2B1D)
-                        : const Color(0xFF1A1E2B),
+                        ? AdaptiveColor.resolve(context, Color(0xFF0F2B1D))
+                        : AdaptiveColor.resolve(context, Color(0xFF1A1E2B)),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: hasTrx
-                          ? const Color(0xFF166534)
+                          ? AdaptiveColor.resolve(context, Color(0xFF166534))
                           : cardBorder,
                     ),
                   ),
@@ -742,7 +743,7 @@ class _BerandaPageState extends State<BerandaPage> {
               Expanded(
                 child: Text(
                   _isSuperAdmin ? 'Grafik Omzet Hari Ini' : 'Grafik Pendapatan Hari Ini',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textWhite,
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -760,7 +761,7 @@ class _BerandaPageState extends State<BerandaPage> {
                 ),
                 child: Text(
                   _formatTodayBadge(now),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: accentRed,
                     fontSize: 9.5,
                     fontWeight: FontWeight.w600,
@@ -773,13 +774,13 @@ class _BerandaPageState extends State<BerandaPage> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3.5),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1D2333),
+                    color: AdaptiveColor.resolve(context, Color(0xFF1D2333)),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Text(
+                  child: Text(
                     'Detail ›',
                     style: TextStyle(
-                      color: Color(0xFF60A5FA),
+                      color: AdaptiveColor.resolve(context, Color(0xFF60A5FA)),
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
                     ),
@@ -878,7 +879,7 @@ class _BerandaPageState extends State<BerandaPage> {
                 return Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF101926),
+                    color: AdaptiveColor.resolve(context, Color(0xFF101926)),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: accentGreen.withValues(alpha: 0.4),
@@ -897,7 +898,7 @@ class _BerandaPageState extends State<BerandaPage> {
                       Expanded(
                         child: Text(
                           '${b.rangeLabel} • Omzet ${formatRupiah(b.omzet)} (Servis ${formatRupiah(b.servis)} • Barang ${formatRupiah(b.barang)})',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: textWhite,
                             fontSize: 10.5,
                             fontWeight: FontWeight.w600,
@@ -907,7 +908,7 @@ class _BerandaPageState extends State<BerandaPage> {
                       if (isManualTap)
                         GestureDetector(
                           onTap: () => setState(() => _tappedHourIndex = null),
-                          child: const Padding(
+                          child: Padding(
                             padding: EdgeInsets.only(left: 6),
                             child: Icon(
                               Icons.close_rounded,
@@ -942,7 +943,7 @@ class _BerandaPageState extends State<BerandaPage> {
         const SizedBox(width: 5),
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             color: textMuted,
             fontSize: 10,
             fontWeight: FontWeight.w600,
@@ -961,7 +962,7 @@ class _BerandaPageState extends State<BerandaPage> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
+            Text(
               'Stok Menipis',
               style: TextStyle(
                 color: textWhite,
@@ -982,7 +983,7 @@ class _BerandaPageState extends State<BerandaPage> {
               },
               child: Text(
                 'Semua (${lowStockItems.length}) >',
-                style: const TextStyle(
+                style: TextStyle(
                   color: accentRed,
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -1012,7 +1013,7 @@ class _BerandaPageState extends State<BerandaPage> {
                     color: accentGreen.withValues(alpha: 0.14),
                     border: Border.all(color: accentGreen.withValues(alpha: 0.6)),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.inventory_2_outlined,
                     color: accentGreen,
                     size: 17,
@@ -1027,7 +1028,7 @@ class _BerandaPageState extends State<BerandaPage> {
                         isCatalogEmpty
                             ? 'Belum ada master data barang'
                             : 'Semua stok barang aman',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: textWhite,
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
@@ -1038,7 +1039,7 @@ class _BerandaPageState extends State<BerandaPage> {
                         isCatalogEmpty
                             ? 'Tambahkan barang lewat menu Stok atau Pengadaan'
                             : 'Tidak ada barang dengan sisa stok ≤ 5 pcs',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: textDim,
                           fontSize: 11,
                         ),
@@ -1116,7 +1117,7 @@ class _BerandaPageState extends State<BerandaPage> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textWhite,
                     fontSize: 13.5,
                     fontWeight: FontWeight.bold,
@@ -1127,7 +1128,7 @@ class _BerandaPageState extends State<BerandaPage> {
                 const SizedBox(height: 3),
                 Text(
                   subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: textDim,
                     fontSize: 11,
                   ),
@@ -1152,13 +1153,13 @@ class _BerandaPageState extends State<BerandaPage> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
               decoration: BoxDecoration(
-                color: isCritical ? accentRed : const Color(0xFF1D2333),
+                color: isCritical ? accentRed : AdaptiveColor.resolve(context, Color(0xFF1D2333)),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
                 'Restock',
                 style: TextStyle(
-                  color: isCritical ? textWhite : const Color(0xFFE2E8F0),
+                  color: isCritical ? textWhite : AdaptiveColor.resolve(context, Color(0xFFE2E8F0)),
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
                 ),
@@ -1182,7 +1183,7 @@ class _BerandaPageState extends State<BerandaPage> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
+            Text(
               'Transaksi Terakhir',
               style: TextStyle(
                 color: textWhite,
@@ -1192,7 +1193,7 @@ class _BerandaPageState extends State<BerandaPage> {
             ),
             GestureDetector(
               onTap: () => _switchTab(1),
-              child: const Text(
+              child: Text(
                 'Riwayat >',
                 style: TextStyle(
                   color: accentRed,
@@ -1220,10 +1221,10 @@ class _BerandaPageState extends State<BerandaPage> {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF191D2A),
+                    color: AdaptiveColor.resolve(context, Color(0xFF191D2A)),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Icon(
                       Icons.receipt_long_rounded,
                       color: textDim,
@@ -1232,7 +1233,7 @@ class _BerandaPageState extends State<BerandaPage> {
                   ),
                 ),
                 const SizedBox(width: 14),
-                const Expanded(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -1310,10 +1311,10 @@ class _BerandaPageState extends State<BerandaPage> {
                         width: 42,
                         height: 42,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF191D2A),
+                          color: AdaptiveColor.resolve(context, Color(0xFF191D2A)),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Icon(
                             Icons.two_wheeler_rounded,
                             color: accentRed,
@@ -1328,7 +1329,7 @@ class _BerandaPageState extends State<BerandaPage> {
                           children: [
                             Text(
                               mainTitle,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: textWhite,
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
@@ -1339,7 +1340,7 @@ class _BerandaPageState extends State<BerandaPage> {
                             const SizedBox(height: 4),
                             Text(
                               timeLabel,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: textDim,
                                 fontSize: 11,
                               ),
@@ -1352,7 +1353,7 @@ class _BerandaPageState extends State<BerandaPage> {
                       const SizedBox(width: 8),
                       Text(
                         formatRupiah(trx.totalBayar),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: accentGreen,
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
@@ -1445,15 +1446,15 @@ class _HourlyOmzetChartPainter extends CustomPainter {
           ]
         : ['150k', '100k', '50k', '0'];
 
-    const textStyle = TextStyle(
-      color: Color(0xFF64748B),
+    final textStyle = TextStyle(
+      color: AdaptiveColor.resolveStatic(Color(0xFF64748B)),
       fontSize: 8.5,
       fontWeight: FontWeight.w500,
     );
 
     // 1. Gambar Y-Axis Labels & Garis Grid Horizontal
     final gridPaint = Paint()
-      ..color = const Color(0xFF1E2433)
+      ..color = AdaptiveColor.resolveStatic(Color(0xFF1E2433))
       ..strokeWidth = 1.0;
 
     for (int i = 0; i < yLabels.length; i++) {
@@ -1465,8 +1466,8 @@ class _HourlyOmzetChartPainter extends CustomPainter {
               ? textStyle
               : textStyle.copyWith(
                   color: i == yLabels.length - 1
-                      ? const Color(0xFF64748B)
-                      : const Color(0xFF334155),
+                      ? AdaptiveColor.resolveStatic(Color(0xFF64748B))
+                      : AdaptiveColor.resolveStatic(Color(0xFF334155)),
                 ),
         ),
         textDirection: TextDirection.ltr,
@@ -1495,8 +1496,8 @@ class _HourlyOmzetChartPainter extends CustomPainter {
           text: buckets[i].label,
           style: textStyle.copyWith(
             color: isHighlighted
-                ? const Color(0xFF22C55E)
-                : const Color(0xFF64748B),
+                ? AdaptiveColor.resolveStatic(Color(0xFF22C55E))
+                : AdaptiveColor.resolveStatic(Color(0xFF64748B)),
             fontWeight: isHighlighted ? FontWeight.bold : FontWeight.w500,
           ),
         ),
@@ -1511,7 +1512,7 @@ class _HourlyOmzetChartPainter extends CustomPainter {
     // 3. Jika Hari Ini Belum Ada Transaksi -> Chart Kosong Tanpa Value Palsu
     if (!hasData || yMax <= 0) {
       final zeroLinePaint = Paint()
-        ..color = const Color(0xFF2B3348)
+        ..color = AdaptiveColor.resolveStatic(Color(0xFF2B3348))
         ..strokeWidth = 1.5;
       canvas.drawLine(
         Offset(leftGutter, bottomY),
@@ -1521,10 +1522,10 @@ class _HourlyOmzetChartPainter extends CustomPainter {
 
       const emptyText = 'Belum ada omzet hari ini';
       final emptyPainter = TextPainter(
-        text: const TextSpan(
+        text: TextSpan(
           text: emptyText,
           style: TextStyle(
-            color: Color(0xFF64748B),
+            color: AdaptiveColor.resolveStatic(Color(0xFF64748B)),
             fontSize: 10.5,
             fontWeight: FontWeight.w600,
           ),
@@ -1545,12 +1546,12 @@ class _HourlyOmzetChartPainter extends CustomPainter {
 
       canvas.drawRRect(
         pillRect,
-        Paint()..color = const Color(0xFF10131B).withValues(alpha: 0.92),
+        Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF10131B)).withValues(alpha: 0.92),
       );
       canvas.drawRRect(
         pillRect,
         Paint()
-          ..color = const Color(0xFF222634)
+          ..color = AdaptiveColor.resolveStatic(Color(0xFF222634))
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.0,
       );
@@ -1592,8 +1593,8 @@ class _HourlyOmzetChartPainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          const Color(0xFF22C55E).withValues(alpha: 0.26),
-          const Color(0xFF22C55E).withValues(alpha: 0.0),
+          AdaptiveColor.resolveStatic(Color(0xFF22C55E)).withValues(alpha: 0.26),
+          AdaptiveColor.resolveStatic(Color(0xFF22C55E)).withValues(alpha: 0.0),
         ],
       ).createShader(Rect.fromLTWH(leftGutter, topGutter, chartWidth, chartHeight));
     canvas.drawPath(fillPath, fillPaint);
@@ -1604,7 +1605,7 @@ class _HourlyOmzetChartPainter extends CustomPainter {
         highlightIndex! < omzetPoints.length) {
       final activePt = omzetPoints[highlightIndex!];
       final dashPaint = Paint()
-        ..color = const Color(0xFF22C55E).withValues(alpha: 0.65)
+        ..color = AdaptiveColor.resolveStatic(Color(0xFF22C55E)).withValues(alpha: 0.65)
         ..strokeWidth = 1.1;
 
       double curY = activePt.dy;
@@ -1622,7 +1623,7 @@ class _HourlyOmzetChartPainter extends CustomPainter {
     canvas.drawPath(
       _buildSmoothMonotonicPath(barangPoints),
       Paint()
-        ..color = const Color(0xFF3B82F6).withValues(alpha: 0.9)
+        ..color = AdaptiveColor.resolveStatic(Color(0xFF3B82F6)).withValues(alpha: 0.9)
         ..strokeWidth = 1.8
         ..style = PaintingStyle.stroke,
     );
@@ -1630,7 +1631,7 @@ class _HourlyOmzetChartPainter extends CustomPainter {
     canvas.drawPath(
       _buildSmoothMonotonicPath(servisPoints),
       Paint()
-        ..color = const Color(0xFFFF1E27).withValues(alpha: 0.9)
+        ..color = AdaptiveColor.resolveStatic(Color(0xFFFF1E27)).withValues(alpha: 0.9)
         ..strokeWidth = 1.8
         ..style = PaintingStyle.stroke,
     );
@@ -1638,16 +1639,16 @@ class _HourlyOmzetChartPainter extends CustomPainter {
     canvas.drawPath(
       omzetCurve,
       Paint()
-        ..color = const Color(0xFF22C55E)
+        ..color = AdaptiveColor.resolveStatic(Color(0xFF22C55E))
         ..strokeWidth = 2.4
         ..style = PaintingStyle.stroke,
     );
 
     // 8. Gambar Titik Node pada Jam yang Memiliki Nilai (atau Titik Terpilih)
-    final whitePaint = Paint()..color = Colors.white;
-    final greenPaint = Paint()..color = const Color(0xFF22C55E);
-    final redPaint = Paint()..color = const Color(0xFFFF1E27);
-    final bluePaint = Paint()..color = const Color(0xFF3B82F6);
+    final whitePaint = Paint()..color = AdaptiveColor.resolveStatic(Colors.white);
+    final greenPaint = Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF22C55E));
+    final redPaint = Paint()..color = AdaptiveColor.resolveStatic(Color(0xFFFF1E27));
+    final bluePaint = Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF3B82F6));
 
     for (int i = 0; i < buckets.length; i++) {
       final bool isHi = highlightIndex == i;
@@ -1666,7 +1667,7 @@ class _HourlyOmzetChartPainter extends CustomPainter {
           canvas.drawCircle(
             omzetPoints[i],
             7.0,
-            Paint()..color = const Color(0xFF22C55E).withValues(alpha: 0.22),
+            Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF22C55E)).withValues(alpha: 0.22),
           );
         }
         canvas.drawCircle(omzetPoints[i], isHi ? 4.2 : 3.4, greenPaint);
@@ -1685,8 +1686,8 @@ class _HourlyOmzetChartPainter extends CustomPainter {
       final badgePainter = TextPainter(
         text: TextSpan(
           text: badgeText,
-          style: const TextStyle(
-            color: Color(0xFF22C55E),
+          style: TextStyle(
+            color: AdaptiveColor.resolveStatic(Color(0xFF22C55E)),
             fontSize: 9,
             fontWeight: FontWeight.bold,
           ),
@@ -1712,11 +1713,11 @@ class _HourlyOmzetChartPainter extends CustomPainter {
         const Radius.circular(5),
       );
 
-      canvas.drawRRect(badgeRect, Paint()..color = const Color(0xFF0F291E));
+      canvas.drawRRect(badgeRect, Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF0F291E)));
       canvas.drawRRect(
         badgeRect,
         Paint()
-          ..color = const Color(0xFF22C55E)
+          ..color = AdaptiveColor.resolveStatic(Color(0xFF22C55E))
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.0,
       );
