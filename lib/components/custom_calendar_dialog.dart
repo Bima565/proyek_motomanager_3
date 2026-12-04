@@ -91,7 +91,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                     decoration: BoxDecoration(
-                      color: _viewMode == 'month' ? accentRed.withValues(alpha: 0.2) : cardBorder.withValues(alpha: 0.3),
+                      color: _viewMode == 'month' ? AdaptiveColor.alpha(context, accentRed, 0.2) : AdaptiveColor.alpha(context, cardBorder, 0.3),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
                         color: _viewMode == 'month' ? accentRed : cardBorder,
@@ -132,7 +132,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                     decoration: BoxDecoration(
-                      color: _viewMode == 'year' ? accentRed.withValues(alpha: 0.2) : cardBorder.withValues(alpha: 0.3),
+                      color: _viewMode == 'year' ? AdaptiveColor.alpha(context, accentRed, 0.2) : AdaptiveColor.alpha(context, cardBorder, 0.3),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
                         color: _viewMode == 'year' ? accentRed : cardBorder,

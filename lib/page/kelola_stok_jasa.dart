@@ -212,7 +212,7 @@ class _KelolaStokJasaPageState extends State<KelolaStokJasaPage> {
                   decoration: BoxDecoration(
                     color: iconBg,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: iconColor.withValues(alpha: 0.6), width: 1),
+                    border: Border.all(color: AdaptiveColor.alpha(context, iconColor, 0.6), width: 1),
                   ),
                   child: Center(
                     child: Icon(icon, color: iconColor, size: 24),

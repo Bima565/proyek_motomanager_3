@@ -116,8 +116,27 @@ class AdaptiveColor {
     return isDark ? darkColor : _toLight(darkColor);
   }
 
+  /// Varian warna dengan alpha. Pada mode gelap alpha dipertahankan, sedangkan
+  /// pada mode terang transparansi dikurangi (warna dibuat lebih pekat /
+  /// solid) supaya tidak terlihat tembus pandang.
+  static Color alpha(BuildContext context, Color color, double alpha) {
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    return dark ? color.withValues(alpha: alpha) : _solidTint(color, alpha);
+  }
+
+  static Color alphaStatic(Color color, double alpha) {
+    return isDark ? color.withValues(alpha: alpha) : _solidTint(color, alpha);
+  }
+
+  static Color _solidTint(Color color, double alpha) {
+    if (alpha <= 0) return color.withValues(alpha: 0);
+    final double boosted = (alpha * 1.7 + 0.18).clamp(0.0, 1.0);
+    return Color.alphaBlend(color.withValues(alpha: boosted), Colors.white);
+  }
+
   static Color _toLight(Color color) {
-    if (color.a == 0) return color;
+    final double originalAlpha = color.a;
+    if (originalAlpha == 0) return color;
 
     final hsl = HSLColor.fromColor(color);
     final double saturation = hsl.saturation;
@@ -125,21 +144,50 @@ class AdaptiveColor {
 
     HSLColor result;
     if (saturation <= 0.30) {
-      // Warna netral/abu-abu: balik terang-gelapnya.
-      result = hsl
-          .withSaturation(0)
-          .withLightness((0.965 - lightness * 0.93).clamp(0.0, 1.0));
+      // Warna netral/abu-abu: pisahkan latar, teks, dan putih murni.
+      final double newLightness;
+      if (lightness <= 0.02 && originalAlpha < 1.0) {
+        // Hitam transparan (mis. Colors.black54) tetap gelap sebagai teks.
+        newLightness = 0.08;
+      } else if (lightness >= 0.985) {
+        // Putih murni -> teks gelap.
+        newLightness = 0.06;
+      } else if (lightness >= 0.90) {
+        // Abu-abu sangat terang (mis. placeholder) -> tetap terang.
+        newLightness = 0.94;
+      } else if (lightness < 0.40) {
+        // Latar/border gelap -> permukaan terang yang bersih.
+        newLightness = (0.98 - lightness * 0.55).clamp(0.0, 1.0);
+      } else {
+        // Teks netral terang -> gelap dengan kontras tinggi.
+        newLightness = (0.10 + (1.0 - lightness) * 0.35).clamp(0.0, 0.60);
+      }
+      result = hsl.withSaturation(0).withLightness(newLightness);
     } else if (lightness < 0.30) {
-      // Latar berwarna gelap (mis. hijau tua) -> jadi tint terang.
+      // Latar berwarna gelap -> tint terang yang lebih tajam dan pekat.
+      // Semakin gelap aslinya, semakin terang hasilnya sehingga perbedaan
+      // antara latar dan border tetap terlihat.
+      final double newLightness =
+          (0.92 - (lightness / 0.30) * 0.16).clamp(0.72, 0.94);
       result = hsl
-          .withSaturation((saturation * 0.55).clamp(0.0, 0.60))
-          .withLightness(0.90);
+          .withSaturation((saturation * 0.85).clamp(0.0, 0.80))
+          .withLightness(newLightness);
     } else {
-      // Warna aksen/teks berwarna -> sedikit digelapkan agar kontras.
-      result = hsl.withLightness((lightness * 0.82).clamp(0.32, 0.46));
+      // Warna aksen/teks berwarna -> lebih pekat dan kontras.
+      result = hsl
+          .withSaturation((saturation * 1.08).clamp(0.0, 1.0))
+          .withLightness((lightness * 0.72).clamp(0.34, 0.45));
     }
 
-    return result.toColor().withValues(alpha: color.a);
+    final Color solid = result.toColor();
+
+    // Warna yang sudah mengandung transparansi dibuat lebih pekat agar tidak
+    // terlihat tembus pandang pada mode terang.
+    if (originalAlpha < 1.0) {
+      final double boosted = (originalAlpha * 1.7 + 0.18).clamp(0.0, 1.0);
+      return Color.alphaBlend(solid.withValues(alpha: boosted), Colors.white);
+    }
+    return solid;
   }
 }
 

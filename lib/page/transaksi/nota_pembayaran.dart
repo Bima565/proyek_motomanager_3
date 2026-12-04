@@ -212,7 +212,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: textDim.withValues(alpha: 0.5),
+                  color: AdaptiveColor.alpha(context, textDim, 0.5),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),

@@ -666,7 +666,7 @@ class _ProfilPageState extends State<ProfilPage> {
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           decoration: BoxDecoration(
                             color: active
-                                ? accentRed.withValues(alpha: 0.14)
+                                ? AdaptiveColor.alpha(context, accentRed, 0.14)
                                 : bgDark,
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(

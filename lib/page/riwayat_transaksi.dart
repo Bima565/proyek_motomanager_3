@@ -1262,7 +1262,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.inbox_outlined, color: textDim.withValues(alpha: 0.5), size: 48),
+          Icon(Icons.inbox_outlined, color: AdaptiveColor.alpha(context, textDim, 0.5), size: 48),
           const SizedBox(height: 12),
           Text(
             message,

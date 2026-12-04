@@ -123,7 +123,7 @@ class _DasboardPageState extends State<DasboardPage> {
                 decoration: BoxDecoration(
                   color: AdaptiveColor.resolve(context, Color(0x22FF2026)),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFFFF2026)).withValues(alpha: 0.4)),
+                  border: Border.all(color: AdaptiveColor.alpha(context, AdaptiveColor.resolve(context, Color(0xFFFF2026)), 0.4)),
                 ),
                 child: Text(
                   'Role: $role',

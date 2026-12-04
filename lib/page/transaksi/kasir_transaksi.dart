@@ -865,7 +865,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                                     decoration: BoxDecoration(
                                       color: AdaptiveColor.resolve(context, Color(0xFF2A1014)),
                                       borderRadius: BorderRadius.circular(4),
-                                      border: Border.all(color: accentRed.withValues(alpha: 0.5)),
+                                      border: Border.all(color: AdaptiveColor.alpha(context, accentRed, 0.5)),
                                     ),
                                     child: Text(
                                       'Habis',
@@ -1673,8 +1673,8 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: item.isService
-                    ? accentOrange.withValues(alpha: 0.7)
-                    : accentBlue.withValues(alpha: 0.7),
+                    ? AdaptiveColor.alpha(context, accentOrange, 0.7)
+                    : AdaptiveColor.alpha(context, accentBlue, 0.7),
                 width: 1.5,
               ),
             ),

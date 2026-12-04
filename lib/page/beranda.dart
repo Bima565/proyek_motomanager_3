@@ -602,7 +602,7 @@ class _BerandaPageState extends State<BerandaPage> {
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
             color: hasTrx
-                ? accentGreen.withValues(alpha: 0.35)
+                ? AdaptiveColor.alpha(context, accentGreen, 0.35)
                 : cardBorder,
             width: 1,
           ),
@@ -675,8 +675,8 @@ class _BerandaPageState extends State<BerandaPage> {
                     padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                     decoration: BoxDecoration(
                       color: isDiffPositive
-                          ? accentGreen.withValues(alpha: 0.12)
-                          : accentRed.withValues(alpha: 0.12),
+                          ? AdaptiveColor.alpha(context, accentGreen, 0.12)
+                          : AdaptiveColor.alpha(context, accentRed, 0.12),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -755,9 +755,9 @@ class _BerandaPageState extends State<BerandaPage> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: accentRed.withValues(alpha: 0.08),
+                  color: AdaptiveColor.alpha(context, accentRed, 0.08),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: accentRed.withValues(alpha: 0.6), width: 1),
+                  border: Border.all(color: AdaptiveColor.alpha(context, accentRed, 0.6), width: 1),
                 ),
                 child: Text(
                   _formatTodayBadge(now),
@@ -882,7 +882,7 @@ class _BerandaPageState extends State<BerandaPage> {
                     color: AdaptiveColor.resolve(context, Color(0xFF101926)),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: accentGreen.withValues(alpha: 0.4),
+                      color: AdaptiveColor.alpha(context, accentGreen, 0.4),
                     ),
                   ),
                   child: Row(
@@ -1010,8 +1010,8 @@ class _BerandaPageState extends State<BerandaPage> {
                   height: 34,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: accentGreen.withValues(alpha: 0.14),
-                    border: Border.all(color: accentGreen.withValues(alpha: 0.6)),
+                    color: AdaptiveColor.alpha(context, accentGreen, 0.14),
+                    border: Border.all(color: AdaptiveColor.alpha(context, accentGreen, 0.6)),
                   ),
                   child: Icon(
                     Icons.inventory_2_outlined,
@@ -1092,8 +1092,8 @@ class _BerandaPageState extends State<BerandaPage> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: isCritical
-                  ? accentRed.withValues(alpha: 0.15)
-                  : accentYellow.withValues(alpha: 0.15),
+                  ? AdaptiveColor.alpha(context, accentRed, 0.15)
+                  : AdaptiveColor.alpha(context, accentYellow, 0.15),
               border: Border.all(
                 color: isCritical ? accentRed : accentYellow,
                 width: 1.5,

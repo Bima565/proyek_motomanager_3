@@ -228,7 +228,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                       decoration: BoxDecoration(
                         color: AdaptiveColor.resolve(context, Color(0x22FF2026)),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: accentRed.withValues(alpha: 0.5)),
+                        border: Border.all(color: AdaptiveColor.alpha(context, accentRed, 0.5)),
                       ),
                       child: Icon(
                         Icons.lock_reset_rounded,
@@ -517,7 +517,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                           foregroundColor: Colors.white,
                           elevation: 0,
                           disabledBackgroundColor:
-                              accentRed.withValues(alpha: 0.5),
+                              AdaptiveColor.alpha(context, accentRed, 0.5),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),

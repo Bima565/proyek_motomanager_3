@@ -316,7 +316,7 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: accentRed,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: accentRed.withValues(alpha: 0.6),
+                      disabledBackgroundColor: AdaptiveColor.alpha(context, accentRed, 0.6),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),

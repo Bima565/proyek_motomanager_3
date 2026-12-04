@@ -448,7 +448,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                       child: Container(
                         padding: const EdgeInsets.all(2),
                         decoration: BoxDecoration(
-                          color: AdaptiveColor.resolve(context, Colors.black).withValues(alpha: 0.25),
+                          color: cardBorder,
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
@@ -492,7 +492,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
         color: cardBg,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: item.isCritical ? accentRed.withValues(alpha: 0.3) : cardBorder,
+          color: item.isCritical ? AdaptiveColor.alpha(context, accentRed, 0.3) : cardBorder,
           width: 1,
         ),
       ),
@@ -506,7 +506,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
             decoration: BoxDecoration(
               color: AdaptiveColor.resolve(context, Color(0xFF191D2A)),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: iconBorderColor.withValues(alpha: 0.7), width: 1.5),
+              border: Border.all(color: AdaptiveColor.alpha(context, iconBorderColor, 0.7), width: 1.5),
             ),
             child: Center(
               child: Icon(
@@ -582,7 +582,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                   color: stockBadgeBg,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: stockBadgeColor.withValues(alpha: 0.5),
+                    color: AdaptiveColor.alpha(context, stockBadgeColor, 0.5),
                     width: 1,
                   ),
                 ),
@@ -697,7 +697,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: textDim.withValues(alpha: 0.5),
+                    color: AdaptiveColor.alpha(context, textDim, 0.5),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),

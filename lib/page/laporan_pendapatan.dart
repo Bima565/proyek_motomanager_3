@@ -539,7 +539,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 decoration: BoxDecoration(
                   color: AdaptiveColor.resolve(context, Color(0xFF132238)),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: accentBlue.withValues(alpha: 0.5)),
+                  border: Border.all(color: AdaptiveColor.alpha(context, accentBlue, 0.5)),
                 ),
                 child: Text(
                   roleLabel.toUpperCase(),
@@ -571,7 +571,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                   decoration: BoxDecoration(
                     color: AdaptiveColor.resolve(context, Color(0xFF0F1E17)),
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: accentGreen.withValues(alpha: 0.7), width: 1.2),
+                    border: Border.all(color: AdaptiveColor.alpha(context, accentGreen, 0.7), width: 1.2),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -825,7 +825,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       width: 36,
                       height: 36,
                       decoration: BoxDecoration(
-                        color: accent.withValues(alpha: 0.14),
+                        color: AdaptiveColor.alpha(context, accent, 0.14),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
@@ -884,7 +884,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? accentBlue.withValues(alpha: 0.18) : cardBg,
+          color: isSelected ? AdaptiveColor.alpha(context, accentBlue, 0.18) : cardBg,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected ? accentBlue : cardBorder,
@@ -1140,7 +1140,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                   decoration: BoxDecoration(
                     color: AdaptiveColor.resolve(context, Color(0xFF1E2433)),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: accentYellow.withValues(alpha: 0.5)),
+                    border: Border.all(color: AdaptiveColor.alpha(context, accentYellow, 0.5)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1200,7 +1200,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
               child: Text(
                 'Ketuk batang hari (Sen - Min) untuk melihat rincian omzet per hari',
                 style: TextStyle(
-                  color: textDim.withValues(alpha: 0.8),
+                  color: AdaptiveColor.alpha(context, textDim, 0.8),
                   fontSize: 9.5,
                   fontStyle: FontStyle.italic,
                 ),
@@ -1256,9 +1256,9 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
       decoration: isSelected
           ? BoxDecoration(
-              color: accentYellow.withValues(alpha: 0.12),
+              color: AdaptiveColor.alpha(context, accentYellow, 0.12),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: accentYellow.withValues(alpha: 0.8), width: 1.2),
+              border: Border.all(color: AdaptiveColor.alpha(context, accentYellow, 0.8), width: 1.2),
             )
           : null,
       child: Column(
@@ -1391,7 +1391,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
             decoration: BoxDecoration(
               color: AdaptiveColor.resolve(context, Color(0xFF19202E)),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: accentBlue.withValues(alpha: 0.3)),
+              border: Border.all(color: AdaptiveColor.alpha(context, accentBlue, 0.3)),
             ),
             child: Row(
               children: [
@@ -1408,7 +1408,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                      color: accentBlue.withValues(alpha: 0.2),
+                      color: AdaptiveColor.alpha(context, accentBlue, 0.2),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -2142,7 +2142,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
           color: isSelected ? AdaptiveColor.resolve(context, Color(0xFF162338)) : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
           border: isSelected
-              ? Border.all(color: accentBlue.withValues(alpha: 0.6), width: 1)
+              ? Border.all(color: AdaptiveColor.alpha(context, accentBlue, 0.6), width: 1)
               : null,
         ),
         child: Center(
@@ -2475,7 +2475,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                   decoration: BoxDecoration(
                     color: AdaptiveColor.resolve(context, Color(0xFF101928)),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: accentBlue.withValues(alpha: 0.5)),
+                    border: Border.all(color: AdaptiveColor.alpha(context, accentBlue, 0.5)),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
