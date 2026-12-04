@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../components/rupiah_formatter.dart';
+import '../../components/status_badge.dart';
 import '../../services/transaksi_service.dart';
 
-/// Screen 15 - (FR09) Rincian Laporan Omzet 6 Bulan (Terintegrasi Cloud Firestore)
-class RincianOmzet6BulanPage extends StatefulWidget {
+/// Screen 15 - (FR09) Rincian Laporan Omzet 12 Bulan (Terintegrasi Cloud Firestore)
+class RincianOmzet12BulanPage extends StatefulWidget {
   final Map<String, dynamic>? userData;
 
-  const RincianOmzet6BulanPage({super.key, this.userData});
+  const RincianOmzet12BulanPage({super.key, this.userData});
 
   @override
-  State<RincianOmzet6BulanPage> createState() => _RincianOmzet6BulanPageState();
+  State<RincianOmzet12BulanPage> createState() => _RincianOmzet12BulanPageState();
 }
 
-class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
+class _RincianOmzet12BulanPageState extends State<RincianOmzet12BulanPage> {
   Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
   Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
   Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
@@ -67,19 +68,12 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
             }
             final sortedYears = availableYears.toList()..sort((a, b) => b.compareTo(a));
 
-            // Tentukan rentang 6 bulan (Misal April - Sept atau 6 bulan terakhir)
-            int endMonth = 9; // Default Sept sesuai desain mock
-            if (selectedYearInt == now.year && now.month >= 6) {
-              endMonth = now.month;
-            } else if (selectedYearInt == now.year && now.month < 6) {
-              endMonth = 6;
-            } else if (selectedYearInt < now.year) {
-              endMonth = 12;
-            }
-            final int startMonth = endMonth - 5;
+            // Rekap penuh 12 bulan (Januari - Desember) untuk tahun terpilih.
+            const int startMonth = 1;
+            const int endMonth = 12;
 
             final String subtitlePeriode =
-                'Periode ${_namaBulanSingkat[startMonth - 1]} - ${_namaBulanSingkat[endMonth - 1]} $selectedYearInt • Rekap Bulanan';
+                'Periode ${_namaBulanSingkat[startMonth - 1]} - ${_namaBulanSingkat[endMonth - 1]} $selectedYearInt • Rekap 12 Bulan';
 
             // Filter transaksi per bulan untuk tahun terpilih
             final Map<int, Map<String, int>> monthlyData = {};
@@ -110,7 +104,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
               }
             }
 
-            // Hitung akumulasi omzet 6 bulan
+            // Hitung akumulasi omzet 12 bulan
             int akumulasiOmzet = 0;
             int maxMonthOmzet = 0;
             int maxMonthIdx = endMonth;
@@ -124,19 +118,21 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
               }
             }
 
-            final int displayAkumulasi = hasAnyRealTrxInYear ? akumulasiOmzet : 15150000;
-            final int displayRataRata = (displayAkumulasi / 6).round();
+            final int displayAkumulasi = hasAnyRealTrxInYear ? akumulasiOmzet : 0;
+            final int displayRataRata = (displayAkumulasi / 12).round();
 
-            // Hitung tren persentase (3 bulan pertama vs 3 bulan terakhir)
-            String trendText = '▲ +17.0%';
-            String trendLabel = 'Pemasukan Naik';
+            // Hitung tren persentase (6 bulan pertama vs 6 bulan terakhir)
+            String trendText = '0.0%';
+            String trendLabel = 'Belum Ada Transaksi';
             if (hasAnyRealTrxInYear) {
-              final firstHalf = (monthlyData[startMonth]?['total'] ?? 0) +
-                  (monthlyData[startMonth + 1]?['total'] ?? 0) +
-                  (monthlyData[startMonth + 2]?['total'] ?? 0);
-              final secondHalf = (monthlyData[startMonth + 3]?['total'] ?? 0) +
-                  (monthlyData[startMonth + 4]?['total'] ?? 0) +
-                  (monthlyData[startMonth + 5]?['total'] ?? 0);
+              int firstHalf = 0;
+              int secondHalf = 0;
+              for (int m = 1; m <= 6; m++) {
+                firstHalf += monthlyData[m]?['total'] ?? 0;
+              }
+              for (int m = 7; m <= 12; m++) {
+                secondHalf += monthlyData[m]?['total'] ?? 0;
+              }
               if (firstHalf > 0) {
                 final diff = secondHalf - firstHalf;
                 final pct = (diff / firstHalf * 100);
@@ -171,7 +167,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
                   _buildHeader(subtitlePeriode, sortedYears),
                   const SizedBox(height: 16),
 
-                  // 2. Card Total Akumulasi Omzet (6 Bulan)
+                  // 2. Card Total Akumulasi Omzet (12 Bulan)
                   _buildAkumulasiCard(
                     akumulasi: displayAkumulasi,
                     rataRata: displayRataRata,
@@ -180,123 +176,58 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
                   ),
                   const SizedBox(height: 16),
 
-                  // 3. List Kartu Bulan-Bulan
-                  if (hasAnyRealTrxInYear)
-                    ...orderedMonths.map((m) {
-                      final monthName = '${_namaBulanLengkap[m - 1]} $selectedYearInt';
-                      final tot = monthlyData[m]?['total'] ?? 0;
-                      final sTot = monthlyData[m]?['servis'] ?? 0;
-                      final pTot = monthlyData[m]?['part'] ?? 0;
+                  // 3. List Kartu 12 Bulan (Desember -> Januari)
+                  ...orderedMonths.map((m) {
+                    final monthName = '${_namaBulanLengkap[m - 1]} $selectedYearInt';
+                    final tot = monthlyData[m]?['total'] ?? 0;
+                    final sTot = monthlyData[m]?['servis'] ?? 0;
+                    final pTot = monthlyData[m]?['part'] ?? 0;
 
-                      final double sRatio = tot > 0 ? (sTot / tot) : 0.45;
-                      final int sPct = (sRatio * 100).round();
-                      final int pPct = 100 - sPct;
+                    final double sRatio = tot > 0 ? (sTot / tot) : 0.45;
+                    final int sPct = (sRatio * 100).round();
+                    final int pPct = 100 - sPct;
 
-                      // Bandingkan dengan bulan sebelumnya
-                      final prevM = m - 1;
-                      final prevTot = (prevM >= 1) ? (monthlyData[prevM]?['total'] ?? 0) : 0;
+                    // Bandingkan dengan bulan sebelumnya
+                    final prevM = m - 1;
+                    final prevTot = (prevM >= 1) ? (monthlyData[prevM]?['total'] ?? 0) : 0;
 
-                      String compStr = 'Bulan Awal';
-                      bool? isPos;
-                      if (m > startMonth && prevTot > 0) {
-                        final diff = tot - prevTot;
-                        final double pct = (diff / prevTot * 100);
-                        if (diff >= 0) {
-                          compStr = '▲ +${pct.toStringAsFixed(1)}% dari ${_namaBulanSingkat[prevM - 1]}';
-                          isPos = true;
-                        } else {
-                          compStr = '▼ -${pct.abs().toStringAsFixed(1)}% dari ${_namaBulanSingkat[prevM - 1]}';
-                          isPos = false;
-                        }
-                      } else if (m == startMonth) {
-                        compStr = 'Bulan Awal';
-                        isPos = null;
+                    String compStr = 'Bulan Awal';
+                    bool? isPos;
+                    if (tot == 0 && prevTot == 0) {
+                      compStr = 'Belum ada transaksi';
+                    } else if (m > startMonth && prevTot > 0) {
+                      final diff = tot - prevTot;
+                      final double pct = (diff / prevTot * 100);
+                      if (diff >= 0) {
+                        compStr = '▲ +${pct.toStringAsFixed(1)}% dari ${_namaBulanSingkat[prevM - 1]}';
+                        isPos = true;
+                      } else {
+                        compStr = '▼ -${pct.abs().toStringAsFixed(1)}% dari ${_namaBulanSingkat[prevM - 1]}';
+                        isPos = false;
                       }
+                    } else if (m == startMonth) {
+                      compStr = 'Bulan Awal';
+                      isPos = null;
+                    }
 
-                      final bool isHighlight = (m == maxMonthIdx && tot > 0) || (m == endMonth && maxMonthOmzet == 0);
+                    final bool isHighlight =
+                        (m == maxMonthIdx && tot > 0) ||
+                        (m == endMonth && maxMonthOmzet == 0);
 
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: _buildMonthCard(
-                          month: monthName,
-                          omzet: formatRupiah(tot),
-                          comparison: compStr,
-                          isPositive: isPos,
-                          isHighlight: isHighlight,
-                          servisText: 'Jasa Servis: ${formatRupiah(sTot)} ($sPct%)',
-                          partText: 'Sparepart: ${formatRupiah(pTot)} ($pPct%)',
-                          servisRatio: sRatio.clamp(0.05, 0.95),
-                        ),
-                      );
-                    })
-                  else ...[
-                    // Mock baseline default bila data belum ada di database
-                    _buildMonthCard(
-                      month: 'September $selectedYearInt',
-                      omzet: 'Rp 2.750.000',
-                      comparison: '▲ +7.8% dari Agu',
-                      isPositive: true,
-                      isHighlight: true,
-                      servisText: 'Jasa Servis: Rp 1.240.000 (45%)',
-                      partText: 'Sparepart: Rp 1.510.000 (55%)',
-                      servisRatio: 0.45,
-                    ),
-                    const SizedBox(height: 10),
-                    _buildMonthCard(
-                      month: 'Agustus $selectedYearInt',
-                      omzet: 'Rp 2.550.000',
-                      comparison: '▲ +5.4% dari Jul',
-                      isPositive: true,
-                      isHighlight: false,
-                      servisText: 'Jasa Servis: Rp 1.150.000 (45%)',
-                      partText: 'Sparepart: Rp 1.400.000 (55%)',
-                      servisRatio: 0.45,
-                    ),
-                    const SizedBox(height: 10),
-                    _buildMonthCard(
-                      month: 'Juli $selectedYearInt',
-                      omzet: 'Rp 2.420.000',
-                      comparison: '▼ -6.9% dari Jun',
-                      isPositive: false,
-                      isHighlight: false,
-                      servisText: 'Jasa Servis: Rp 1.090.000 (45%)',
-                      partText: 'Sparepart: Rp 1.330.000 (55%)',
-                      servisRatio: 0.45,
-                    ),
-                    const SizedBox(height: 10),
-                    _buildMonthCard(
-                      month: 'Juni $selectedYearInt',
-                      omzet: 'Rp 2.600.000',
-                      comparison: '▲ +4.8% dari Mei',
-                      isPositive: true,
-                      isHighlight: false,
-                      servisText: 'Jasa Servis: Rp 1.170.000 (45%)',
-                      partText: 'Sparepart: Rp 1.430.000 (55%)',
-                      servisRatio: 0.45,
-                    ),
-                    const SizedBox(height: 10),
-                    _buildMonthCard(
-                      month: 'Mei $selectedYearInt',
-                      omzet: 'Rp 2.480.000',
-                      comparison: '▲ +5.5% dari Apr',
-                      isPositive: true,
-                      isHighlight: false,
-                      servisText: 'Jasa Servis: Rp 1.120.000 (45%)',
-                      partText: 'Sparepart: Rp 1.360.000 (55%)',
-                      servisRatio: 0.45,
-                    ),
-                    const SizedBox(height: 10),
-                    _buildMonthCard(
-                      month: 'April $selectedYearInt',
-                      omzet: 'Rp 2.350.000',
-                      comparison: 'Bulan Awal',
-                      isPositive: null,
-                      isHighlight: false,
-                      servisText: 'Jasa Servis: Rp 1.060.000 (45%)',
-                      partText: 'Sparepart: Rp 1.290.000 (55%)',
-                      servisRatio: 0.45,
-                    ),
-                  ],
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: _buildMonthCard(
+                        month: monthName,
+                        omzet: formatRupiah(tot),
+                        comparison: compStr,
+                        isPositive: isPos,
+                        isHighlight: isHighlight,
+                        servisText: 'Jasa Servis: ${formatRupiah(sTot)} ($sPct%)',
+                        partText: 'Sparepart: ${formatRupiah(pTot)} ($pPct%)',
+                        servisRatio: sRatio.clamp(0.05, 0.95),
+                      ),
+                    );
+                  }),
                 ],
               ),
             );
@@ -328,7 +259,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Rincian Pemasukan 6 Bulan',
+                'Rincian Pemasukan 12 Bulan',
                 style: TextStyle(
                   color: textWhite,
                   fontSize: 16,
@@ -398,7 +329,7 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'TOTAL PEMASUKAN (6 BULAN)',
+                'TOTAL PEMASUKAN (12 BULAN)',
                 style: TextStyle(
                   color: textMuted,
                   fontSize: 9.5,
@@ -429,21 +360,14 @@ class _RincianOmzet6BulanPageState extends State<RincianOmzet6BulanPage> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Container(
+              StatusBadge(
+                label: trendText,
+                tone: trendText.contains('▼')
+                    ? StatusBadgeTone.danger
+                    : StatusBadgeTone.success,
+                fontSize: 10.5,
+                radius: 8,
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AdaptiveColor.resolve(context, Color(0xFF0D2818)),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534)), width: 1),
-                ),
-                child: Text(
-                  trendText,
-                  style: TextStyle(
-                    color: accentGreen,
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
               ),
               const SizedBox(height: 4),
               Text(

@@ -140,12 +140,24 @@ class AdaptiveColor {
         : lightColor;
   }
 
+  /// True jika aplikasi sedang memakai mode cerah.
+  static bool isLight(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.light;
+
+  /// Membuat versi lebih gelap dari sebuah warna (untuk border tegas).
+  static Color darken(Color color, [double factor = 0.55]) {
+    final hsl = HSLColor.fromColor(color);
+    return hsl
+        .withLightness((hsl.lightness * factor).clamp(0.0, 1.0))
+        .toColor();
+  }
+
   static Color _solidTint(Color color, double alpha) {
     if (alpha <= 0) return color.withValues(alpha: 0);
-    // Border/garis dan warna kuat -> warna penuh (solid & tajam).
-    if (alpha >= 0.25) return color;
-    // Latar tint lembut -> tetap opaque, tidak tembus pandang.
-    return Color.alphaBlend(color.withValues(alpha: 0.45), Colors.white);
+    // Latar tint lembut -> putih solid (bukan transparan/pudar).
+    if (alpha < 0.30) return Colors.white;
+    // Border/garis dan warna kuat -> warna penuh solid & tajam.
+    return color;
   }
 
   /// Warna latar notifikasi (snackbar). Di mode gelap dipertahankan, di mode
@@ -202,14 +214,15 @@ class AdaptiveColor {
       }
       result = hsl.withSaturation(0).withLightness(newLightness);
     } else if (lightness < 0.30) {
-      // Latar berwarna gelap -> tint terang yang lebih tajam dan pekat.
-      // Semakin gelap aslinya, semakin terang hasilnya sehingga perbedaan
-      // antara latar dan border tetap terlihat.
-      final double newLightness =
-          (0.92 - (lightness / 0.30) * 0.18).clamp(0.68, 0.94);
-      result = hsl
-          .withSaturation((saturation * 1.0).clamp(0.0, 0.90))
-          .withLightness(newLightness);
+      if (lightness < 0.18) {
+        // Latar/tile berwarna gelap -> permukaan putih solid.
+        result = hsl.withSaturation(0).withLightness(0.985);
+      } else {
+        // Border/elemen aksen berwarna -> warna solid penuh dan tajam.
+        result = hsl
+            .withSaturation((saturation < 0.60 ? 0.85 : 1.0))
+            .withLightness(0.50);
+      }
     } else {
       // Warna aksen/teks berwarna -> lebih pekat (~95%) dan kontras.
       // Merah brand tidak diubah agar identitas warna MotoManage tetap.

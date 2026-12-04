@@ -3,6 +3,8 @@ import '../../theme/app_theme.dart';
 import '../../components/back_button_circle.dart';
 import '../../components/moto_bottom_nav.dart';
 import '../../components/rupiah_formatter.dart';
+import '../../components/solid_icon_button.dart';
+import '../../components/status_badge.dart';
 import '../../services/barang_service.dart';
 import '../../services/pembelian_service.dart';
 import '../beranda.dart';
@@ -445,17 +447,12 @@ class _DataBarangPageState extends State<DataBarangPage> {
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () => _confirmDeleteCategory(cat),
-                      child: Container(
-                        padding: const EdgeInsets.all(2),
-                        decoration: BoxDecoration(
-                          color: cardBorder,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Icons.close_rounded,
-                          size: 13,
-                          color: textWhite,
-                        ),
+                      child: SolidIconButton(
+                        icon: Icons.close_rounded,
+                        color: accentRed,
+                        size: 20,
+                        iconSize: 12,
+                        radius: 10,
                       ),
                     ),
                   ],
@@ -470,20 +467,16 @@ class _DataBarangPageState extends State<DataBarangPage> {
 
   Widget _buildBarangCard(BarangModel item) {
     Color iconBorderColor;
-    Color stockBadgeColor;
-    Color stockBadgeBg;
+    StatusBadgeTone badgeTone;
     if (item.isCritical) {
       iconBorderColor = accentRed;
-      stockBadgeColor = accentRed;
-      stockBadgeBg = AdaptiveColor.resolve(context, Color(0xFF3A161B));
+      badgeTone = StatusBadgeTone.danger;
     } else if (item.isWarning) {
       iconBorderColor = accentYellow;
-      stockBadgeColor = accentYellow;
-      stockBadgeBg = AdaptiveColor.resolve(context, Color(0xFF3A2F16));
+      badgeTone = StatusBadgeTone.warning;
     } else {
       iconBorderColor = accentGreen;
-      stockBadgeColor = accentGreen;
-      stockBadgeBg = AdaptiveColor.resolve(context, Color(0xFF132F1F));
+      badgeTone = StatusBadgeTone.success;
     }
 
     return Container(
@@ -500,21 +493,12 @@ class _DataBarangPageState extends State<DataBarangPage> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           // 1. Icon Heksagonal Berwarna
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: AdaptiveColor.resolve(context, Color(0xFF191D2A)),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AdaptiveColor.alpha(context, iconBorderColor, 0.7), width: 1.5),
-            ),
-            child: Center(
-              child: Icon(
-                Icons.token_rounded,
-                color: iconBorderColor,
-                size: 20,
-              ),
-            ),
+          SolidIconButton(
+            icon: Icons.token_rounded,
+            color: iconBorderColor,
+            size: 44,
+            iconSize: 20,
+            radius: 12,
           ),
           const SizedBox(width: 12),
 
@@ -576,24 +560,12 @@ class _DataBarangPageState extends State<DataBarangPage> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               // Badge Stok
-              Container(
+              StatusBadge(
+                label: '${item.stock} ${item.unit}',
+                tone: badgeTone,
+                fontSize: 11,
+                radius: 12,
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: stockBadgeBg,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AdaptiveColor.alpha(context, stockBadgeColor, 0.5),
-                    width: 1,
-                  ),
-                ),
-                child: Text(
-                  '${item.stock} ${item.unit}',
-                  style: TextStyle(
-                    color: stockBadgeColor,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
               ),
               const SizedBox(height: 8),
 
@@ -604,21 +576,12 @@ class _DataBarangPageState extends State<DataBarangPage> {
                   // Tombol Edit
                   GestureDetector(
                     onTap: () => _showEditBarangModal(item),
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: AdaptiveColor.resolve(context, Color(0xFF142033)),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E3A8A))),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.edit_rounded,
-                          color: AdaptiveColor.resolve(context, Color(0xFF60A5FA)),
-                          size: 14,
-                        ),
-                      ),
+                    child: SolidIconButton(
+                      icon: Icons.edit_rounded,
+                      color: AdaptiveColor.resolve(context, const Color(0xFF3B82F6)),
+                      size: 28,
+                      iconSize: 14,
+                      radius: 8,
                     ),
                   ),
                   const SizedBox(width: 6),
@@ -626,21 +589,12 @@ class _DataBarangPageState extends State<DataBarangPage> {
                   // Tombol Delete
                   GestureDetector(
                     onTap: () => _confirmDeleteBarang(item),
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: AdaptiveColor.resolve(context, Color(0xFF281116)),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF5A1E24))),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.delete_outline_rounded,
-                          color: accentRed,
-                          size: 14,
-                        ),
-                      ),
+                    child: SolidIconButton(
+                      icon: Icons.delete_outline_rounded,
+                      color: accentRed,
+                      size: 28,
+                      iconSize: 14,
+                      radius: 8,
                     ),
                   ),
                 ],
@@ -984,12 +938,13 @@ class _DataBarangPageState extends State<DataBarangPage> {
     return FloatingActionButton.extended(
       onPressed: _openTambahBarang,
       backgroundColor: accentRed,
+      foregroundColor: Colors.white,
       elevation: 4,
-      icon: Icon(Icons.add_rounded, color: textWhite, size: 20),
-      label: Text(
+      icon: const Icon(Icons.add_rounded, color: Colors.white, size: 20),
+      label: const Text(
         'Tambah Barang',
         style: TextStyle(
-          color: textWhite,
+          color: Colors.white,
           fontSize: 13,
           fontWeight: FontWeight.bold,
         ),

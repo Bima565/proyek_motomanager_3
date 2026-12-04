@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../components/create_password_dialog.dart';
+import '../../components/status_badge.dart';
 import '../../hooks/firebase_auth.dart';
 import '../login.dart';
 
@@ -118,21 +119,13 @@ class _DasboardPageState extends State<DasboardPage> {
               const SizedBox(height: 8),
 
               // Badge Role
-              Container(
+              StatusBadge(
+                label: 'Role: $role',
+                tone: StatusBadgeTone.danger,
+                fontSize: 12,
+                radius: 20,
+                fontWeight: FontWeight.w600,
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AdaptiveColor.resolve(context, Color(0x22FF2026)),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: AdaptiveColor.alpha(context, AdaptiveColor.resolve(context, Color(0xFFFF2026)), 0.4)),
-                ),
-                child: Text(
-                  'Role: $role',
-                  style: TextStyle(
-                    color: AdaptiveColor.resolve(context, Color(0xFFFF2026)),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
               ),
               const SizedBox(height: 24),
 

@@ -8,6 +8,7 @@ import '../components/create_password_dialog.dart';
 import '../components/moto_bottom_nav.dart';
 import '../components/profile_avatar.dart';
 import '../components/profile_image_crop_page.dart';
+import '../components/status_badge.dart';
 import '../hooks/firebase_auth.dart';
 import '../services/profile_image_service.dart';
 import 'profil/dasboard.dart';
@@ -848,22 +849,12 @@ class _ProfilPageState extends State<ProfilPage> {
           ),
 
           // Badge SUPERADMIN
-          Container(
+          StatusBadge(
+            label: role,
+            tone: StatusBadgeTone.danger,
+            fontSize: 9,
+            radius: 20,
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              color: Colors.transparent,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: accentRed, width: 1),
-            ),
-            child: Text(
-              role,
-              style: TextStyle(
-                color: accentRed,
-                fontSize: 9,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.5,
-              ),
-            ),
           ),
         ],
       ),

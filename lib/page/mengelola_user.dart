@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../components/moto_bottom_nav.dart';
 import '../components/profile_avatar.dart';
+import '../components/solid_icon_button.dart';
+import '../components/status_badge.dart';
 import '../hooks/firebase_auth.dart';
 
 class MengelolaUserPage extends StatefulWidget {
@@ -589,22 +591,14 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: AdaptiveColor.resolve(context, Color(0xFF132338)),
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E3A5F))),
-                      ),
-                      child: Text(
-                        role,
-                        style: TextStyle(
-                          color: AdaptiveColor.resolve(context, Color(0xFF60A5FA)),
-                          fontSize: 8.5,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                    StatusBadge(
+                      label: role,
+                      tone: role == 'SUPERADMIN'
+                          ? StatusBadgeTone.danger
+                          : StatusBadgeTone.info,
+                      fontSize: 8.5,
+                      radius: 6,
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     ),
                   ],
                 ),
@@ -626,14 +620,12 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
           // Tombol Edit (Pensil)
           GestureDetector(
             onTap: () => _showEditUserDialog(admin),
-            child: Container(
-              padding: const EdgeInsets.all(7),
-              decoration: BoxDecoration(
-                color: AdaptiveColor.resolve(context, Color(0xFF1D2333)),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(Icons.edit_rounded,
-                  color: textMuted, size: 15),
+            child: SolidIconButton(
+              icon: Icons.edit_rounded,
+              color: AdaptiveColor.resolve(context, const Color(0xFF3B82F6)),
+              size: 29,
+              iconSize: 15,
+              radius: 8,
             ),
           ),
           const SizedBox(width: 8),
@@ -641,14 +633,12 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
           // Tombol Hapus (Tong Sampah)
           GestureDetector(
             onTap: () => _showDeleteUserDialog(admin),
-            child: Container(
-              padding: const EdgeInsets.all(7),
-              decoration: BoxDecoration(
-                color: AdaptiveColor.resolve(context, Color(0xFF2B191E)),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(Icons.delete_outline_rounded,
-                  color: accentRed, size: 15),
+            child: SolidIconButton(
+              icon: Icons.delete_outline_rounded,
+              color: accentRed,
+              size: 29,
+              iconSize: 15,
+              radius: 8,
             ),
           ),
         ],

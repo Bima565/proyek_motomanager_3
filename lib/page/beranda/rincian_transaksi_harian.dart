@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../components/custom_calendar_dialog.dart';
 import '../../components/rupiah_formatter.dart';
+import '../../components/status_badge.dart';
 import '../../services/transaksi_service.dart';
 
 /// Screen 10 - (FR09) Rincian Transaksi Harian (Terintegrasi Cloud Firestore)
@@ -180,21 +181,12 @@ class _RincianTransaksiHarianPageState extends State<RincianTransaksiHarianPage>
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      Container(
+                      StatusBadge(
+                        label: '✓ $displayMotorCount Selesai',
+                        tone: StatusBadgeTone.success,
+                        fontSize: 9.5,
+                        radius: 12,
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: AdaptiveColor.resolve(context, Color(0xFF0D2818)),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534)), width: 1),
-                        ),
-                        child: Text(
-                          '✓ $displayMotorCount Selesai',
-                          style: TextStyle(
-                            color: accentGreen,
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
                       ),
                     ],
                   ),

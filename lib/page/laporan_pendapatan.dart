@@ -4,11 +4,12 @@ import '../theme/app_theme.dart';
 import '../components/custom_calendar_dialog.dart';
 import '../components/moto_bottom_nav.dart';
 import '../components/rupiah_formatter.dart';
+import '../components/status_badge.dart';
 import '../services/barang_service.dart';
 import '../services/laporan_pdf_service.dart';
 import '../services/pembelian_service.dart';
 import '../services/transaksi_service.dart';
-import 'beranda/rincian_omzet_6bulan.dart';
+import 'beranda/rincian_omzet_12bulan.dart';
 import 'beranda/rincian_transaksi_harian.dart';
 
 /// Screen 7B - (FR09) Laporan Pendapatan & Analitik Bengkel
@@ -580,21 +581,12 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Icon(Icons.south_west_rounded, color: accentGreen, size: 18),
-                          Container(
+                          StatusBadge(
+                            label: '${filteredTrx.length} Trx',
+                            tone: StatusBadgeTone.success,
+                            fontSize: 9,
+                            radius: 8,
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: AdaptiveColor.resolve(context, Color(0xFF0B291A)),
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF15803D))),
-                            ),
-                            child: Text(
-                              '${filteredTrx.length} Trx',
-                              style: TextStyle(
-                                color: accentGreen,
-                                fontSize: 9,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
                           ),
                         ],
                       ),
@@ -1575,7 +1567,12 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 decoration: BoxDecoration(
                   color: AdaptiveColor.resolve(context, Color(0xFF131926)),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E283C)), width: 1.2),
+                  border: Border.all(
+                    color: AdaptiveColor.isLight(context)
+                        ? accentBlue
+                        : AdaptiveColor.resolve(context, Color(0xFF1E283C)),
+                    width: AdaptiveColor.isLight(context) ? 1.5 : 1.2,
+                  ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1588,21 +1585,12 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                           color: accentBlue,
                           size: 18,
                         ),
-                        Container(
+                        StatusBadge(
+                          label: 'Margin ${marginOmzet.toStringAsFixed(1)}%',
+                          tone: StatusBadgeTone.info,
+                          fontSize: 9,
+                          radius: 8,
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: AdaptiveColor.resolve(context, Color(0xFF0C2338)),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF0369A1)), width: 1),
-                          ),
-                          child: Text(
-                            'Margin ${marginOmzet.toStringAsFixed(1)}%',
-                            style: TextStyle(
-                              color: accentBlue,
-                              fontSize: 9,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
                         ),
                       ],
                     ),
@@ -1648,7 +1636,12 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 decoration: BoxDecoration(
                   color: AdaptiveColor.resolve(context, Color(0xFF22161A)),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF3F1F27)), width: 1.2),
+                  border: Border.all(
+                    color: AdaptiveColor.isLight(context)
+                        ? accentRed
+                        : AdaptiveColor.resolve(context, Color(0xFF3F1F27)),
+                    width: AdaptiveColor.isLight(context) ? 1.5 : 1.2,
+                  ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1661,21 +1654,14 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                           color: AdaptiveColor.resolve(context, Color(0xFFF87171)),
                           size: 18,
                         ),
-                        Container(
+                        StatusBadge(
+                          label: countBeli > 0
+                              ? '$countBeli Pembelian'
+                              : '0 Pembelian',
+                          tone: StatusBadgeTone.danger,
+                          fontSize: 9,
+                          radius: 8,
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: AdaptiveColor.resolve(context, Color(0xFF3B1820)),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF991B1B)), width: 1),
-                          ),
-                          child: Text(
-                            countBeli > 0 ? '$countBeli Pembelian' : '0 Pembelian',
-                            style: TextStyle(
-                              color: AdaptiveColor.resolve(context, Color(0xFFF87171)),
-                              fontSize: 9,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
                         ),
                       ],
                     ),
@@ -1750,21 +1736,12 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        Container(
+                        StatusBadge(
+                          label: 'Kas Bersih',
+                          tone: StatusBadgeTone.success,
+                          fontSize: 9,
+                          radius: 8,
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: AdaptiveColor.resolve(context, Color(0xFF0B291A)),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF15803D)), width: 1),
-                          ),
-                          child: Text(
-                            'Kas Bersih',
-                            style: TextStyle(
-                              color: accentGreen,
-                              fontSize: 9,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
                         ),
                       ],
                     ),
@@ -2128,6 +2105,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
 
   Widget _buildSemesterTab(int semester, String label, String sublabel) {
     final bool isSelected = _selectedSemester == semester;
+    final bool isLight = AdaptiveColor.isLight(context);
     return GestureDetector(
       onTap: () {
         if (_selectedSemester != semester) {
@@ -2139,10 +2117,19 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: isSelected ? AdaptiveColor.resolve(context, Color(0xFF162338)) : Colors.transparent,
+          color: isSelected
+              ? (isLight
+                  ? accentBlue
+                  : AdaptiveColor.resolve(context, Color(0xFF162338)))
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
           border: isSelected
-              ? Border.all(color: AdaptiveColor.alpha(context, accentBlue, 0.6), width: 1)
+              ? Border.all(
+                  color: isLight
+                      ? AdaptiveColor.resolve(context, Color(0xFF1E40AF))
+                      : AdaptiveColor.alpha(context, accentBlue, 0.6),
+                  width: 1,
+                )
               : null,
         ),
         child: Center(
@@ -2150,7 +2137,11 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (isSelected) ...[
-                Icon(Icons.check_circle_rounded, color: accentBlue, size: 11),
+                Icon(
+                  Icons.check_circle_rounded,
+                  color: isLight ? Colors.white : accentBlue,
+                  size: 11,
+                ),
                 const SizedBox(width: 4),
               ],
               Text(
@@ -2336,7 +2327,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => RincianOmzet6BulanPage(
+                          builder: (context) => RincianOmzet12BulanPage(
                             userData: widget.userData,
                           ),
                         ),

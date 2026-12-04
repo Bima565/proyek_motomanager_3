@@ -5,6 +5,7 @@ import '../components/create_password_dialog.dart';
 import '../components/moto_bottom_nav.dart';
 import '../components/profile_avatar.dart';
 import '../components/rupiah_formatter.dart';
+import '../components/status_badge.dart';
 import '../hooks/firebase_auth.dart';
 import '../services/barang_service.dart';
 import '../services/transaksi_service.dart';
@@ -624,60 +625,30 @@ class _BerandaPageState extends State<BerandaPage> {
               spacing: 8,
               runSpacing: 6,
               children: [
-                Container(
+                StatusBadge(
+                  label: hasTrx
+                      ? '$todayTrxCount Transaksi Hari Ini'
+                      : 'Belum ada transaksi hari ini',
+                  tone: hasTrx
+                      ? StatusBadgeTone.success
+                      : StatusBadgeTone.neutral,
+                  icon: hasTrx
+                      ? Icons.check_circle_rounded
+                      : Icons.schedule_rounded,
+                  fontSize: 10.5,
+                  radius: 20,
+                  fontWeight: FontWeight.w600,
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: hasTrx
-                        ? AdaptiveColor.resolve(context, Color(0xFF0F2B1D))
-                        : AdaptiveColor.resolve(context, Color(0xFF1A1E2B)),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: hasTrx
-                          ? AdaptiveColor.resolve(context, Color(0xFF166534))
-                          : cardBorder,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        hasTrx
-                            ? Icons.check_circle_rounded
-                            : Icons.schedule_rounded,
-                        size: 12,
-                        color: hasTrx ? accentGreen : textDim,
-                      ),
-                      const SizedBox(width: 5),
-                      Text(
-                        hasTrx
-                            ? '$todayTrxCount Transaksi Hari Ini'
-                            : 'Belum ada transaksi hari ini',
-                        style: TextStyle(
-                          color: hasTrx ? accentGreen : textDim,
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
                 ),
                 if (diffBadge != null)
-                  Container(
+                  StatusBadge(
+                    label: diffBadge,
+                    tone: isDiffPositive
+                        ? StatusBadgeTone.success
+                        : StatusBadgeTone.danger,
+                    fontSize: 10,
+                    radius: 20,
                     padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: isDiffPositive
-                          ? AdaptiveColor.alpha(context, accentGreen, 0.12)
-                          : AdaptiveColor.alpha(context, accentRed, 0.12),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      diffBadge,
-                      style: TextStyle(
-                        color: isDiffPositive ? accentGreen : accentRed,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
                   ),
               ],
             ),
@@ -743,39 +714,23 @@ class _BerandaPageState extends State<BerandaPage> {
                 ),
               ),
               const SizedBox(width: 8),
-              Container(
+              StatusBadge(
+                label: _formatTodayBadge(now),
+                tone: StatusBadgeTone.danger,
+                fontSize: 9.5,
+                radius: 12,
+                fontWeight: FontWeight.w600,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: AdaptiveColor.alpha(context, accentRed, 0.08),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AdaptiveColor.alpha(context, accentRed, 0.6), width: 1),
-                ),
-                child: Text(
-                  _formatTodayBadge(now),
-                  style: TextStyle(
-                    color: accentRed,
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
               ),
               const SizedBox(width: 8),
               GestureDetector(
                 onTap: () => _switchTab(3),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3.5),
-                  decoration: BoxDecoration(
-                    color: AdaptiveColor.resolve(context, Color(0xFF1D2333)),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    'Detail ›',
-                    style: TextStyle(
-                      color: AdaptiveColor.resolve(context, Color(0xFF60A5FA)),
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                child: const StatusBadge(
+                  label: 'Detail ›',
+                  tone: StatusBadgeTone.info,
+                  fontSize: 10,
+                  radius: 12,
+                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 3.5),
                 ),
               ),
             ],
@@ -853,6 +808,7 @@ class _BerandaPageState extends State<BerandaPage> {
                       yMax: yMax,
                       yStep: yStep,
                       highlightIndex: activeHighlightIndex,
+                      isLight: AdaptiveColor.isLight(context),
                     ),
                   ),
                 ),
@@ -1082,11 +1038,15 @@ class _BerandaPageState extends State<BerandaPage> {
             height: 32,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: isCritical
-                  ? AdaptiveColor.alpha(context, accentRed, 0.15)
-                  : AdaptiveColor.alpha(context, accentYellow, 0.15),
+              color: AdaptiveColor.isLight(context)
+                  ? (isCritical ? accentRed : accentYellow)
+                  : AdaptiveColor.alpha(
+                      context, isCritical ? accentRed : accentYellow, 0.15),
               border: Border.all(
-                color: isCritical ? accentRed : accentYellow,
+                color: AdaptiveColor.isLight(context)
+                    ? AdaptiveColor.darken(
+                        isCritical ? accentRed : accentYellow)
+                    : (isCritical ? accentRed : accentYellow),
                 width: 1.5,
               ),
             ),
@@ -1094,7 +1054,9 @@ class _BerandaPageState extends State<BerandaPage> {
               child: Text(
                 '!',
                 style: TextStyle(
-                  color: isCritical ? accentRed : accentYellow,
+                  color: AdaptiveColor.isLight(context)
+                      ? Colors.white
+                      : (isCritical ? accentRed : accentYellow),
                   fontSize: 16,
                   fontWeight: FontWeight.w900,
                 ),
@@ -1386,6 +1348,7 @@ class _HourlyOmzetChartPainter extends CustomPainter {
   final int yMax;
   final int yStep;
   final int? highlightIndex;
+  final bool isLight;
 
   _HourlyOmzetChartPainter({
     required this.buckets,
@@ -1393,6 +1356,7 @@ class _HourlyOmzetChartPainter extends CustomPainter {
     required this.yMax,
     required this.yStep,
     required this.highlightIndex,
+    required this.isLight,
   });
 
   Path _buildSmoothMonotonicPath(List<Offset> points) {
@@ -1437,15 +1401,25 @@ class _HourlyOmzetChartPainter extends CustomPainter {
           ]
         : ['150k', '100k', '50k', '0'];
 
+    final Color axisColor =
+        isLight ? const Color(0xFF0F172A) : const Color(0xFF64748B);
+    final Color axisSoftColor = const Color(0xFF334155);
+    final Color gridColor =
+        isLight ? const Color(0xFFCBD5E1) : const Color(0xFF1E2433);
+    final Color zeroColor =
+        isLight ? const Color(0xFF94A3B8) : const Color(0xFF2B3348);
+    final Color emptyTextColor =
+        isLight ? const Color(0xFF1F2937) : const Color(0xFF64748B);
+
     final textStyle = TextStyle(
-      color: AdaptiveColor.resolveStatic(Color(0xFF64748B)),
+      color: axisColor,
       fontSize: 8.5,
       fontWeight: FontWeight.w500,
     );
 
     // 1. Gambar Y-Axis Labels & Garis Grid Horizontal
     final gridPaint = Paint()
-      ..color = AdaptiveColor.resolveStatic(Color(0xFF1E2433))
+      ..color = gridColor
       ..strokeWidth = 1.0;
 
     for (int i = 0; i < yLabels.length; i++) {
@@ -1456,9 +1430,7 @@ class _HourlyOmzetChartPainter extends CustomPainter {
           style: hasData
               ? textStyle
               : textStyle.copyWith(
-                  color: i == yLabels.length - 1
-                      ? AdaptiveColor.resolveStatic(Color(0xFF64748B))
-                      : AdaptiveColor.resolveStatic(Color(0xFF334155)),
+                  color: i == yLabels.length - 1 ? axisColor : axisSoftColor,
                 ),
         ),
         textDirection: TextDirection.ltr,
@@ -1487,8 +1459,8 @@ class _HourlyOmzetChartPainter extends CustomPainter {
           text: buckets[i].label,
           style: textStyle.copyWith(
             color: isHighlighted
-                ? AdaptiveColor.resolveStatic(Color(0xFF22C55E))
-                : AdaptiveColor.resolveStatic(Color(0xFF64748B)),
+                ? const Color(0xFF16A34A)
+                : axisColor,
             fontWeight: isHighlighted ? FontWeight.bold : FontWeight.w500,
           ),
         ),
@@ -1503,7 +1475,7 @@ class _HourlyOmzetChartPainter extends CustomPainter {
     // 3. Jika Hari Ini Belum Ada Transaksi -> Chart Kosong Tanpa Value Palsu
     if (!hasData || yMax <= 0) {
       final zeroLinePaint = Paint()
-        ..color = AdaptiveColor.resolveStatic(Color(0xFF2B3348))
+        ..color = zeroColor
         ..strokeWidth = 1.5;
       canvas.drawLine(
         Offset(leftGutter, bottomY),
@@ -1516,7 +1488,7 @@ class _HourlyOmzetChartPainter extends CustomPainter {
         text: TextSpan(
           text: emptyText,
           style: TextStyle(
-            color: AdaptiveColor.resolveStatic(Color(0xFF64748B)),
+            color: emptyTextColor,
             fontSize: 10.5,
             fontWeight: FontWeight.w600,
           ),
@@ -1537,12 +1509,15 @@ class _HourlyOmzetChartPainter extends CustomPainter {
 
       canvas.drawRRect(
         pillRect,
-        Paint()..color = AdaptiveColor.resolveStatic(Color(0xFF10131B)).withValues(alpha: 0.92),
+        Paint()
+          ..color = isLight
+              ? Colors.white
+              : const Color(0xFF10131B).withValues(alpha: 0.92),
       );
       canvas.drawRRect(
         pillRect,
         Paint()
-          ..color = AdaptiveColor.resolveStatic(Color(0xFF222634))
+          ..color = isLight ? const Color(0xFF94A3B8) : const Color(0xFF222634)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.0,
       );
@@ -1727,6 +1702,7 @@ class _HourlyOmzetChartPainter extends CustomPainter {
     return oldDelegate.hasData != hasData ||
         oldDelegate.yMax != yMax ||
         oldDelegate.highlightIndex != highlightIndex ||
-        oldDelegate.buckets != buckets;
+        oldDelegate.buckets != buckets ||
+        oldDelegate.isLight != isLight;
   }
 }

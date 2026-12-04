@@ -776,7 +776,11 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 9),
                               decoration: BoxDecoration(
-                                color: _inputMode == 0 ? AdaptiveColor.resolve(context, Color(0xFF16253B)) : inputBg,
+                                color: _inputMode == 0
+                                    ? (AdaptiveColor.isLight(context)
+                                        ? accentBlue
+                                        : AdaptiveColor.resolve(context, Color(0xFF16253B)))
+                                    : inputBg,
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   color: _inputMode == 0 ? accentBlue : cardBorder,
@@ -788,7 +792,11 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                 children: [
                                   Icon(
                                     Icons.inventory_2_outlined,
-                                    color: _inputMode == 0 ? accentBlue : textDim,
+                                    color: _inputMode == 0
+                                        ? (AdaptiveColor.isLight(context)
+                                            ? Colors.white
+                                            : accentBlue)
+                                        : textDim,
                                     size: 15,
                                   ),
                                   const SizedBox(width: 6),
@@ -812,7 +820,11 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 9),
                               decoration: BoxDecoration(
-                                color: _inputMode == 1 ? AdaptiveColor.resolve(context, Color(0xFF281116)) : inputBg,
+                                color: _inputMode == 1
+                                    ? (AdaptiveColor.isLight(context)
+                                        ? accentRed
+                                        : AdaptiveColor.resolve(context, Color(0xFF281116)))
+                                    : inputBg,
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   color: _inputMode == 1 ? accentRed : cardBorder,
@@ -824,7 +836,11 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                 children: [
                                   Icon(
                                     Icons.add_circle_outline_rounded,
-                                    color: _inputMode == 1 ? accentRed : textDim,
+                                    color: _inputMode == 1
+                                        ? (AdaptiveColor.isLight(context)
+                                            ? Colors.white
+                                            : accentRed)
+                                        : textDim,
                                     size: 15,
                                   ),
                                   const SizedBox(width: 6),

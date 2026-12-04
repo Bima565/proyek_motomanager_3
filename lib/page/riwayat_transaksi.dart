@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import '../components/custom_calendar_dialog.dart';
 import '../components/moto_bottom_nav.dart';
 import '../components/rupiah_formatter.dart';
+import '../components/solid_icon_button.dart';
+import '../components/status_badge.dart';
 import '../services/pembelian_service.dart';
 import '../services/transaksi_service.dart';
 import 'transaksi/kasir_transaksi.dart';
@@ -254,21 +256,14 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                         ),
                       ],
                     ),
-                    Container(
+                    StatusBadge(
+                      label: item.status,
+                      tone: item.status.toUpperCase().contains('LUNAS')
+                          ? StatusBadgeTone.success
+                          : StatusBadgeTone.warning,
+                      fontSize: 10,
+                      radius: 8,
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: AdaptiveColor.resolve(context, Color(0xFF1E293B)),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF334155))),
-                      ),
-                      child: Text(
-                        item.status,
-                        style: TextStyle(
-                          color: AdaptiveColor.resolve(context, Color(0xFF94A3B8)),
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
                     ),
                   ],
                 ),
@@ -1031,48 +1026,24 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                               ),
                               const SizedBox(width: 6),
                               // Badge Status (Belum Selesai vs Lunas)
-                              Container(
+                              StatusBadge(
+                                label: trx.status,
+                                tone: isBelumSelesai
+                                    ? StatusBadgeTone.warning
+                                    : StatusBadgeTone.success,
+                                fontSize: 8.5,
+                                radius: 6,
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                decoration: BoxDecoration(
-                                  color: isBelumSelesai
-                                      ? AdaptiveColor.resolve(context, Color(0xFF2E1C14))
-                                      : AdaptiveColor.resolve(context, Color(0xFF0F2E1E)),
-                                  borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(
-                                    color: isBelumSelesai
-                                        ? AdaptiveColor.resolve(context, Color(0xFFB45309))
-                                        : AdaptiveColor.resolve(context, Color(0xFF166534)),
-                                    width: 1,
-                                  ),
-                                ),
-                                child: Text(
-                                  trx.status,
-                                  style: TextStyle(
-                                    color: isBelumSelesai ? AdaptiveColor.resolve(context, Color(0xFFF59E0B)) : accentGreen,
-                                    fontSize: 8.5,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
                               ),
                               const SizedBox(width: 6),
-                              Container(
+                              StatusBadge(
+                                label: trx.paymentMethod,
+                                tone: isQris
+                                    ? StatusBadgeTone.info
+                                    : StatusBadgeTone.neutral,
+                                fontSize: 8.5,
+                                radius: 6,
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                decoration: BoxDecoration(
-                                  color: isQris ? AdaptiveColor.resolve(context, Color(0xFF0C243B)) : AdaptiveColor.resolve(context, Color(0xFF161E2E)),
-                                  borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(
-                                    color: isQris ? AdaptiveColor.resolve(context, Color(0xFF1E40AF)) : cardBorder,
-                                    width: 1,
-                                  ),
-                                ),
-                                child: Text(
-                                  trx.paymentMethod,
-                                  style: TextStyle(
-                                    color: isQris ? accentBlue : textMuted,
-                                    fontSize: 8.5,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
                               ),
                             ],
                           ),
@@ -1123,14 +1094,12 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                       const SizedBox(width: 8),
                       GestureDetector(
                         onTap: () => _confirmDeleteDraft(context, trx),
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            color: AdaptiveColor.resolve(context, Color(0xFF2A1012)),
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF7F1D1D))),
-                          ),
-                          child: Icon(Icons.delete_outline_rounded, color: accentRed, size: 14),
+                        child: SolidIconButton(
+                          icon: Icons.delete_outline_rounded,
+                          color: accentRed,
+                          size: 22,
+                          iconSize: 14,
+                          radius: 6,
                         ),
                       ),
                     ],

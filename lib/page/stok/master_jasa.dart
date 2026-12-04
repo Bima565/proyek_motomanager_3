@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
+import '../../components/solid_icon_button.dart';
 import '../../services/jasa_service.dart';
 import 'tambah_jasa.dart';
 
@@ -187,21 +188,12 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
               // Header Row: Icon + Judul/Subjudul + Tombol Close 'x'
               Row(
                 children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: AdaptiveColor.resolve(context, Color(0xFF26190B)),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFFD97706)), width: 1.2),
-                    ),
-                    child: Center(
-                      child: Icon(
-                        Icons.build_rounded,
-                        color: AdaptiveColor.resolve(context, Color(0xFFFBBF24)),
-                        size: 20,
-                      ),
-                    ),
+                  SolidIconButton(
+                    icon: Icons.build_rounded,
+                    color: AdaptiveColor.resolve(context, const Color(0xFFFBBF24)),
+                    size: 40,
+                    iconSize: 20,
+                    radius: 10,
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -653,21 +645,12 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
       child: Row(
         children: [
           // Icon Tool Box dengan Border Kuning/Amber
-          Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              color: AdaptiveColor.resolve(context, Color(0xFF26190B)),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFFD97706)), width: 1.2),
-            ),
-            child: Center(
-              child: Icon(
-                Icons.build_rounded,
-                color: AdaptiveColor.resolve(context, Color(0xFFFBBF24)),
-                size: 20,
-              ),
-            ),
+          SolidIconButton(
+            icon: Icons.build_rounded,
+            color: AdaptiveColor.resolve(context, const Color(0xFFFBBF24)),
+            size: 42,
+            iconSize: 20,
+            radius: 10,
           ),
           const SizedBox(width: 12),
 
@@ -723,21 +706,12 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
               // Tombol Ubah (Ikon Pensil)
               GestureDetector(
                 onTap: () => _showJasaModal(itemToEdit: item),
-                child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: AdaptiveColor.resolve(context, Color(0xFF1E2332)),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF293042))),
-                  ),
-                  child: Center(
-                    child: Icon(
-                      Icons.edit_rounded,
-                      color: textWhite,
-                      size: 16,
-                    ),
-                  ),
+                child: SolidIconButton(
+                  icon: Icons.edit_rounded,
+                  color: AdaptiveColor.resolve(context, const Color(0xFF3B82F6)),
+                  size: 32,
+                  iconSize: 16,
+                  radius: 8,
                 ),
               ),
               const SizedBox(width: 8),
@@ -745,21 +719,12 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
               // Tombol Hapus (Ikon Tong Sampah)
               GestureDetector(
                 onTap: () => _confirmDeleteJasa(item),
-                child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: AdaptiveColor.resolve(context, Color(0xFF2B191E)),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF5A1E24))),
-                  ),
-                  child: Center(
-                    child: Icon(
-                      Icons.delete_outline_rounded,
-                      color: accentRed,
-                      size: 16,
-                    ),
-                  ),
+                child: SolidIconButton(
+                  icon: Icons.delete_outline_rounded,
+                  color: accentRed,
+                  size: 32,
+                  iconSize: 16,
+                  radius: 8,
                 ),
               ),
             ],

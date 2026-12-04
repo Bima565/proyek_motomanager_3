@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../components/back_button_circle.dart';
+import '../../components/solid_icon_button.dart';
 import '../../services/jasa_service.dart';
 
 import '../../components/popup_notifkasi.dart';
@@ -146,24 +147,12 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                       // Header Badge Layanan Jasa
                       Row(
                         children: [
-                          Container(
-                            width: 38,
-                            height: 38,
-                            decoration: BoxDecoration(
-                              color: AdaptiveColor.resolve(context, Color(0xFF26190B)),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: AdaptiveColor.resolve(context, Color(0xFFD97706)),
-                                width: 1.2,
-                              ),
-                            ),
-                            child: Center(
-                              child: Icon(
-                                Icons.build_rounded,
-                                color: AdaptiveColor.resolve(context, Color(0xFFFBBF24)),
-                                size: 19,
-                              ),
-                            ),
+                          SolidIconButton(
+                            icon: Icons.build_rounded,
+                            color: AdaptiveColor.resolve(context, const Color(0xFFFBBF24)),
+                            size: 38,
+                            iconSize: 19,
+                            radius: 10,
                           ),
                           const SizedBox(width: 12),
                           Column(
