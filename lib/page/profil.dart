@@ -217,9 +217,9 @@ class _ProfilPageState extends State<ProfilPage> {
                   ? SizedBox(
                       width: 18,
                       height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: AdaptiveColor.resolve(context, Colors.white)),
+                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                     )
-                  : Text('Simpan', style: TextStyle(color: textWhite)),
+                  : Text('Simpan', style: TextStyle(color: Colors.white)),
             ),
           ],
         ),
@@ -348,9 +348,9 @@ class _ProfilPageState extends State<ProfilPage> {
                   ? SizedBox(
                       width: 18,
                       height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: AdaptiveColor.resolve(context, Colors.white)),
+                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                     )
-                  : Text('Simpan', style: TextStyle(color: textWhite)),
+                  : Text('Simpan', style: TextStyle(color: Colors.white)),
             ),
           ],
         ),
@@ -396,7 +396,7 @@ class _ProfilPageState extends State<ProfilPage> {
                 );
               }
             },
-            child: Text('Keluar', style: TextStyle(color: textWhite)),
+            child: Text('Keluar', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -465,7 +465,7 @@ class _ProfilPageState extends State<ProfilPage> {
               }
             },
             child: Text('Hapus Akun',
-                style: TextStyle(color: textWhite)),
+                style: TextStyle(color: Colors.white)),
           ),
         ],
       ),

@@ -514,7 +514,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                         onPressed: _isLoading ? null : _handleSubmit,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: accentRed,
-                          foregroundColor: textWhite,
+                          foregroundColor: Colors.white,
                           elevation: 0,
                           disabledBackgroundColor:
                               accentRed.withValues(alpha: 0.5),
@@ -530,7 +530,7 @@ class _CreatePasswordDialogState extends State<CreatePasswordDialog> {
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
                                   valueColor:
-                                      AlwaysStoppedAnimation<Color>(textWhite),
+                                      AlwaysStoppedAnimation<Color>(Colors.white),
                                 ),
                               )
                             : const Text(

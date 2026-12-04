@@ -355,7 +355,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
               });
               Navigator.pop(ctx);
             },
-            child: Text('Simpan', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontWeight: FontWeight.bold)),
+            child: Text('Simpan', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -1099,7 +1099,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
             onPressed: () => Navigator.pop(dialogCtx, true),
             child: Text(
               'Ya, Lanjutkan',
-              style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontWeight: FontWeight.bold),
+              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -1386,7 +1386,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                       onPressed: _handleProcessPayment,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: accentRed,
-                        foregroundColor: textWhite,
+                        foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
                         ),
@@ -1639,7 +1639,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
             child: Text(
               '+ Tambah',
               style: TextStyle(
-                color: textWhite,
+                color: Colors.white,
                 fontSize: 11.5,
                 fontWeight: FontWeight.bold,
               ),
@@ -1898,7 +1898,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                       child: Text(
                         'Tunai (Cash)',
                         style: TextStyle(
-                          color: _paymentMethod == 'Tunai' ? textWhite : textMuted,
+                          color: _paymentMethod == 'Tunai' ? Colors.white : textMuted,
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                         ),
@@ -1927,7 +1927,7 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                       child: Text(
                         'QRIS / Transfer',
                         style: TextStyle(
-                          color: _paymentMethod == 'QRIS' ? textWhite : textMuted,
+                          color: _paymentMethod == 'QRIS' ? Colors.white : textMuted,
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                         ),

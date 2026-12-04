@@ -1159,7 +1159,7 @@ class _BerandaPageState extends State<BerandaPage> {
               child: Text(
                 'Restock',
                 style: TextStyle(
-                  color: isCritical ? textWhite : AdaptiveColor.resolve(context, Color(0xFFE2E8F0)),
+                  color: isCritical ? Colors.white : AdaptiveColor.resolve(context, Color(0xFFE2E8F0)),
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
                 ),

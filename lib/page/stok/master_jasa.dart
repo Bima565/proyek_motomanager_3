@@ -116,7 +116,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
             child: Text(
               'Hapus',
               style: TextStyle(
-                color: textWhite,
+                color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -398,7 +398,7 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
                   child: Text(
                     isEdit ? 'Simpan Perubahan' : 'Simpan Layanan Jasa',
                     style: TextStyle(
-                      color: textWhite,
+                      color: Colors.white,
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
                     ),
@@ -621,12 +621,12 @@ class _MasterJasaPageState extends State<MasterJasaPage> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.add, color: textWhite, size: 16),
+                Icon(Icons.add, color: Colors.white, size: 16),
                 SizedBox(width: 4),
                 Text(
                   'Tambah Jasa',
                   style: TextStyle(
-                    color: textWhite,
+                    color: Colors.white,
                     fontSize: 12.5,
                     fontWeight: FontWeight.bold,
                   ),

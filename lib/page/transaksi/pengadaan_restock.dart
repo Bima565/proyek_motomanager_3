@@ -544,7 +544,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                 }
                 Navigator.pop(ctx);
               },
-              child: Text('Simpan', style: TextStyle(color: textWhite, fontWeight: FontWeight.bold)),
+              child: Text('Simpan', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
             ),
           ],
         ),
@@ -795,7 +795,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                   Text(
                                     'Pilih dari Stok',
                                     style: TextStyle(
-                                      color: _inputMode == 0 ? textWhite : textMuted,
+                                      color: _inputMode == 0 ? Colors.white : textMuted,
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -831,7 +831,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                                   Text(
                                     '+ Barang Baru',
                                     style: TextStyle(
-                                      color: _inputMode == 1 ? textWhite : textMuted,
+                                      color: _inputMode == 1 ? Colors.white : textMuted,
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -1176,7 +1176,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                         ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: accentGreen,
-                          foregroundColor: textWhite,
+                          foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           elevation: 0,
@@ -1399,7 +1399,7 @@ class _PengadaanRestockPageState extends State<PengadaanRestockPage> {
                   onPressed: _handleSaveRestock,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: accentRed,
-                    foregroundColor: textWhite,
+                    foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     elevation: 0,
                   ),

@@ -732,7 +732,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                             },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: accentRed,
-                        foregroundColor: textWhite,
+                        foregroundColor: Colors.white,
                         elevation: 0,
                         disabledBackgroundColor:
                             accentRed.withValues(alpha: 0.5),
@@ -748,7 +748,7 @@ class _PasswordForgetDialogState extends State<PasswordForgetDialog> {
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
                                 valueColor:
-                                    AlwaysStoppedAnimation<Color>(textWhite),
+                                    AlwaysStoppedAnimation<Color>(Colors.white),
                               ),
                             )
                           : Text(

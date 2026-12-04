@@ -315,7 +315,7 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                     onPressed: _isLoading ? null : _handleSave,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: accentRed,
-                      foregroundColor: textWhite,
+                      foregroundColor: Colors.white,
                       disabledBackgroundColor: accentRed.withValues(alpha: 0.6),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -327,7 +327,7 @@ class _TambahJasaPageState extends State<TambahJasaPage> {
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(
-                              color: textWhite,
+                              color: Colors.white,
                               strokeWidth: 2,
                             ),
                           )

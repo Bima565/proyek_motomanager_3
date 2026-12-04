@@ -354,7 +354,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                         child: Text(
                           '$dayNumber',
                           style: TextStyle(
-                            color: isSelected ? textWhite : AdaptiveColor.resolve(context, Color(0xFFCBD5E1)),
+                            color: isSelected ? Colors.white : AdaptiveColor.resolve(context, Color(0xFFCBD5E1)),
                             fontSize: 12,
                             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                           ),
@@ -381,7 +381,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AdaptiveColor.resolve(context, Color(0xFF007BFF)),
-                    foregroundColor: textWhite,
+                    foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     minimumSize: Size.zero,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
@@ -394,7 +394,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                   onPressed: () => Navigator.pop(context, _tempDate),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AdaptiveColor.resolve(context, Color(0xFF007BFF)),
-                    foregroundColor: textWhite,
+                    foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     minimumSize: Size.zero,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
@@ -407,7 +407,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog> {
                   onPressed: () => Navigator.pop(context, null),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AdaptiveColor.resolve(context, Color(0xFF475569)),
-                    foregroundColor: textWhite,
+                    foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     minimumSize: Size.zero,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),

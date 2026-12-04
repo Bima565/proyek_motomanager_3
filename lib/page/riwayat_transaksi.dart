@@ -566,7 +566,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
             },
             child: Text(
               'Hapus & Rollback Stok',
-              style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontWeight: FontWeight.bold),
+              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -605,7 +605,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: accentRed,
-              foregroundColor: AdaptiveColor.resolve(context, Colors.white),
+              foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
             onPressed: () async {
@@ -800,11 +800,11 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                           _openTambahPembelian();
                         }
                       },
-                      icon: Icon(Icons.add, color: textWhite, size: 20),
+                      icon: Icon(Icons.add, color: Colors.white, size: 20),
                       label: Text(
                         _activeTab == 0 ? 'Tambah Transaksi Baru' : 'Tambah Pembelian Baru',
                         style: TextStyle(
-                          color: textWhite,
+                          color: Colors.white,
                           fontSize: 13.5,
                           fontWeight: FontWeight.bold,
                         ),
@@ -851,7 +851,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
             child: Text(
               title,
               style: TextStyle(
-                color: isSelected ? textWhite : textMuted,
+                color: isSelected ? Colors.white : textMuted,
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
               ),
@@ -915,7 +915,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
           child: Text(
             label,
             style: TextStyle(
-              color: isSelected ? textWhite : textMuted,
+              color: isSelected ? Colors.white : textMuted,
               fontSize: 10.5,
               fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
             ),

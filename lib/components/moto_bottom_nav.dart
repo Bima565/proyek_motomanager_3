@@ -201,19 +201,19 @@ class _MotoBottomNavState extends State<MotoBottomNav> {
                 imageAsset,
                 width: 20,
                 height: 20,
-                color: isActive ? textWhite : textDim,
+                color: isActive ? Colors.white : textDim,
               )
             else if (icon != null)
               Icon(
                 icon,
-                color: isActive ? textWhite : textDim,
+                color: isActive ? Colors.white : textDim,
                 size: 20,
               ),
             const SizedBox(height: 2),
             Text(
               label,
               style: TextStyle(
-                color: isActive ? textWhite : textDim,
+                color: isActive ? Colors.white : textDim,
                 fontSize: isSuperAdmin ? 9.5 : 10.5,
                 fontWeight: isActive ? FontWeight.w800 : FontWeight.w500,
                 letterSpacing: -0.2,

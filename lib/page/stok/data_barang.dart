@@ -109,7 +109,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
             child: Text(
               'Hapus',
               style: TextStyle(
-                color: textWhite,
+                color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -180,7 +180,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
             child: Text(
               'Hapus',
               style: TextStyle(
-                color: textWhite,
+                color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -435,7 +435,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                   Text(
                     cat,
                     style: TextStyle(
-                      color: isSelected ? textWhite : textMuted,
+                      color: isSelected ? Colors.white : textMuted,
                       fontSize: 12,
                       fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
                     ),
@@ -942,7 +942,7 @@ class _DataBarangPageState extends State<DataBarangPage> {
                                     : 'Barang "$n" berhasil diperbarui!');
                         }
                       },
-                      child: Text('Simpan Perubahan', style: TextStyle(color: textWhite, fontSize: 12.5, fontWeight: FontWeight.bold)),
+                      child: Text('Simpan Perubahan', style: TextStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.bold)),
                     ),
                   ),
                 ],

@@ -125,7 +125,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
                     },
               style: ElevatedButton.styleFrom(
                 backgroundColor: accentGreen,
-                foregroundColor: textWhite,
+                foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -476,7 +476,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
           onPressed: _isProcessing ? null : _showConfirmationDialog,
           style: ElevatedButton.styleFrom(
             backgroundColor: accentRed,
-            foregroundColor: textWhite,
+            foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
             ),
@@ -488,7 +488,7 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
                   height: 22,
                   child: CircularProgressIndicator(
                     strokeWidth: 2.5,
-                    color: textWhite,
+                    color: Colors.white,
                   ),
                 )
               : const Row(

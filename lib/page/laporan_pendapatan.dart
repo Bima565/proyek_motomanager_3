@@ -735,7 +735,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: accentRed,
-                  foregroundColor: textWhite,
+                  foregroundColor: Colors.white,
                   elevation: 4,
                   shadowColor: accentRed.withValues(alpha: 0.4),
                   shape: RoundedRectangleBorder(
@@ -1236,7 +1236,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: accentRed,
-                  foregroundColor: textWhite,
+                  foregroundColor: Colors.white,
                   elevation: 4,
                   shadowColor: accentRed.withValues(alpha: 0.4),
                   shape: RoundedRectangleBorder(
@@ -1496,7 +1496,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
           child: Text(
             label,
             style: TextStyle(
-              color: isActive ? textWhite : textDim,
+              color: isActive ? Colors.white : textDim,
               fontSize: 11.5,
               fontWeight: isActive ? FontWeight.bold : FontWeight.w600,
             ),
@@ -2010,7 +2010,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: accentBlue,
-              foregroundColor: textWhite,
+              foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
             child: const Text('Terapkan', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -2156,7 +2156,7 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
               Text(
                 label,
                 style: TextStyle(
-                  color: isSelected ? textWhite : textDim,
+                  color: isSelected ? Colors.white : textDim,
                   fontSize: 10.5,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
                 ),

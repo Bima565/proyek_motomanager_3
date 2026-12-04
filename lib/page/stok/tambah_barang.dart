@@ -565,7 +565,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                     onPressed: _isLoading ? null : _handleSave,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: accentRed,
-                      foregroundColor: textWhite,
+                      foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -577,7 +577,7 @@ class _TambahBarangPageState extends State<TambahBarangPage> {
                             height: 20,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: textWhite,
+                              color: Colors.white,
                             ),
                           )
                         : const Text(

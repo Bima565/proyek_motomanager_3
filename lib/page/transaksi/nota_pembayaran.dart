@@ -676,9 +676,9 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                       ? SizedBox(
                           width: 18,
                           height: 18,
-                          child: CircularProgressIndicator(color: textWhite, strokeWidth: 2),
+                          child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                         )
-                      : Icon(Icons.chat_rounded, color: textWhite, size: 18),
+                      : Icon(Icons.chat_rounded, color: Colors.white, size: 18),
                   label: Text(
                     _isGeneratingImage
                         ? 'Membuat Gambar Nota PNG...'
@@ -686,7 +686,7 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                             ? 'Kirim Nota ke WA ($effectivePhone)'
                             : 'Bagikan Nota via WhatsApp'),
                     style: TextStyle(
-                      color: textWhite,
+                      color: Colors.white,
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
                     ),

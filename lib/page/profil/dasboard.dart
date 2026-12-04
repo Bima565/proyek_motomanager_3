@@ -217,7 +217,7 @@ class _DasboardPageState extends State<DasboardPage> {
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AdaptiveColor.resolve(context, Color(0xFFFF2026)),
-                    foregroundColor: AdaptiveColor.resolve(context, Colors.white),
+                    foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),

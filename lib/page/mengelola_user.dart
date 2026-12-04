@@ -268,10 +268,10 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                       width: 18,
                       height: 18,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: AdaptiveColor.resolve(context, Colors.white)),
+                          strokeWidth: 2, color: Colors.white),
                     )
                   : Text('Tambah',
-                      style: TextStyle(color: textWhite)),
+                      style: TextStyle(color: Colors.white)),
             ),
           ],
         ),
@@ -463,10 +463,10 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                       width: 18,
                       height: 18,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: AdaptiveColor.resolve(context, Colors.white)),
+                          strokeWidth: 2, color: Colors.white),
                     )
                   : Text('Simpan',
-                      style: TextStyle(color: textWhite)),
+                      style: TextStyle(color: Colors.white)),
             ),
           ],
         ),
@@ -529,7 +529,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                 }
               }
             },
-            child: Text('Hapus', style: TextStyle(color: textWhite)),
+            child: Text('Hapus', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -721,7 +721,7 @@ class _MengelolaUserPageState extends State<MengelolaUserPage> {
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: accentRed,
-                      foregroundColor: textWhite,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 8),
                       shape: RoundedRectangleBorder(

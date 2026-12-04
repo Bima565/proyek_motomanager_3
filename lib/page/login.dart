@@ -402,7 +402,7 @@ class _LoginPageState extends State<LoginPage> {
                                 child: Text(
                                   'Masuk',
                                   style: TextStyle(
-                                    color: !_isRegisterMode ? textWhite : textMuted,
+                                    color: !_isRegisterMode ? Colors.white : textMuted,
                                     fontSize: 13,
                                     fontWeight: !_isRegisterMode ? FontWeight.bold : FontWeight.w500,
                                   ),
@@ -429,7 +429,7 @@ class _LoginPageState extends State<LoginPage> {
                                 child: Text(
                                   'Daftar Akun Baru',
                                   style: TextStyle(
-                                    color: _isRegisterMode ? textWhite : textMuted,
+                                    color: _isRegisterMode ? Colors.white : textMuted,
                                     fontSize: 13,
                                     fontWeight: _isRegisterMode ? FontWeight.bold : FontWeight.w500,
                                   ),
@@ -841,7 +841,7 @@ class _LoginPageState extends State<LoginPage> {
                             : (_isRegisterMode ? _handleRegister : _handleLogin),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: accentRed,
-                          foregroundColor: textWhite,
+                          foregroundColor: Colors.white,
                           elevation: 0,
                           disabledBackgroundColor: AdaptiveColor.resolve(context, Color(0x80FF2026)),
                           shape: RoundedRectangleBorder(
@@ -855,7 +855,7 @@ class _LoginPageState extends State<LoginPage> {
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.5,
                                   valueColor:
-                                      AlwaysStoppedAnimation<Color>(textWhite),
+                                      AlwaysStoppedAnimation<Color>(Colors.white),
                                 ),
                               )
                             : Text(
