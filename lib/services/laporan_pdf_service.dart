@@ -844,8 +844,6 @@ class LaporanPdfService {
       return;
     }
 
-    final double marginKotor = totalOmzet > 0 ? (labaKotor / totalOmzet * 100) : 0.0;
-    final double marginBersih = totalOmzet > 0 ? (pendapatanBersih / totalOmzet * 100) : 0.0;
     final double partPercent = totalOmzet > 0 ? (totalOmzetPart / totalOmzet * 100) : 0.0;
     final double servisPercent = totalOmzet > 0 ? (totalOmzetJasa / totalOmzet * 100) : 0.0;
 
