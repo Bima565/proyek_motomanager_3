@@ -1,4 +1,4 @@
-package com.motomanage.app
+package id.motomanage.app
 
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.android.RenderMode

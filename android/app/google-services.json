@@ -102,6 +102,35 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:596413030925:android:8d78043b41a932042aeb44",
+        "android_client_info": {
+          "package_name": "id.motomanage.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "596413030925-2g8q20qtp7r15i3p0qvokec2rorfi6su.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXYm6bPIM1vQ5aCj2jlMu__vmoOZSQRP0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "596413030925-2g8q20qtp7r15i3p0qvokec2rorfi6su.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"
