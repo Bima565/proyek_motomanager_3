@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dasbor Superadmin - MotoManage</title>
+  <meta name="description" content="Dasbor khusus Superadmin MotoManage: ringkasan pendapatan, aktivitas harian, sumber pendapatan, dan zona peringatan reset data.">
+  <link rel="icon" href="favicon.png">
+  <style>
+    :root {
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --radius: 14px;
+    }
+
+    /* ---------- Tema Gelap (default, mengikuti aplikasi) ---------- */
+    [data-theme="dark"] {
+      --bg: #0E1015;
+      --bg-soft: #0B0D12;
+      --surface: #151821;
+      --surface-2: #11141E;
+      --surface-3: #1A1E29;
+      --border: #222634;
+      --border-soft: #1B1F2B;
+      --text: #FFFFFF;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --red: #FF1E27;
+      --red-soft: rgba(255, 30, 39, 0.14);
+      --red-border: rgba(255, 30, 39, 0.45);
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --green-border: rgba(34, 197, 94, 0.5);
+      --blue: #38BDF8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --blue-border: rgba(56, 189, 248, 0.5);
+      --yellow: #FBBF24;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --modal-scrim: rgba(6, 8, 12, 0.72);
+    }
+
+    /* ---------- Tema Cerah ---------- */
+    [data-theme="light"] {
+      --bg: #F4F6FA;
+      --bg-soft: #EDF1F7;
+      --surface: #FFFFFF;
+      --surface-2: #F1F3F7;
+      --surface-3: #E9EDF4;
+      --border: #E1E7F0;
+      --border-soft: #EDF1F7;
+      --text: #0F172A;
+      --muted: #475569;
+      --dim: #64748B;
+      --red: #DF1F2D;
+      --red-soft: #FDECEE;
+      --red-border: #F2B2B8;
+      --green: #16A34A;
+      --green-soft: #E7F6EC;
+      --green-border: #A7DBB7;
+      --blue: #0284C7;
+      --blue-soft: #E3F2FB;
+      --blue-border: #9ED3EC;
+      --yellow: #B45309;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --modal-scrim: rgba(15, 23, 42, 0.34);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* ---------- Layout ---------- */
+    .app {
+      display: grid;
+      grid-template-columns: 236px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      background: var(--surface-2);
+      border-right: 1px solid var(--border-soft);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--red);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex: 0 0 auto;
+      box-shadow: 0 6px 16px rgba(223, 31, 45, 0.32);
+    }
+
+    .brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand-sub { font-size: 10.5px; color: var(--dim); font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; }
+
+    .nav-label {
+      font-size: 10px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--dim);
+      font-weight: 700;
+      padding: 14px 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-item:hover { background: var(--surface-3); color: var(--text); }
+    .nav-item.active { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .nav-item svg { flex: 0 0 auto; }
+
+    .sidebar-foot { margin-top: auto; padding: 10px; font-size: 10.5px; color: var(--dim); }
+
+    /* ---------- Main ---------- */
+    .main { min-width: 0; display: flex; flex-direction: column; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 26px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .page-title { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .page-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 12px 5px 5px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--red); color: #fff;
+      display: grid; place-items: center;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.3px;
+    }
+    .user-name { font-size: 12px; font-weight: 700; }
+    .user-role { font-size: 10px; color: var(--dim); }
+
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--dim); }
+    .icon-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    .content { padding: 22px 26px 60px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px 0;
+    }
+    .card-title { font-size: 13.5px; font-weight: 700; }
+    .card-sub { font-size: 11px; color: var(--dim); margin-top: 2px; }
+
+    /* ---------- KPI ---------- */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .kpi {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; }
+
+    .tile {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      border: 1px solid transparent;
+    }
+
+    /* Aturan design system: mode cerah = solid + ikon putih */
+    [data-theme="dark"] .tile.green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    [data-theme="dark"] .tile.red { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    [data-theme="dark"] .tile.blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+    [data-theme="dark"] .tile.neutral { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+
+    [data-theme="light"] .tile.green { background: var(--green); color: #fff; }
+    [data-theme="light"] .tile.red { background: var(--red); color: #fff; }
+    [data-theme="light"] .tile.blue { background: var(--blue); color: #fff; }
+    [data-theme="light"] .tile.neutral { background: #64748B; color: #fff; }
+
+    .kpi-label { font-size: 10px; letter-spacing: 0.6px; text-transform: uppercase; font-weight: 800; color: var(--dim); }
+    .kpi-value { font-size: 21px; font-weight: 900; letter-spacing: -0.4px; line-height: 1.15; }
+    .kpi-foot { font-size: 10.5px; color: var(--dim); }
+    .kpi-foot strong { color: var(--green); font-weight: 700; }
+
+    /* ---------- Charts grid ---------- */
+    .charts {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .chart-body { padding: 14px 18px 18px; }
+
+    /* Bar chart */
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 168px;
+      padding-top: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 8px;
+    }
+
+    .pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 100%;
+    }
+
+    .bar {
+      width: 9px;
+      min-height: 3px;
+      border-radius: 3px 3px 0 0;
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bar.jasa { background: var(--red); }
+    .bar.part { background: var(--blue); }
+    .bar.zero { background: var(--surface-3); }
+
+    .day-label { font-size: 10px; color: var(--dim); font-weight: 600; }
+
+    .legend { display: flex; gap: 16px; margin-top: 14px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+    .dot.red { background: var(--red); }
+    .dot.blue { background: var(--blue); }
+
+    /* Donut */
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 0 4px;
+    }
+    .donut { position: relative; width: 168px; height: 168px; }
+    .donut svg { transform: rotate(-90deg); }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+    .donut-center .dc-label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--dim); font-weight: 800; }
+    .donut-center .dc-value { font-size: 15px; font-weight: 900; letter-spacing: -0.3px; }
+
+    .donut-legend { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .dl-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; }
+    .dl-row .dot { border-radius: 50%; }
+    .dl-row .dl-name { color: var(--muted); font-weight: 600; }
+    .dl-row .dl-val { margin-left: auto; font-weight: 800; }
+
+    /* ---------- Table ---------- */
+    .table-card { margin-bottom: 16px; overflow: hidden; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    thead th {
+      text-align: left;
+      padding: 12px 18px;
+      font-size: 10px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--dim);
+      font-weight: 800;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td { padding: 13px 18px; border-bottom: 1px solid var(--border-soft); color: var(--muted); white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-2); }
+    td .code { color: var(--text); font-weight: 700; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; }
+    td .amount { color: var(--green); font-weight: 800; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      border: 1px solid transparent;
+    }
+    [data-theme="dark"] .status.done { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    [data-theme="dark"] .status.pending { background: rgba(251, 191, 36, 0.14); color: var(--yellow); border-color: rgba(251, 191, 36, 0.5); }
+    [data-theme="light"] .status.done { background: var(--green); color: #fff; }
+    [data-theme="light"] .status.pending { background: #B45309; color: #fff; }
+
+    .empty-row td {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--dim);
+      font-size: 12px;
+    }
+
+    /* ---------- Danger zone ---------- */
+    .danger {
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .danger-strip {
+      height: 8px;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--red) 0 14px,
+        transparent 14px 28px
+      );
+      opacity: 0.9;
+    }
+
+    .danger-body { padding: 20px; }
+
+    .danger-head { display: flex; align-items: flex-start; gap: 12px; }
+    .danger-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+      display: grid; place-items: center;
+      flex: 0 0 auto;
+    }
+    .danger-title { font-size: 15px; font-weight: 800; color: var(--red); letter-spacing: -0.2px; }
+    .danger-desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; max-width: 720px; }
+
+    .danger-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .danger-list {
+      border-radius: 11px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .danger-list h4 {
+      margin: 0 0 8px;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 800;
+    }
+    .danger-list.deleted h4 { color: var(--red); }
+    .danger-list.preserved h4 { color: var(--green); }
+    .danger-list ul { margin: 0; padding-left: 18px; }
+    .danger-list li { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .danger-list li:last-child { margin-bottom: 0; }
+
+    .danger-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .danger-meta { font-size: 11px; color: var(--dim); }
+    .danger-meta strong { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.08s ease, filter 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    .btn-danger { background: var(--red); color: #fff; box-shadow: 0 8px 20px rgba(223, 31, 45, 0.32); }
+    .btn-danger:hover { filter: brightness(1.06); }
+
+    /* ---------- Modal ---------- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-scrim);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal.open { display: flex; animation: fadeIn 0.16s ease; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      animation: pop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-top { padding: 22px 22px 0; display: flex; gap: 12px; }
+    .modal-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--red-soft); color: var(--red);
+      border: 1px solid var(--red-border);
+      display: grid; place-items: center; flex: 0 0 auto;
+    }
+    .modal-title { font-size: 16px; font-weight: 800; }
+    .modal-text { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+
+    .modal-body { padding: 16px 22px 4px; }
+    .modal-body p { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+    .modal-body code {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 12px;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .confirm-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .confirm-input::placeholder { color: var(--dim); font-weight: 500; letter-spacing: 0; }
+    .confirm-input:focus { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+    .confirm-input.valid { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+
+    .hint { font-size: 11px; color: var(--dim); margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+    .hint.ok { color: var(--green); font-weight: 700; }
+
+    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 22px 22px; }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+
+    .btn-confirm {
+      background: var(--red);
+      color: #fff;
+      min-width: 150px;
+    }
+    .btn-confirm:disabled {
+      background: var(--surface-3);
+      color: var(--dim);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface);
+      border: 1px solid var(--green-border);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast svg { color: var(--green); flex: 0 0 auto; }
+
+    /* ---------- Footer ---------- */
+    .page-foot { margin-top: 26px; font-size: 11px; color: var(--dim); text-align: center; }
+
+    /* ---------- Auth gate (login) ---------- */
+    .app.is-hidden { display: none !important; }
+
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 300;
+      overflow-y: auto;
+    }
+    .auth-gate.is-hidden { display: none; }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 30px 26px;
+      animation: pop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .auth-brand .brand-mark { width: 44px; height: 44px; border-radius: 12px; }
+    .auth-title { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
+    .auth-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .auth-role-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 20px;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px;
+      background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border);
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--dim); margin-bottom: 7px;
+    }
+    .field input {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-family: inherit; font-size: 14px; outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input::placeholder { color: var(--dim); }
+    .field input:focus { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+
+    .auth-error {
+      display: none; margin-bottom: 14px; padding: 10px 12px; border-radius: 9px;
+      background: var(--red-soft); border: 1px solid var(--red-border);
+      color: var(--red); font-size: 12px; font-weight: 600; line-height: 1.45;
+    }
+    .auth-error.show { display: block; }
+
+    .auth-btn {
+      width: 100%; padding: 13px; border-radius: 11px; border: none;
+      background: var(--red); color: #fff; font-family: inherit;
+      font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 4px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      transition: filter 0.15s ease, transform 0.08s ease;
+    }
+    .auth-btn:hover { filter: brightness(1.06); }
+    .auth-btn:active { transform: translateY(1px); }
+    .auth-btn:disabled { opacity: 0.65; cursor: not-allowed; filter: none; }
+
+    .auth-divider {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--dim); font-size: 10.5px; font-weight: 700; letter-spacing: 0.4px;
+      margin: 16px 0;
+    }
+    .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+    .auth-google {
+      width: 100%; padding: 12px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      transition: background 0.15s ease;
+    }
+    .auth-google:hover { background: var(--surface-3); }
+
+    .auth-note { font-size: 11px; color: var(--dim); text-align: center; margin: 16px 0 0; line-height: 1.5; }
+
+    .verify-view {
+      display: none; flex-direction: column; align-items: center; gap: 14px;
+      text-align: center; padding: 34px 0 24px;
+    }
+    .verify-view.show { display: flex; }
+    .verify-view .spinner { width: 26px; height: 26px; }
+    .verify-text { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    .spinner {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 3px solid var(--border); border-top-color: var(--red);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .link-btn {
+      background: none; border: none; color: var(--dim); font-family: inherit;
+      font-size: 11px; font-weight: 600; cursor: pointer; text-decoration: underline;
+      padding: 0;
+    }
+    .link-btn:hover { color: var(--muted); }
+
+    /* ---------- Animations ---------- */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1080px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .charts { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 14px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+        overflow-x: auto;
+      }
+      .brand { padding: 0 12px 0 0; }
+      .brand-text { display: none; }
+      .nav-label, .sidebar-foot { display: none; }
+      .nav-item { white-space: nowrap; padding: 8px 10px; }
+      .topbar { padding: 14px 18px; flex-wrap: wrap; }
+      .content { padding: 18px 18px 48px; }
+      .danger-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .kpis { grid-template-columns: 1fr; }
+      .user-meta { display: none; }
+      .page-title { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+<!-- ============ GERBANG LOGIN (Superadmin) ============ -->
+<div class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <div id="loginView">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.4-.6-.6-2.4z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="auth-title">Masuk Superadmin</div>
+          <div class="auth-sub">Dasbor MotoManage</div>
+        </div>
+      </div>
+
+      <div class="auth-role-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/></svg>
+        HANYA AKUN SUPERADMIN
+      </div>
+
+      <div class="auth-error" id="authError" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="nama@email.com" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Kata Sandi</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+        <button class="auth-btn" type="submit" id="loginBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          Masuk
+        </button>
+      </form>
+
+      <div class="auth-divider" id="googleDivider">ATAU</div>
+      <button class="auth-google" type="button" id="googleBtn">
+        <svg width="17" height="17" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Masuk dengan Google
+      </button>
+
+      <p class="auth-note">
+        Hanya akun dengan peran <strong>Superadmin</strong> yang dapat mengakses dasbor ini.<br>
+        Akun admin &amp; kasir akan ditolak.
+      </p>
+    </div>
+
+    <div class="verify-view" id="verifyView">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="verify-text" id="verifyText">Memverifikasi akses…</div>
+      <button class="link-btn" type="button" id="verifyCancel">Batalkan</button>
+    </div>
+  </div>
+</div>
+
+<div class="app is-hidden" id="appRoot">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.4-.6-.6-2.4z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">MotoManage</div>
+        <div class="brand-sub">Superadmin</div>
+      </div>
+    </div>
+
+    <div class="nav-label">Menu Utama</div>
+    <a class="nav-item active" href="#dasbor" aria-current="page">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      Dasbor
+    </a>
+    <a class="nav-item" href="#transaksi">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+      Transaksi
+    </a>
+    <a class="nav-item" href="#pengadaan">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12h11l2-8H6"/></svg>
+      Pengadaan
+    </a>
+    <a class="nav-item" href="#barang">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+      Barang &amp; Jasa
+    </a>
+    <a class="nav-item" href="#pengguna">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11.5a3 3 0 1 0 0-6"/><path d="M18 20a5.5 5.5 0 0 0-2-4.3"/></svg>
+      Pengguna
+    </a>
+
+    <div class="nav-label">Sistem</div>
+    <a class="nav-item" href="#peringatan">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+      Zona Peringatan
+    </a>
+
+    <div class="sidebar-foot">© 2026 MotoManage</div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="page-title">Dasbor Superadmin</div>
+        <div class="page-sub">Ringkasan operasional bengkel &amp; toko sparepart</div>
+      </div>
+      <div class="topbar-actions">
+        <span class="role-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/></svg>
+          SUPERADMIN
+        </span>
+        <div class="user-chip">
+          <div class="avatar" id="userAvatar">SA</div>
+          <div class="user-meta">
+            <div class="user-name" id="userName">Super Admin</div>
+            <div class="user-role" id="userRole">Akses penuh</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn" id="logoutBtn" type="button" aria-label="Keluar" title="Keluar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- KPI -->
+      <section class="kpis" id="dasbor" aria-label="Ringkasan keuangan">
+        <div class="card kpi">
+          <div class="kpi-top">
+            <div class="tile green" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+            </div>
+            <span class="status done">TOTAL</span>
+          </div>
+          <div>
+            <div class="kpi-label">Omzet</div>
+            <div class="kpi-value" id="kpiOmzet">Rp 0</div>
+            <div class="kpi-foot" id="kpiOmzetFoot">Jasa + Sparepart</div>
+          </div>
+        </div>
+
+        <div class="card kpi">
+          <div class="kpi-top">
+            <div class="tile red" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 17h-6v-6"/></svg>
+            </div>
+            <span class="status pending">STOK</span>
+          </div>
+          <div>
+            <div class="kpi-label">Pengeluaran</div>
+            <div class="kpi-value" id="kpiPengeluaran">Rp 0</div>
+            <div class="kpi-foot">Pembelian sparepart stok</div>
+          </div>
+        </div>
+
+        <div class="card kpi">
+          <div class="kpi-top">
+            <div class="tile blue" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="17" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <span class="status done">NET</span>
+          </div>
+          <div>
+            <div class="kpi-label">Keuntungan Bersih</div>
+            <div class="kpi-value" id="kpiKeuntungan">Rp 0</div>
+            <div class="kpi-foot">Setelah beban &amp; restock</div>
+          </div>
+        </div>
+
+        <div class="card kpi">
+          <div class="kpi-top">
+            <div class="tile neutral" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+            </div>
+            <span class="status done" id="trxBadge">0 TRX</span>
+          </div>
+          <div>
+            <div class="kpi-label">Total Transaksi</div>
+            <div class="kpi-value" id="kpiTransaksi">0</div>
+            <div class="kpi-foot" id="kpiTransaksiFoot">Jasa &amp; sparepart terjual</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts -->
+      <section class="charts">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Aktivitas Pendapatan Harian</div>
+              <div class="card-sub">Senin &ndash; Minggu, 7 hari terakhir</div>
+            </div>
+          </div>
+          <div class="chart-body">
+            <div class="bars" id="bars" role="img" aria-label="Grafik batang pendapatan harian"></div>
+            <div class="legend">
+              <span class="legend-item"><span class="dot red"></span> Jasa Servis</span>
+              <span class="legend-item"><span class="dot blue"></span> Sparepart</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Sumber Pendapatan</div>
+              <div class="card-sub">Kontribusi jasa &amp; sparepart</div>
+            </div>
+          </div>
+          <div class="chart-body">
+            <div class="donut-wrap">
+              <div class="donut">
+                <svg width="168" height="168" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="48" fill="none" stroke="var(--surface-3)" stroke-width="14"/>
+                  <circle id="arcJasa" cx="60" cy="60" r="48" fill="none" stroke="var(--red)" stroke-width="14" stroke-linecap="round"/>
+                  <circle id="arcPart" cx="60" cy="60" r="48" fill="none" stroke="var(--blue)" stroke-width="14" stroke-linecap="round"/>
+                </svg>
+                <div class="donut-center">
+                  <div>
+                    <div class="dc-label">Omzet</div>
+                    <div class="dc-value" id="donutTotal">Rp 0</div>
+                  </div>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div class="dl-row">
+                  <span class="dot red"></span>
+                  <span class="dl-name">Jasa Servis</span>
+                  <span class="dl-val" id="legendJasa">Rp 0</span>
+                </div>
+                <div class="dl-row">
+                  <span class="dot blue"></span>
+                  <span class="dl-name">Sparepart</span>
+                  <span class="dl-val" id="legendPart">Rp 0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table -->
+      <section class="card table-card" id="transaksi">
+        <div class="card-head" style="padding-bottom:14px">
+          <div>
+            <div class="card-title">Transaksi Terbaru</div>
+            <div class="card-sub" id="tableSub">5 transaksi terakhir</div>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Pelanggan</th>
+                <th>Metode</th>
+                <th>Item</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="trxBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Danger zone -->
+      <section class="danger" id="peringatan">
+        <div class="danger-strip" aria-hidden="true"></div>
+        <div class="danger-body">
+          <div class="danger-head">
+            <div class="danger-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17H2.5z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17.3" r="0.7" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div>
+              <div class="danger-title">Zona Peringatan</div>
+              <div class="danger-desc">
+                Mengatur ulang seluruh data operasional bengkel kembali ke nol. Tindakan ini permanen
+                dan <strong>tidak dapat dibatalkan</strong>. Akun pengguna tidak akan tersentuh.
+              </div>
+            </div>
+          </div>
+
+          <div class="danger-grid">
+            <div class="danger-list deleted">
+              <h4>Akan dihapus</h4>
+              <ul>
+                <li>Semua transaksi penjualan &amp; kasir</li>
+                <li>Semua pengadaan / pembelian stok</li>
+                <li>Semua data barang &amp; sparepart</li>
+                <li>Semua data layanan / jasa servis</li>
+                <li>Riwayat &amp; laporan keuangan</li>
+              </ul>
+            </div>
+            <div class="danger-list preserved">
+              <h4>Tetap aman</h4>
+              <ul>
+                <li>Akun Superadmin</li>
+                <li>Akun admin &amp; kasir</li>
+                <li>Profil dan kredensial pengguna</li>
+                <li>Pengaturan aplikasi</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="danger-foot">
+            <div class="danger-meta">
+              <strong id="userCount">0</strong> akun pengguna dipertahankan &middot;
+              <span id="lastReset">Belum pernah di-reset</span>
+            </div>
+            <button class="btn btn-danger" id="openReset" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+              Reset Semua Data ke Nol
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-foot">
+        Halaman demo Superadmin &middot; data ditampilkan sebagai contoh (dummy) &middot; MotoManage
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ MODAL RESET ============ -->
+<div class="modal" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17H2.5z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17.3" r="0.7" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div>
+        <div class="modal-title" id="resetTitle">Konfirmasi Reset Data</div>
+        <p class="modal-text">
+          Semua transaksi, pengadaan, barang, dan jasa akan dihapus hingga nol.
+          Akun pengguna (termasuk kasir) tetap aman.
+        </p>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <p>Ketik <code>RESET_TRANSAKSI</code> untuk mengaktifkan tombol konfirmasi:</p>
+      <input class="confirm-input" id="confirmInput" type="text" autocomplete="off" spellcheck="false"
+             placeholder="RESET_TRANSAKSI" aria-label="Ketik RESET_TRANSAKSI untuk konfirmasi">
+      <div class="hint" id="confirmHint">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor"/></svg>
+        Harus sama persis, termasuk huruf besar dan garis bawah.
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="cancelReset" type="button">Batal</button>
+      <button class="btn btn-confirm" id="confirmReset" type="button" disabled>Reset Sekarang</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+  <span id="toastMsg">Data berhasil di-reset.</span>
+</div>
+
+<!-- Firebase SDK (compat build, agar tetap jalan sebagai script biasa) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Data contoh (dummy) ----------
+  var DEMO = {
+    days: [
+      { label: "Sen", jasa: 120000, part: 80000 },
+      { label: "Sel", jasa: 180000, part: 60000 },
+      { label: "Rab", jasa: 150000, part: 110000 },
+      { label: "Kam", jasa: 90000,  part: 140000 },
+      { label: "Jum", jasa: 240000, part: 90000 },
+      { label: "Sab", jasa: 300000, part: 150000 },
+      { label: "Min", jasa: 160000, part: 70000 }
+    ],
+    pengeluaran: 350000,
+    keuntungan: 1090000,
+    countJasa: 38,
+    countPart: 26,
+    users: 12,
+    transactions: [
+      { code: "TRX-20261206-041", customer: "Budi Santoso",  method: "QRIS",  items: 3, total: 285000, status: "Selesai" },
+      { code: "TRX-20261206-040", customer: "Pelanggan Umum", method: "Tunai", items: 2, total: 150000, status: "Selesai" },
+      { code: "TRX-20261205-039", customer: "Siti Aminah",    method: "QRIS",  items: 4, total: 420000, status: "Selesai" },
+      { code: "TRX-20261205-038", customer: "Ahmad Fauzi",   method: "Tunai", items: 1, total: 95000,  status: "Belum Selesai" },
+      { code: "TRX-20261204-037", customer: "Rina Wati",     method: "QRIS",  items: 2, total: 210000, status: "Selesai" }
+    ]
+  };
+
+  var state = clone(DEMO);
+  var lastResetAt = null;
+
+  // ---------- Util ----------
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  var rupiahFmt = new Intl.NumberFormat("id-ID", {
+    style: "currency", currency: "IDR", maximumFractionDigits: 0
+  });
+  function rupiah(n) { return rupiahFmt.format(n || 0).replace(/\u00A0/g, " "); }
+
+  function $(id) { return document.getElementById(id); }
+
+  function sumDays(key) {
+    return state.days.reduce(function (acc, d) { return acc + (d[key] || 0); }, 0);
+  }
+
+  // ---------- Render ----------
+  function render() {
+    var jasa = sumDays("jasa");
+    var part = sumDays("part");
+    var omzet = jasa + part;
+    var totalTrx = state.countJasa + state.countPart;
+
+    $("kpiOmzet").textContent = rupiah(omzet);
+    $("kpiPengeluaran").textContent = rupiah(state.pengeluaran);
+    $("kpiKeuntungan").textContent = rupiah(state.keuntungan);
+    $("kpiTransaksi").textContent = String(totalTrx);
+    $("trxBadge").textContent = totalTrx + " TRX";
+
+    $("kpiOmzetFoot").textContent = totalTrx > 0
+      ? state.countJasa + " jasa \u00B7 " + state.countPart + " sparepart"
+      : "Jasa + Sparepart";
+
+    $("donutTotal").textContent = rupiah(omzet);
+    $("legendJasa").textContent = rupiah(jasa);
+    $("legendPart").textContent = rupiah(part);
+
+    $("userCount").textContent = state.users;
+    $("lastReset").textContent = lastResetAt
+      ? "Terakhir reset: " + lastResetAt
+      : "Belum pernah di-reset";
+
+    $("tableSub").textContent = state.transactions.length > 0
+      ? state.transactions.length + " transaksi terakhir"
+      : "Belum ada transaksi";
+
+    renderBars();
+    renderDonut(jasa, part);
+    renderTable();
+  }
+
+  function renderBars() {
+    var wrap = $("bars");
+    wrap.innerHTML = "";
+    var max = 1;
+    state.days.forEach(function (d) {
+      var t = (d.jasa || 0) + (d.part || 0);
+      if (t > max) max = t;
+    });
+    var maxPx = 128;
+
+    state.days.forEach(function (d) {
+      var day = document.createElement("div");
+      day.className = "day";
+
+      var pair = document.createElement("div");
+      pair.className = "pair";
+
+      var bJasa = document.createElement("div");
+      bJasa.className = "bar " + (d.jasa > 0 ? "jasa" : "zero");
+      bJasa.style.height = Math.max(3, Math.round((d.jasa / max) * maxPx)) + "px";
+      bJasa.title = "Jasa " + rupiah(d.jasa);
+
+      var bPart = document.createElement("div");
+      bPart.className = "bar " + (d.part > 0 ? "part" : "zero");
+      bPart.style.height = Math.max(3, Math.round((d.part / max) * maxPx)) + "px";
+      bPart.title = "Sparepart " + rupiah(d.part);
+
+      pair.appendChild(bJasa);
+      pair.appendChild(bPart);
+
+      var label = document.createElement("span");
+      label.className = "day-label";
+      label.textContent = d.label;
+
+      day.appendChild(pair);
+      day.appendChild(label);
+      wrap.appendChild(day);
+    });
+  }
+
+  function renderDonut(jasa, part) {
+    var total = jasa + part;
+    var C = 2 * Math.PI * 48; // keliling r=48
+    var arcJasa = $("arcJasa");
+    var arcPart = $("arcPart");
+
+    if (total <= 0) {
+      arcJasa.setAttribute("stroke-dasharray", "0 " + C);
+      arcPart.setAttribute("stroke-dasharray", "0 " + C);
+      return;
+    }
+
+    var jasaShare = jasa / total;
+    var partShare = part / total;
+
+    var lenJasa = jasaShare * C;
+    var lenPart = partShare * C;
+
+    arcJasa.setAttribute("stroke-dasharray", lenJasa + " " + (C - lenJasa));
+    arcJasa.setAttribute("stroke-dashoffset", "0");
+
+    // bagian part dimulai setelah jasa
+    arcPart.setAttribute("stroke-dasharray", lenPart + " " + (C - lenPart));
+    arcPart.setAttribute("stroke-dashoffset", String(-lenJasa));
+
+    // celah kecil antar-segmen kalau keduanya ada
+    if (lenJasa > 0 && lenPart > 0) {
+      arcJasa.setAttribute("stroke-dasharray", Math.max(0, lenJasa - 2) + " " + (C - Math.max(0, lenJasa - 2)));
+      arcPart.setAttribute("stroke-dasharray", Math.max(0, lenPart - 2) + " " + (C - Math.max(0, lenPart - 2)));
+    }
+  }
+
+  function renderTable() {
+    var body = $("trxBody");
+    body.innerHTML = "";
+
+    if (state.transactions.length === 0) {
+      var tr = document.createElement("tr");
+      tr.className = "empty-row";
+      var td = document.createElement("td");
+      td.colSpan = 6;
+      td.textContent = "Belum ada data transaksi. Semua data sudah di-reset ke nol.";
+      tr.appendChild(td);
+      body.appendChild(tr);
+      return;
+    }
+
+    state.transactions.forEach(function (t) {
+      var tr = document.createElement("tr");
+
+      var tdCode = document.createElement("td");
+      var codeEl = document.createElement("span");
+      codeEl.className = "code";
+      codeEl.textContent = t.code;
+      tdCode.appendChild(codeEl);
+
+      var tdCust = document.createElement("td");
+      tdCust.textContent = t.customer;
+
+      var tdMethod = document.createElement("td");
+      tdMethod.textContent = t.method;
+
+      var tdItems = document.createElement("td");
+      tdItems.textContent = t.items + " item";
+
+      var tdTotal = document.createElement("td");
+      var totalEl = document.createElement("span");
+      totalEl.className = "amount";
+      totalEl.textContent = rupiah(t.total);
+      tdTotal.appendChild(totalEl);
+
+      var tdStatus = document.createElement("td");
+      var badge = document.createElement("span");
+      badge.className = "status " + (t.status === "Selesai" ? "done" : "pending");
+      badge.textContent = t.status;
+      tdStatus.appendChild(badge);
+
+      tr.appendChild(tdCode);
+      tr.appendChild(tdCust);
+      tr.appendChild(tdMethod);
+      tr.appendChild(tdItems);
+      tr.appendChild(tdTotal);
+      tr.appendChild(tdStatus);
+      body.appendChild(tr);
+    });
+  }
+
+  // ---------- Tema ----------
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    var isDark = theme === "dark";
+    $("iconSun").style.display = isDark ? "none" : "block";
+    $("iconMoon").style.display = isDark ? "block" : "none";
+    try { localStorage.setItem("mm-admin-theme", theme); } catch (e) {}
+  }
+
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem("mm-admin-theme"); } catch (e) {}
+    applyTheme(saved === "light" ? "light" : "dark");
+  }
+
+  $("themeToggle").addEventListener("click", function () {
+    var current = document.documentElement.getAttribute("data-theme");
+    applyTheme(current === "dark" ? "light" : "dark");
+  });
+
+  // ---------- Modal reset ----------
+  var modal = $("resetModal");
+  var input = $("confirmInput");
+  var confirmBtn = $("confirmReset");
+  var hint = $("confirmHint");
+  var REQUIRED = "RESET_TRANSAKSI";
+
+  function closeModal() {
+    modal.classList.remove("open");
+    input.value = "";
+    input.classList.remove("valid");
+    confirmBtn.disabled = true;
+    hint.classList.remove("ok");
+    hint.innerHTML = ICON_HINT + " Harus sama persis, termasuk huruf besar dan garis bawah.";
+    document.body.style.overflow = "";
+  }
+
+  var ICON_HINT =
+    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor"/></svg>';
+
+  $("openReset").addEventListener("click", function () {
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    setTimeout(function () { input.focus(); }, 60);
+  });
+
+  $("cancelReset").addEventListener("click", closeModal);
+
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  });
+
+  input.addEventListener("input", function () {
+    var val = input.value;
+    var ok = val === REQUIRED;
+    confirmBtn.disabled = !ok;
+    input.classList.toggle("valid", ok);
+    hint.classList.toggle("ok", ok);
+    hint.innerHTML = ok
+      ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Cocok. Tekan "Reset Sekarang" untuk melanjutkan.'
+      : ICON_HINT + " Harus sama persis, termasuk huruf besar dan garis bawah.";
+  });
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !confirmBtn.disabled) confirmBtn.click();
+  });
+
+  confirmBtn.addEventListener("click", function () {
+    if (confirmBtn.disabled) return;
+
+    // Reset seluruh data operasional ke nol, akun pengguna tetap.
+    state = {
+      days: DEMO.days.map(function (d) { return { label: d.label, jasa: 0, part: 0 }; }),
+      pengeluaran: 0,
+      keuntungan: 0,
+      countJasa: 0,
+      countPart: 0,
+      users: DEMO.users,
+      transactions: []
+    };
+
+    var now = new Date();
+    lastResetAt =
+      String(now.getDate()).padStart(2, "0") + "/" +
+      String(now.getMonth() + 1).padStart(2, "0") + "/" +
+      now.getFullYear() + " " +
+      String(now.getHours()).padStart(2, "0") + ":" +
+      String(now.getMinutes()).padStart(2, "0");
+
+    render();
+    closeModal();
+    showToast("Semua data transaksi di-reset ke nol. " + state.users + " akun pengguna tetap aman.");
+  });
+
+  // ---------- Toast ----------
+  var toastTimer = null;
+  function showToast(msg) {
+    $("toastMsg").textContent = msg;
+    var toast = $("toast");
+    toast.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 4200);
+  }
+
+  // ---------- Init (tema + data) ----------
+  initTheme();
+  render();
+
+  // ==================================================================
+  //  GERBANG LOGIN SUPERADMIN (Firebase Auth + verifikasi role Firestore)
+  // ==================================================================
+  var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCZ-KKFgRuSJ51wIBcHvTXiOxreWf4BI0g",
+    authDomain: "motomanagekel3.firebaseapp.com",
+    projectId: "motomanagekel3",
+    storageBucket: "motomanagekel3.firebasestorage.app",
+    messagingSenderId: "596413030925",
+    appId: "1:596413030925:web:fd72c543280a59be2aeb44"
+  };
+
+  var authGate = $("authGate");
+  var appRoot = $("appRoot");
+  var loginView = $("loginView");
+  var verifyView = $("verifyView");
+  var verifyText = $("verifyText");
+  var authError = $("authError");
+  var loginBtn = $("loginBtn");
+  var loginBusy = false;
+  var auth = null;
+  var db = null;
+
+  function showError(msg) {
+    authError.textContent = msg;
+    authError.classList.add("show");
+  }
+  function clearError() {
+    authError.classList.remove("show");
+    authError.textContent = "";
+  }
+
+  function showLogin(message) {
+    appRoot.classList.add("is-hidden");
+    authGate.classList.remove("is-hidden");
+    loginView.style.display = "block";
+    verifyView.classList.remove("show");
+    loginBtn.disabled = false;
+    loginBusy = false;
+    if (message) showError(message);
+  }
+
+  function showVerify(text) {
+    authGate.classList.remove("is-hidden");
+    loginView.style.display = "none";
+    verifyView.classList.add("show");
+    verifyText.textContent = text || "Memverifikasi akses\u2026";
+  }
+
+  function showDashboard(user, profile) {
+    var name = (profile && (profile.nama_lengkap || profile.name)) || user.displayName || "Superadmin";
+    var email = user.email || (profile && profile.email) || "";
+    var initials = name.trim().split(/\s+/).map(function (w) { return w[0]; })
+      .join("").substring(0, 2).toUpperCase() || "SA";
+
+    $("userName").textContent = name;
+    $("userRole").textContent = email || "Superadmin";
+    $("userAvatar").textContent = initials;
+
+    authGate.classList.add("is-hidden");
+    appRoot.classList.remove("is-hidden");
+    render();
+  }
+
+  function normalizeRole(r) {
+    return String(r || "").toLowerCase().replace(/[\s_-]/g, "");
+  }
+
+  function mapAuthError(err) {
+    var code = (err && err.code) || "";
+    switch (code) {
+      case "auth/invalid-email": return "Format email tidak valid.";
+      case "auth/user-not-found":
+      case "auth/wrong-password":
+      case "auth/invalid-credential":
+        return "Email atau kata sandi salah.";
+      case "auth/too-many-requests": return "Terlalu banyak percobaan. Coba lagi beberapa saat.";
+      case "auth/user-disabled": return "Akun ini dinonaktifkan.";
+      case "auth/network-request-failed": return "Koneksi internet bermasalah.";
+      case "auth/popup-closed-by-user": return "Jendela login Google ditutup.";
+      case "auth/unauthorized-domain": return "Domain ini belum diizinkan di Firebase Auth.";
+      default: return "Gagal masuk: " + ((err && err.message) || "kesalahan tidak diketahui");
+    }
+  }
+
+  // Ambil profil user dari Firestore: koleksi 'user'
+  function fetchUserProfile(user) {
+    return db.collection("user").doc(user.uid).get()
+      .then(function (doc) {
+        if (doc.exists) return doc.data();
+        var email = (user.email || "").trim().toLowerCase();
+        return db.collection("user").where("email", "==", email).limit(1).get()
+          .then(function (snap) {
+            return snap.empty ? null : snap.docs[0].data();
+          });
+      });
+  }
+
+  // Verifikasi: user login + role harus Superadmin
+  function verifyAccess(user) {
+    showVerify("Memverifikasi peran akun\u2026");
+    return fetchUserProfile(user).then(function (profile) {
+      if (profile && normalizeRole(profile.role) === "superadmin") {
+        showDashboard(user, profile);
+        return true;
+      }
+      // Bukan superadmin -> tolak & keluar
+      return auth.signOut().then(function () {
+        showLogin("Akun ini bukan Superadmin. Akses ditolak.");
+        return false;
+      });
+    }).catch(function (err) {
+      showLogin("Tidak bisa memverifikasi peran dari Firestore: " + (err.message || err));
+      return false;
+    });
+  }
+
+  function initFirebase() {
+    if (typeof firebase === "undefined") {
+      showLogin("Gagal memuat Firebase SDK. Periksa koneksi internet lalu muat ulang halaman.");
+      return;
+    }
+
+    firebase.initializeApp(FIREBASE_CONFIG);
+    auth = firebase.auth();
+    db = firebase.firestore();
+
+    // Sesi lama: verifikasi otomatis
+    auth.onAuthStateChanged(function (user) {
+      if (!user) {
+        showLogin();
+        return;
+      }
+      verifyAccess(user);
+    });
+
+    // Form login email & password
+    $("loginForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (loginBusy) return;
+      clearError();
+
+      var email = $("loginEmail").value.trim();
+      var pass = $("loginPassword").value;
+      if (!email || !pass) {
+        showError("Email dan kata sandi wajib diisi.");
+        return;
+      }
+
+      loginBusy = true;
+      loginBtn.disabled = true;
+      showVerify("Memproses login\u2026");
+
+      auth.signInWithEmailAndPassword(email, pass).catch(function (err) {
+        showLogin(mapAuthError(err));
+      });
+    });
+
+    // Login Google (butuh domain http/https yang diizinkan Firebase)
+    var googleBtn = $("googleBtn");
+    googleBtn.addEventListener("click", function () {
+      clearError();
+      var provider = new firebase.auth.GoogleAuthProvider();
+      showVerify("Membuka login Google\u2026");
+      auth.signInWithPopup(provider).catch(function (err) {
+        showLogin(mapAuthError(err));
+      });
+    });
+
+    // Sembunyikan tombol Google bila dibuka via file:// (popup diblokir)
+    if (location.protocol === "file:") {
+      $("googleDivider").style.display = "none";
+      googleBtn.style.display = "none";
+    }
+
+    // Batalkan verifikasi
+    $("verifyCancel").addEventListener("click", function () {
+      auth.signOut().then(function () { showLogin(); });
+    });
+
+    // Logout
+    $("logoutBtn").addEventListener("click", function () {
+      auth.signOut();
+    });
+  }
+
+  initFirebase();
+})();
+</script>
+</body>
+</html>

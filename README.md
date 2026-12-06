@@ -24,8 +24,10 @@ Live on Firebase Hosting:
 
 - **Kebijakan Privasi** — https://motomanagekel3.web.app/privacy-policy.html
 - **Hapus Akun** — https://motomanagekel3.web.app/hapus-akun.html
+- **Dasbor Superadmin** — https://motomanagekel3.web.app/superadmin.html
 
-Sumbernya `web/privacy-policy.html` dan `web/hapus-akun.html`. Untuk memperbarui:
+Sumbernya `web/privacy-policy.html`, `web/hapus-akun.html`, dan `web/superadmin.html`.
+Untuk memperbarui:
 
 ```bash
 flutter build web --release --dart-define-from-file=.env
@@ -36,15 +38,21 @@ npx firebase-tools deploy --only hosting --project motomanagekel3
 `motomanagekel3`, jadi `--project` sebenarnya opsional.
 
 > **Perhatian.** `flutter build web` kadang tidak menyalin semua file HTML dari `web/`
-> ke `build/web/`. Sebelum deploy, pastikan keduanya ada:
+> ke `build/web/`. Sebelum deploy, pastikan ketiganya ada:
 >
 > ```powershell
-> Copy-Item 'web\privacy-policy.html','web\hapus-akun.html' 'build\web\' -Force
+> Copy-Item 'web\privacy-policy.html','web\hapus-akun.html','web\superadmin.html' 'build\web\' -Force
 > Get-ChildItem 'build\web\*.html'
 > ```
 >
 > Kalau `privacy-policy.html` tidak ikut ter-deploy, URL yang sudah kamu daftarkan di
 > Play Console akan menjadi 404 dan aplikasi bisa ditolak.
+
+`superadmin.html` adalah **halaman demo statis** (data contoh di memori). Halaman ini
+memakai **gerbang login Firebase Auth**: pengguna harus masuk dengan akun yang punya
+`role = Superadmin` di koleksi Firestore `user`; akun admin/kasir ditolak. Tombol reset
+hanya mengosongkan data di halaman itu, bukan Firestore sungguhan — untuk benar-benar
+menghapus data, perlu Firebase Auth + Admin SDK di sisi server.
 
 Gunakan kedua URL di atas saat mengisi Play Console:
 
