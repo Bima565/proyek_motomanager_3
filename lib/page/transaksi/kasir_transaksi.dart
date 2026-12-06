@@ -4,6 +4,8 @@ import '../../theme/app_theme.dart';
 import '../../components/back_button_circle.dart';
 import '../../components/popup_notifkasi.dart';
 import '../../components/rupiah_formatter.dart';
+import '../../components/solid_icon_button.dart';
+import '../../components/tone_button.dart';
 import '../../services/jasa_service.dart';
 import '../../services/barang_service.dart';
 import '../../services/transaksi_service.dart';
@@ -278,38 +280,20 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Tombol Pilih dari Riwayat Pelanggan (Firestore)
-              InkWell(
+              ToneButton(
+                label: 'Pilih dari Riwayat Pelanggan',
+                icon: Icons.history_rounded,
+                color: accentGreen,
                 onTap: () {
                   Navigator.pop(ctx);
                   _showHistoryPelangganPicker();
                 },
-                borderRadius: BorderRadius.circular(10),
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                  margin: const EdgeInsets.only(bottom: 14),
-                  decoration: BoxDecoration(
-                    color: AdaptiveColor.resolve(context, Color(0xFF142921)),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534))),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.history_rounded, color: accentGreen, size: 16),
-                      SizedBox(width: 8),
-                      Text(
-                        'Pilih dari Riwayat Pelanggan',
-                        style: TextStyle(
-                          color: accentGreen,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                fontSize: 12,
+                mainAxisSize: MainAxisSize.max,
               ),
+              const SizedBox(height: 14),
               Text('Nama Pelanggan *', style: TextStyle(color: AdaptiveColor.resolve(context, Colors.white), fontSize: 11)),
               const SizedBox(height: 6),
               TextField(
@@ -1343,34 +1327,15 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                         )),
 
                   // 5. Tombol Tambah Item Transaksi Barang (Khusus Barang Saja)
-                  GestureDetector(
+                  ToneButton(
+                    label: 'Tambah Item Transaksi Barang',
+                    icon: Icons.inventory_2_outlined,
+                    color: accentBlue,
                     onTap: _showPickBarangSheet,
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      decoration: BoxDecoration(
-                        color: AdaptiveColor.resolve(context, Color(0xFF11141E)),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: cardBorder, width: 1),
-                      ),
-                      child: Center(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(Icons.inventory_2_outlined, color: accentBlue, size: 16),
-                            SizedBox(width: 8),
-                            Text(
-                              '+ Tambah Item Transaksi Barang',
-                              style: TextStyle(
-                                color: textWhite,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    fontSize: 12,
+                    mainAxisSize: MainAxisSize.max,
                   ),
                   const SizedBox(height: 20),
 
@@ -1447,26 +1412,13 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
           ),
         ),
         // Tombol SAVE: Simpan Transaksi Belum Selesai & Kembali ke Menu Awal
-        GestureDetector(
+        ToneButton(
+          label: 'Save',
+          icon: Icons.save_outlined,
+          color: accentGreen,
           onTap: _handleSaveBelumSelesai,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            decoration: BoxDecoration(
-              color: AdaptiveColor.resolve(context, Color(0xFF161B26)),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: cardBorder),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.save_outlined, color: accentGreen, size: 14),
-                SizedBox(width: 5),
-                Text(
-                  'Save',
-                  style: TextStyle(color: textWhite, fontSize: 11, fontWeight: FontWeight.bold),
-                ),
-              ],
-            ),
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          fontSize: 11,
         ),
       ],
     );
@@ -1532,50 +1484,21 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              GestureDetector(
+              ToneButton(
+                label: 'RIWAYAT',
+                icon: Icons.history_rounded,
+                color: accentGreen,
                 onTap: _showHistoryPelangganPicker,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: AdaptiveColor.resolve(context, Color(0xFF142921)),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534)), width: 1),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(Icons.history_rounded, color: accentGreen, size: 13),
-                      SizedBox(width: 4),
-                      Text(
-                        'RIWAYAT',
-                        style: TextStyle(
-                          color: accentGreen,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                fontSize: 10,
               ),
               const SizedBox(width: 6),
-              GestureDetector(
+              ToneButton(
+                label: 'EDIT',
+                color: accentBlue,
                 onTap: _showEditCustomerDialog,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: AdaptiveColor.resolve(context, Color(0xFF142033)),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF1E3A8A)), width: 1),
-                  ),
-                  child: Text(
-                    'EDIT',
-                    style: TextStyle(
-                      color: AdaptiveColor.resolve(context, Color(0xFF60A5FA)),
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                fontSize: 10,
               ),
             ],
           ),
@@ -1665,26 +1588,12 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
       child: Row(
         children: [
           // Icon Box / Wrench
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: AdaptiveColor.resolve(context, Color(0xFF161B26)),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: item.isService
-                    ? AdaptiveColor.alpha(context, accentOrange, 0.7)
-                    : AdaptiveColor.alpha(context, accentBlue, 0.7),
-                width: 1.5,
-              ),
-            ),
-            child: Center(
-              child: Icon(
-                item.isService ? Icons.build_rounded : Icons.token_rounded,
-                color: item.isService ? accentOrange : accentBlue,
-                size: 20,
-              ),
-            ),
+          SolidIconButton(
+            icon: item.isService ? Icons.build_rounded : Icons.token_rounded,
+            color: item.isService ? accentOrange : accentBlue,
+            size: 44,
+            iconSize: 20,
+            radius: 12,
           ),
           const SizedBox(width: 12),
 
@@ -1740,17 +1649,13 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                           }
                         });
                       },
-                      child: Container(
-                        width: 22,
-                        height: 22,
-                        decoration: BoxDecoration(
-                          color: AdaptiveColor.resolve(context, Color(0xFF161A24)),
-                          borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: cardBorder),
-                        ),
-                        child: Center(
-                          child: Icon(Icons.remove, color: textMuted, size: 12),
-                        ),
+                      child: SolidIconButton(
+                        icon: Icons.remove,
+                        color: textMuted,
+                        size: 22,
+                        iconSize: 12,
+                        radius: 6,
+                        soft: true,
                       ),
                     ),
                     Padding(
@@ -1781,21 +1686,13 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
                           item.quantity++;
                         });
                       },
-                      child: Container(
-                        width: 22,
-                        height: 22,
-                        decoration: BoxDecoration(
-                          color: isMaxReached ? AdaptiveColor.resolve(context, Color(0xFF161820)) : AdaptiveColor.resolve(context, Color(0xFF161A24)),
-                          borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: isMaxReached ? textDim : cardBorder),
-                        ),
-                        child: Center(
-                          child: Icon(
-                            Icons.add,
-                            color: isMaxReached ? textDim : textWhite,
-                            size: 12,
-                          ),
-                        ),
+                      child: SolidIconButton(
+                        icon: Icons.add,
+                        color: isMaxReached ? textDim : textMuted,
+                        size: 22,
+                        iconSize: 12,
+                        radius: 6,
+                        soft: true,
                       ),
                     ),
                   ],
@@ -1810,20 +1707,12 @@ class _KasirTransaksiPageState extends State<KasirTransaksiPage> {
             onTap: () {
               setState(() => _items.remove(item));
             },
-            child: Container(
-              width: 28,
-              height: 28,
-              decoration: BoxDecoration(
-                color: AdaptiveColor.resolve(context, Color(0xFF281116)),
-                shape: BoxShape.circle,
-                border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF5A1E24)), width: 1),
-              ),
-              child: Center(
-                child: Text(
-                  '✕',
-                  style: TextStyle(color: accentRed, fontSize: 11, fontWeight: FontWeight.bold),
-                ),
-              ),
+            child: SolidIconButton(
+              icon: Icons.close_rounded,
+              color: accentRed,
+              size: 28,
+              iconSize: 14,
+              radius: 14,
             ),
           ),
         ],

@@ -6,6 +6,7 @@ import '../components/moto_bottom_nav.dart';
 import '../components/rupiah_formatter.dart';
 import '../components/solid_icon_button.dart';
 import '../components/status_badge.dart';
+import '../components/tone_button.dart';
 import '../services/pembelian_service.dart';
 import '../services/transaksi_service.dart';
 import 'transaksi/kasir_transaksi.dart';
@@ -897,27 +898,24 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
 
   Widget _buildQuickPill(String label, {bool isExpanded = false}) {
     final isSelected = _selectedQuickPeriod == label;
-    final content = GestureDetector(
-      onTap: () => _applyQuickPeriod(label),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: isSelected ? accentRed : cardBg,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: isSelected ? accentRed : cardBorder),
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: TextStyle(
-              color: isSelected ? Colors.white : textMuted,
-              fontSize: 10.5,
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-            ),
-          ),
-        ),
-      ),
-    );
+    final content = isSelected
+        ? ToneButton(
+            label: label,
+            color: accentRed,
+            onTap: () => _applyQuickPeriod(label),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            fontSize: 10.5,
+            width: isExpanded ? double.infinity : null,
+            mainAxisSize: isExpanded ? MainAxisSize.max : MainAxisSize.min,
+          )
+        : ToneButton.neutral(
+            label: label,
+            onTap: () => _applyQuickPeriod(label),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            fontSize: 10.5,
+            width: isExpanded ? double.infinity : null,
+            mainAxisSize: isExpanded ? MainAxisSize.max : MainAxisSize.min,
+          );
 
     if (isExpanded) {
       return Expanded(child: content);
@@ -927,28 +925,22 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
 
   Widget _buildPaymentChip(String payment) {
     final isSelected = _selectedPayment == payment;
-    return GestureDetector(
-      onTap: () => setState(() => _selectedPayment = payment),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-        decoration: BoxDecoration(
-          color: isSelected ? AdaptiveColor.resolve(context, Color(0xFF16253B)) : AdaptiveColor.resolve(context, Color(0xFF10131B)),
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(
-            color: isSelected ? accentBlue : cardBorder,
-            width: 0.8,
-          ),
-        ),
-        child: Text(
-          payment,
-          style: TextStyle(
-            color: isSelected ? accentBlue : textDim,
+    return isSelected
+        ? ToneButton(
+            label: payment,
+            color: accentBlue,
+            onTap: () => setState(() => _selectedPayment = payment),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
             fontSize: 9.5,
-            fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-          ),
-        ),
-      ),
-    );
+            radius: 6,
+          )
+        : ToneButton.neutral(
+            label: payment,
+            onTap: () => setState(() => _selectedPayment = payment),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+            fontSize: 9.5,
+            radius: 6,
+          );
   }
 
   // --- LIST TRANSAKSI PENJUALAN (Screen 12) ---

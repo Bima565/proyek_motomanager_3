@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../components/rupiah_formatter.dart';
+import '../../components/solid_icon_button.dart';
 import '../../services/transaksi_service.dart';
 
 /// Screen 4 - (FR07) Nota Pembayaran & Bagikan WA (Gambar PNG + Chat Langsung)
@@ -220,14 +221,12 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
             const SizedBox(height: 16),
             Row(
               children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: AdaptiveColor.resolve(context, Color(0xFF0F2B1D)),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534))),
-                  ),
-                  child: Icon(Icons.chat_rounded, color: waGreen, size: 22),
+                SolidIconButton(
+                  icon: Icons.chat_rounded,
+                  color: waGreen,
+                  size: 38,
+                  iconSize: 22,
+                  radius: 10,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -424,21 +423,12 @@ class _NotaPembayaranPageState extends State<NotaPembayaranPage> {
                   ),
 
                   // Success Badge Lingkaran Hijau
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AdaptiveColor.resolve(context, Color(0xFF0F2B1D)),
-                      border: Border.all(color: AdaptiveColor.resolve(context, Color(0xFF166534)), width: 1.5),
-                    ),
-                    child: Center(
-                      child: Icon(
-                        Icons.check_rounded,
-                        color: accentGreen,
-                        size: 26,
-                      ),
-                    ),
+                  SolidIconButton(
+                    icon: Icons.check_rounded,
+                    color: accentGreen,
+                    size: 44,
+                    iconSize: 26,
+                    radius: 22,
                   ),
                 ],
               ),

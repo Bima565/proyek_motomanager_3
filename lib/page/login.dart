@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
 import '../components/create_password_dialog.dart';
 import '../components/password_forget.dart';
@@ -29,6 +30,9 @@ class _LoginPageState extends State<LoginPage> {
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
   bool _isLoading = false;
+
+  static const String _privacyPolicyUrl =
+      'https://motomanagekel3.web.app/privacy-policy.html';
 
   // Warna Design System Penpot MotoManage
   Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0F1015));
@@ -106,6 +110,17 @@ class _LoginPageState extends State<LoginPage> {
       } finally {
         if (mounted) setState(() => _isLoading = false);
       }
+    }
+  }
+
+  Future<void> _openPrivacyPolicy() async {
+    final uri = Uri.parse(_privacyPolicyUrl);
+    try {
+      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!opened) throw Exception('Tidak dapat membuka tautan');
+    } catch (e) {
+      if (!mounted) return;
+      PopupNotifikasi.error(context, 'Gagal membuka Kebijakan Privasi: $e');
     }
   }
 
@@ -960,6 +975,36 @@ class _LoginPageState extends State<LoginPage> {
                             ),
                           ],
                         ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+
+                    // --- 14. TAUTAN KEBIJAKAN PRIVASI ---
+                    TextButton(
+                      onPressed: _openPrivacyPolicy,
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.symmetric(vertical: 8),
+                        minimumSize: Size(0, 0),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      child: Text.rich(
+                        TextSpan(
+                          text: 'Dengan melanjutkan, Anda menyetujui ',
+                          style: TextStyle(
+                            color: textDim,
+                            fontSize: 12,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: 'Kebijakan Privasi',
+                              style: TextStyle(
+                                color: accentRed,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                        textAlign: TextAlign.center,
                       ),
                     ),
                     const SizedBox(height: 24),

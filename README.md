@@ -18,10 +18,14 @@ MotoManage provides a motorcycle record and management system with integrated ac
 - **Cloud Firestore**: Cloud NoSQL database for real-time data storage.
 - **Brevo REST API**: Email delivery service for OTP verification codes and password resets.
 
-## Privacy Policy
+## Privacy Policy & Account Deletion
 
-Live at **https://motomanagekel3.web.app/privacy-policy.html** (Firebase Hosting, status 200).
-Sumbernya `web/privacy-policy.html`. Untuk memperbarui:
+Live on Firebase Hosting:
+
+- **Kebijakan Privasi** — https://motomanagekel3.web.app/privacy-policy.html
+- **Hapus Akun** — https://motomanagekel3.web.app/hapus-akun.html
+
+Sumbernya `web/privacy-policy.html` dan `web/hapus-akun.html`. Untuk memperbarui:
 
 ```bash
 flutter build web --release --dart-define-from-file=.env
@@ -31,8 +35,21 @@ npx firebase-tools deploy --only hosting --project motomanagekel3
 `firebase.json` menunjuk `public: build/web`, dan `.firebaserc` sudah mengunci project
 `motomanagekel3`, jadi `--project` sebenarnya opsional.
 
-Use that exact URL in Play Console → App content → Privacy policy. If the policy ever moves,
-update `privacyPolicyUrl` in `lib/page/profil.dart` and the Play Console listing together.
+> **Perhatian.** `flutter build web` kadang tidak menyalin semua file HTML dari `web/`
+> ke `build/web/`. Sebelum deploy, pastikan keduanya ada:
+>
+> ```powershell
+> Copy-Item 'web\privacy-policy.html','web\hapus-akun.html' 'build\web\' -Force
+> Get-ChildItem 'build\web\*.html'
+> ```
+>
+> Kalau `privacy-policy.html` tidak ikut ter-deploy, URL yang sudah kamu daftarkan di
+> Play Console akan menjadi 404 dan aplikasi bisa ditolak.
+
+Gunakan kedua URL di atas saat mengisi Play Console:
+
+- **App content → Privacy policy** → URL kebijakan privasi
+- **App content → Data safety → Account deletion** → URL hapus akun
 
 Users can delete their own account and data in-app from **Profil → Hapus Akun Permanen**.
 

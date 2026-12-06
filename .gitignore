@@ -34,6 +34,8 @@ firestore-debug.log*
 ui-debug.log*
 # Cache deploy Firebase CLI (lokal per mesin)
 .firebase/
+# Output graphify (dibuat ulang lokal, bukan untuk di-commit)
+graphify-out/
 *.env
 .env*
 !.env.example

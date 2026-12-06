@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hapus Akun - MotoManage</title>
+  <meta name="description" content="Cara menghapus akun MotoManage dan data yang terkait">
+  <link rel="icon" href="favicon.png">
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: #0F1015;
+      color: #E5E7EB;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { color: #FFFFFF; font-size: 24px; margin: 0 0 4px; }
+    h2 { color: #FFFFFF; font-size: 16px; margin: 28px 0 8px; }
+    .updated { color: #9CA3AF; font-size: 12px; margin-bottom: 24px; }
+    p, li, td, th { font-size: 14px; color: #D1D5DB; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    a { color: #FF2A35; }
+    hr { border: none; border-top: 1px solid #222634; margin: 28px 0; }
+    footer { color: #6B7280; font-size: 12px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #222634; vertical-align: top; }
+    th { color: #FFFFFF; font-weight: 600; font-size: 13px; }
+    .note { background: #171922; border-left: 3px solid #FF2A35; padding: 12px 14px; margin: 16px 0; }
+    .note p { margin: 0; }
+    .mail { display: inline-block; margin-top: 6px; padding: 10px 16px; background: #FF2A35; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Hapus Akun MotoManage</h1>
+  <p class="updated">Terakhir diperbarui: 6 Desember 2026</p>
+
+  <p>
+    Halaman ini menjelaskan cara menghapus akun MotoManage beserta data yang terkait.
+    Penghapusan dapat dilakukan sendiri langsung dari dalam aplikasi, atau melalui
+    permintaan tertulis jika Anda sudah tidak dapat mengakses aplikasi.
+  </p>
+
+  <h2>1. Hapus langsung dari dalam aplikasi (disarankan)</h2>
+  <ol>
+    <li>Buka aplikasi MotoManage dan masuk dengan akun Anda.</li>
+    <li>Buka menu <strong>Profil</strong>.</li>
+    <li>Pilih <strong>Hapus Akun Permanen</strong>.</li>
+    <li>Konfirmasi penghapusan.</li>
+  </ol>
+  <p>
+    Penghapusan langsung berjalan saat itu juga dan tidak dapat dibatalkan. Jika
+    aplikasi menampilkan pesan bahwa sesi Anda sudah lama, keluar lalu masuk kembali,
+    kemudian ulangi langkah di atas.
+  </p>
+
+  <h2>2. Minta penghapusan lewat email</h2>
+  <p>
+    Jika Anda sudah tidak bisa masuk ke aplikasi, kirim permintaan dari alamat email
+    yang terdaftar pada akun MotoManage ke alamat berikut:
+  </p>
+  <a class="mail" href="mailto:bimaprawira92@gmail.com?subject=Permintaan%20Hapus%20Akun%20MotoManage">bimaprawira92@gmail.com</a>
+  <p style="margin-top:14px">
+    Sertakan alamat email akun yang ingin dihapus. Permintaan diverifikasi dan
+    diproses paling lambat <strong>7 hari kerja</strong>.
+  </p>
+
+  <h2>3. Data yang dihapus</h2>
+  <table>
+    <tr><th>Jenis data</th><th>Yang terjadi</th></tr>
+    <tr>
+      <td>Akun autentikasi (email, kata sandi, kredensial login Google)</td>
+      <td>Dihapus permanen dari Firebase Authentication.</td>
+    </tr>
+    <tr>
+      <td>Profil pengguna (nama lengkap, nomor telepon, peran, status akun)</td>
+      <td>Dihapus permanen dari basis data.</td>
+    </tr>
+    <tr>
+      <td>Sesi login dan data lokal di perangkat</td>
+      <td>Dihapus saat proses penghapusan selesai.</td>
+    </tr>
+  </table>
+
+  <h2>4. Data yang tetap tersimpan</h2>
+  <div class="note">
+    <p>
+      Data operasional bengkel &mdash; transaksi penjualan, pengadaan, stok barang dan
+      jasa, serta laporan pendapatan &mdash; <strong>tidak dihapus</strong> karena milik
+      bengkel, bukan milik satu pengguna, dan masih diperlukan untuk pembukuan bengkel
+      tersebut. Data ini tidak lagi terhubung ke akun yang dihapus.
+    </p>
+  </div>
+  <p>
+    Catatan transaksi yang wajib disimpan untuk keperluan pembukuan atau kewajiban
+    hukum tetap dipertahankan sesuai ketentuan yang berlaku.
+  </p>
+
+  <h2>5. Setelah akun dihapus</h2>
+  <ul>
+    <li>Anda tidak dapat lagi masuk dengan akun tersebut.</li>
+    <li>Mendaftar ulang dengan alamat email yang sama akan membuat akun baru yang kosong; akun lama tidak dapat dipulihkan.</li>
+    <li>Penghapusan bersifat permanen dan tidak dapat dibatalkan.</li>
+  </ul>
+
+  <h2>6. Pertanyaan</h2>
+  <p>
+    Pertanyaan tentang penghapusan akun atau data dapat dikirim ke
+    <a href="mailto:bimaprawira92@gmail.com">bimaprawira92@gmail.com</a>.
+    Lihat juga <a href="privacy-policy.html">Kebijakan Privasi</a> kami.
+  </p>
+
+  <hr>
+  <footer>MotoManage &middot; Hapus Akun &middot; 6 Desember 2026</footer>
+</main>
+</body>
+</html>
