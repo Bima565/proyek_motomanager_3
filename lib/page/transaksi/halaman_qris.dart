@@ -1,13 +1,15 @@
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../components/back_button_circle.dart';
 import '../../components/rupiah_formatter.dart';
+import '../../services/qris_service.dart';
 import '../../services/transaksi_service.dart';
 import 'nota_pembayaran.dart';
 
 import '../../components/popup_notifkasi.dart';
 /// Halaman Pembayaran QRIS MotoManage
-/// Menampilkan QR code statis bengkel dari assets/qrris/qris_pembayaran.jpg
+/// Menampilkan QR code pembayaran yang diatur Superadmin di Cloud Firestore
 /// dengan verifikasi/konfirmasi sebelum lanjut ke Nota Pembayaran.
 class HalamanQrisPage extends StatefulWidget {
   final TransaksiPenjualanModel transaksi;
@@ -341,77 +343,114 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
   }
 
   Widget _buildQrisCard() {
+    return ValueListenableBuilder<String?>(
+      valueListenable: QrisService().qrisBase64Notifier,
+      builder: (context, qrisBase64, _) {
+        final Uint8List? qrisBytes = QrisService.decodeBase64(qrisBase64);
+
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: cardBg,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: cardBorder),
+          ),
+          child: Column(
+            children: [
+              if (qrisBytes != null)
+                // Frame Putih untuk Kontras Scan QRIS yang Optimal (dari Firebase Firestore)
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AdaptiveColor.resolve(context, Colors.white),
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.3),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.memory(
+                      qrisBytes,
+                      width: double.infinity,
+                      fit: BoxFit.fitWidth,
+                      errorBuilder: (context, error, stackTrace) {
+                        return _buildQrisNotSetupBox();
+                      },
+                    ),
+                  ),
+                )
+              else
+                _buildQrisNotSetupBox(),
+              const SizedBox(height: 14),
+              Text(
+                'MotoManage Workshop Digital Pay',
+                style: TextStyle(
+                  color: textWhite,
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                qrisBytes != null
+                    ? 'Mendukung GoPay, OVO, DANA, BCA, Mandiri, BRI, & Semua Bank/e-Wallet'
+                    : 'Pembayaran QRIS belum di-setup oleh Superadmin',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: qrisBytes != null ? textDim : accentRed,
+                  fontSize: 10,
+                  fontWeight: qrisBytes != null ? FontWeight.normal : FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildQrisNotSetupBox() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 42, horizontal: 20),
       decoration: BoxDecoration(
-        color: cardBg,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: cardBorder),
+        color: bgDark,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: accentRed.withValues(alpha: 0.5)),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // Frame Putih untuk Kontras Scan QRIS yang Optimal & Ukuran Penuh Menyesuaikan Layar
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AdaptiveColor.resolve(context, Colors.white),
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.3),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                'assets/qrris/qris_pembayaran.jpg',
-                width: double.infinity,
-                fit: BoxFit.fitWidth,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    width: double.infinity,
-                    height: 320,
-                    color: AdaptiveColor.resolve(context, Colors.grey.shade200),
-                    child: Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.broken_image_rounded, color: AdaptiveColor.resolve(context, Colors.grey), size: 48),
-                          SizedBox(height: 8),
-                          Text(
-                            'Gambar QRIS tidak ditemukan\n(assets/qrris/qris_pembayaran.jpg)',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(color: AdaptiveColor.resolve(context, Colors.black54), fontSize: 10),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
+          Icon(
+            Icons.qr_code_2_rounded,
+            color: accentRed.withValues(alpha: 0.85),
+            size: 56,
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           Text(
-            'MotoManage Workshop Digital Pay',
+            'Pembayaran QRIS Belum Di-setup',
+            textAlign: TextAlign.center,
             style: TextStyle(
               color: textWhite,
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(
-            'Mendukung GoPay, OVO, DANA, BCA, Mandiri, BRI, & Semua Bank/e-Wallet',
+            'Superadmin belum mengunggah gambar QR Code QRIS di Firebase. Silakan hubungi Superadmin untuk mengatur QRIS melalui menu Profil.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: textDim,
-              fontSize: 10,
+              color: textMuted,
+              fontSize: 11.5,
+              height: 1.4,
             ),
           ),
         ],
@@ -463,50 +502,65 @@ class _HalamanQrisPageState extends State<HalamanQrisPage> {
   }
 
   Widget _buildBottomAction() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: bgDark,
-        border: Border(top: BorderSide(color: cardBorder, width: 1)),
-      ),
-      child: SizedBox(
-        width: double.infinity,
-        height: 52,
-        child: ElevatedButton(
-          onPressed: _isProcessing ? null : _showConfirmationDialog,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: accentRed,
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            elevation: 0,
+    return ValueListenableBuilder<String?>(
+      valueListenable: QrisService().qrisBase64Notifier,
+      builder: (context, qrisBase64, _) {
+        final bool hasQris = QrisService.decodeBase64(qrisBase64) != null;
+        return Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: bgDark,
+            border: Border(top: BorderSide(color: cardBorder, width: 1)),
           ),
-          child: _isProcessing
-              ? SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: Colors.white,
-                  ),
-                )
-              : const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.check_circle_outline_rounded, size: 20),
-                    SizedBox(width: 8),
-                    Text(
-                      'Konfirmasi Pembayaran Selesai',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
+          child: SizedBox(
+            width: double.infinity,
+            height: 52,
+            child: ElevatedButton(
+              onPressed: (_isProcessing || !hasQris) ? null : _showConfirmationDialog,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: accentRed,
+                disabledBackgroundColor: cardBorder,
+                foregroundColor: Colors.white,
+                disabledForegroundColor: textDim,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
                 ),
-        ),
-      ),
+                elevation: 0,
+              ),
+              child: _isProcessing
+                  ? SizedBox(
+                      width: 22,
+                      height: 22,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        color: Colors.white,
+                      ),
+                    )
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          hasQris
+                              ? Icons.check_circle_outline_rounded
+                              : Icons.warning_amber_rounded,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          hasQris
+                              ? 'Konfirmasi Pembayaran Selesai'
+                              : 'QRIS Belum Di-setup Superadmin',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

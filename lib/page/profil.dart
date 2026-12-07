@@ -11,6 +11,7 @@ import '../components/profile_image_crop_page.dart';
 import '../components/status_badge.dart';
 import '../hooks/firebase_auth.dart';
 import '../services/profile_image_service.dart';
+import '../services/qris_service.dart';
 import 'profil/dasboard.dart';
 import 'login.dart';
 
@@ -39,6 +40,7 @@ class _ProfilPageState extends State<ProfilPage> {
   Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
   Color get cardBorder => AdaptiveColor.resolve(context, Color(0xFF222634));
   Color get accentRed => AdaptiveColor.resolve(context, Color(0xFFFF2A35));
+  Color get accentBlue => AdaptiveColor.resolve(context, Color(0xFF38BDF8));
   Color get accentGreen => AdaptiveColor.resolve(context, Color(0xFF22C55E));
   Color get textWhite => AdaptiveColor.resolve(context, Color(0xFFFFFFFF));
   Color get textMuted => AdaptiveColor.resolve(context, Color(0xFF9CA3AF));
@@ -633,6 +635,10 @@ class _ProfilPageState extends State<ProfilPage> {
                   );
                 },
               ),
+              if (_isSuperAdmin) ...[
+                const SizedBox(height: 10),
+                _buildQrisMenuItem(username),
+              ],
               const SizedBox(height: 24),
 
               // 4. Card Pencadangan Data Basis Data
@@ -896,6 +902,319 @@ class _ProfilPageState extends State<ProfilPage> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildQrisMenuItem(String username) {
+    return ValueListenableBuilder<String?>(
+      valueListenable: QrisService().qrisBase64Notifier,
+      builder: (context, qrisBase64, _) {
+        final bool hasQris = QrisService.decodeBase64(qrisBase64) != null;
+        return InkWell(
+          onTap: () => _showQrisSetupSheet(username),
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              color: cardBg,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: hasQris ? cardBorder : accentRed.withValues(alpha: 0.45),
+                width: 1,
+              ),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.qr_code_2_rounded,
+                  color: hasQris ? accentBlue : accentRed,
+                  size: 18,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'QR Code Pembayaran (QRIS)',
+                    style: TextStyle(
+                      color: textWhite,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: hasQris
+                        ? accentGreen.withValues(alpha: 0.14)
+                        : accentRed.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    hasQris ? 'Aktif' : 'Belum Di-setup',
+                    style: TextStyle(
+                      color: hasQris ? accentGreen : accentRed,
+                      fontSize: 9.5,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  '›',
+                  style: TextStyle(
+                    color: textDim,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _showQrisSetupSheet(String username) async {
+    bool isSaving = false;
+
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: cardBg,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        side: BorderSide(color: cardBorder),
+      ),
+      builder: (sheetCtx) {
+        return StatefulBuilder(
+          builder: (modalCtx, setModalState) {
+            return ValueListenableBuilder<String?>(
+              valueListenable: QrisService().qrisBase64Notifier,
+              builder: (context, qrisBase64, _) {
+                final Uint8List? qrisBytes = QrisService.decodeBase64(qrisBase64);
+                return Padding(
+                  padding: EdgeInsets.only(
+                    left: 20,
+                    right: 20,
+                    top: 16,
+                    bottom: MediaQuery.of(sheetCtx).viewInsets.bottom + 24,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 38,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: textDim.withValues(alpha: 0.5),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Icon(Icons.qr_code_2_rounded, color: accentBlue, size: 22),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Pengaturan QR Code QRIS',
+                              style: TextStyle(
+                                color: textWhite,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'QR Code disimpan di Firebase Firestore dan langsung tampil di halaman pembayaran QRIS seluruh kasir/admin.',
+                        style: TextStyle(color: textMuted, fontSize: 11),
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Preview QRIS saat ini
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: qrisBytes != null ? Colors.white : bgDark,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: cardBorder),
+                        ),
+                        child: qrisBytes != null
+                            ? ConstrainedBox(
+                                constraints: const BoxConstraints(maxHeight: 240),
+                                child: Image.memory(
+                                  qrisBytes,
+                                  fit: BoxFit.contain,
+                                ),
+                              )
+                            : Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const SizedBox(height: 16),
+                                  Icon(
+                                    Icons.qr_code_scanner_rounded,
+                                    color: textDim,
+                                    size: 46,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    'QRIS Belum Di-setup',
+                                    style: TextStyle(
+                                      color: textWhite,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    'Silakan unggah gambar QR Code QRIS bengkel dari galeri.',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(color: textDim, fontSize: 11),
+                                  ),
+                                  const SizedBox(height: 16),
+                                ],
+                              ),
+                      ),
+                      const SizedBox(height: 18),
+
+                      Row(
+                        children: [
+                          if (qrisBytes != null) ...[
+                            Expanded(
+                              flex: 4,
+                              child: OutlinedButton(
+                                onPressed: isSaving
+                                    ? null
+                                    : () async {
+                                        setModalState(() => isSaving = true);
+                                        try {
+                                          await QrisService().clearQrisImage();
+                                          if (mounted) {
+                                            PopupNotifikasi.success(
+                                              this.context,
+                                              'QR Code QRIS berhasil dihapus.',
+                                            );
+                                          }
+                                        } catch (e) {
+                                          if (mounted) {
+                                            PopupNotifikasi.error(
+                                              this.context,
+                                              'Gagal menghapus QRIS: $e',
+                                            );
+                                          }
+                                        } finally {
+                                          if (modalCtx.mounted) {
+                                            setModalState(() => isSaving = false);
+                                          }
+                                        }
+                                      },
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: accentRed,
+                                  side: BorderSide(color: accentRed.withValues(alpha: 0.6)),
+                                  padding: const EdgeInsets.symmetric(vertical: 13),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                child: const Text(
+                                  'Hapus',
+                                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                          ],
+                          Expanded(
+                            flex: 7,
+                            child: ElevatedButton.icon(
+                              onPressed: isSaving
+                                  ? null
+                                  : () async {
+                                      try {
+                                        final picker = ImagePicker();
+                                        final XFile? picked = await picker.pickImage(
+                                          source: ImageSource.gallery,
+                                          maxWidth: 1600,
+                                          maxHeight: 1600,
+                                          imageQuality: 100,
+                                        );
+                                        if (picked == null) return;
+                                        final bytes = await picked.readAsBytes();
+                                        if (bytes.isEmpty) return;
+
+                                        if (modalCtx.mounted) {
+                                          setModalState(() => isSaving = true);
+                                        }
+                                        await QrisService().updateQrisImage(
+                                          bytes,
+                                          updatedBy: username,
+                                        );
+                                        if (mounted) {
+                                          PopupNotifikasi.success(
+                                            this.context,
+                                            'QR Code QRIS berhasil diperbarui di Firebase!',
+                                          );
+                                        }
+                                      } catch (e) {
+                                        if (mounted) {
+                                          PopupNotifikasi.error(
+                                            this.context,
+                                            'Gagal mengunggah QR Code: $e',
+                                          );
+                                        }
+                                      } finally {
+                                        if (modalCtx.mounted) {
+                                          setModalState(() => isSaving = false);
+                                        }
+                                      }
+                                    },
+                              icon: isSaving
+                                  ? const SizedBox(
+                                      width: 16,
+                                      height: 16,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : const Icon(Icons.upload_rounded, size: 18),
+                              label: Text(
+                                qrisBytes != null ? 'Ganti QR Code' : 'Upload QR Code',
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: accentRed,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(vertical: 13),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                elevation: 0,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        );
+      },
     );
   }
 
