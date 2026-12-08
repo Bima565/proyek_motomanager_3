@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -302,16 +303,67 @@ class AuthService {
             } catch (_) {}
           }
         }
+        await saveUserSessionCache(data);
         return data;
       }
     } catch (_) {}
 
     // 2. Cek lewat email
     if (user.email != null && user.email!.isNotEmpty) {
-      return await getUserProfileByEmail(user.email!);
+      final emailData = await getUserProfileByEmail(user.email!);
+      if (emailData != null) {
+        await saveUserSessionCache(emailData);
+      }
+      return emailData;
     }
 
     return null;
+  }
+
+  static const String _sessionCacheKey = 'cached_user_session';
+
+  /// Simpan cache sesi user lokal agar tidak perlu login ulang saat aplikasi dibuka kembali
+  Future<void> saveUserSessionCache(Map<String, dynamic> userData) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final safeMap = <String, dynamic>{
+        'id': userData['id']?.toString() ?? '',
+        'uid': (userData['uid'] ?? _auth.currentUser?.uid ?? '').toString(),
+        'nama_lengkap': (userData['nama_lengkap'] ?? userData['name'] ?? '').toString(),
+        'name': (userData['name'] ?? userData['nama_lengkap'] ?? '').toString(),
+        'email': (userData['email'] ?? _auth.currentUser?.email ?? '').toString(),
+        'role': (userData['role'] ?? 'Kasir').toString(),
+        'no_telepon': (userData['no_telepon'] ?? '').toString(),
+        'photo_url': (userData['photo_url'] ?? '').toString(),
+        if (userData['has_password'] != null) 'has_password': userData['has_password'] == true,
+      };
+      await prefs.setString(_sessionCacheKey, jsonEncode(safeMap));
+    } catch (e) {
+      debugPrint('saveUserSessionCache error: $e');
+    }
+  }
+
+  /// Ambil cache sesi user lokal
+  Future<Map<String, dynamic>?> getCachedUserSession() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_sessionCacheKey);
+      if (raw == null || raw.isEmpty) return null;
+      final decoded = jsonDecode(raw);
+      if (decoded is Map<String, dynamic>) return decoded;
+      if (decoded is Map) return Map<String, dynamic>.from(decoded);
+    } catch (e) {
+      debugPrint('getCachedUserSession error: $e');
+    }
+    return null;
+  }
+
+  /// Hapus cache sesi user saat logout
+  Future<void> clearUserSessionCache() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_sessionCacheKey);
+    } catch (_) {}
   }
 
   /// Cek apakah akun saat ini sudah memiliki password
@@ -766,6 +818,7 @@ class AuthService {
 
   /// 10. LOGOUT
   Future<void> signOut() async {
+    await clearUserSessionCache();
     try {
       await _googleSignIn.signOut();
     } catch (_) {}

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
@@ -33,12 +34,14 @@ class BerandaPage extends StatefulWidget {
   State<BerandaPage> createState() => _BerandaPageState();
 }
 
-class _BerandaPageState extends State<BerandaPage> {
+class _BerandaPageState extends State<BerandaPage> with WidgetsBindingObserver {
   final AuthService _authService = AuthService();
   Map<String, dynamic>? _liveUserData;
   late int _currentNavIndex;
   bool _isForward = true;
   int? _tappedHourIndex;
+  late DateTime _activeDay;
+  Timer? _midnightTimer;
 
   // Warna Design System Penpot MotoManage
   Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
@@ -55,9 +58,53 @@ class _BerandaPageState extends State<BerandaPage> {
   @override
   void initState() {
     super.initState();
+    final now = DateTime.now();
+    _activeDay = DateTime(now.year, now.month, now.day);
+    WidgetsBinding.instance.addObserver(this);
+    _scheduleMidnightRefresh();
     _currentNavIndex = widget.initialIndex;
     _loadLiveUserData();
     _checkPasswordStatus();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _midnightTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _refreshDayIfNeeded();
+      _scheduleMidnightRefresh();
+    }
+  }
+
+  void _scheduleMidnightRefresh() {
+    _midnightTimer?.cancel();
+    final now = DateTime.now();
+    final nextMidnight = DateTime(now.year, now.month, now.day + 1, 0, 0, 1);
+    final delay = nextMidnight.difference(now);
+    _midnightTimer = Timer(delay, () {
+      if (!mounted) return;
+      _refreshDayIfNeeded();
+      _scheduleMidnightRefresh();
+    });
+  }
+
+  void _refreshDayIfNeeded() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    if (today.year != _activeDay.year ||
+        today.month != _activeDay.month ||
+        today.day != _activeDay.day) {
+      setState(() {
+        _activeDay = today;
+        _tappedHourIndex = null;
+      });
+    }
   }
 
   bool get _isSuperAdmin {
@@ -350,8 +397,9 @@ class _BerandaPageState extends State<BerandaPage> {
     int minH = 23;
     int maxH = 0;
     for (final t in todayTrx) {
-      if (t.dateTime.hour < minH) minH = t.dateTime.hour;
-      if (t.dateTime.hour > maxH) maxH = t.dateTime.hour;
+      final h = t.dateTime.toLocal().hour;
+      if (h < minH) minH = h;
+      if (h > maxH) maxH = h;
     }
 
     int startH = math.min(8, minH);
@@ -371,7 +419,8 @@ class _BerandaPageState extends State<BerandaPage> {
       int count = 0;
 
       for (final t in todayTrx) {
-        if (t.dateTime.hour >= h && t.dateTime.hour < bucketEnd) {
+        final localHour = t.dateTime.toLocal().hour;
+        if (localHour >= h && localHour < bucketEnd) {
           count++;
           int itemTotal = 0;
           for (final item in t.items) {
@@ -418,6 +467,12 @@ class _BerandaPageState extends State<BerandaPage> {
         ]),
         builder: (context, _) {
           final now = DateTime.now();
+          final todayOnly = DateTime(now.year, now.month, now.day);
+          if (todayOnly != _activeDay) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) _refreshDayIfNeeded();
+            });
+          }
           final bool isSuperAdmin = _isSuperAdmin;
           final String activeUserName = _resolveCurrentUserName(username);
           final allTrx = TransaksiService().transactions;
@@ -430,9 +485,10 @@ class _BerandaPageState extends State<BerandaPage> {
           }).toList();
 
           final todayTrx = validTrx.where((t) {
-            return t.dateTime.year == now.year &&
-                t.dateTime.month == now.month &&
-                t.dateTime.day == now.day;
+            final dt = t.dateTime.toLocal();
+            return dt.year == now.year &&
+                dt.month == now.month &&
+                dt.day == now.day;
           }).toList();
 
           int todayOmzet = 0;

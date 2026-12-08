@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
@@ -27,7 +28,8 @@ class LaporanPendapatanPage extends StatefulWidget {
   State<LaporanPendapatanPage> createState() => _LaporanPendapatanPageState();
 }
 
-class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
+class _LaporanPendapatanPageState extends State<LaporanPendapatanPage>
+    with WidgetsBindingObserver {
   // Warna Design System Penpot MotoManage
   Color get bgDark => AdaptiveColor.resolve(context, Color(0xFF0E1015));
   Color get cardBg => AdaptiveColor.resolve(context, Color(0xFF151821));
@@ -48,6 +50,8 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
   int? _tappedDayIndex; // 1 = Sen, ..., 7 = Min
   late DateTime _startDate;
   late DateTime _endDate;
+  late DateTime _lastKnownToday;
+  Timer? _midnightTimer;
   bool _hasInitializedDates = false;
   bool _userPickedStartDate = false;
 
@@ -79,10 +83,62 @@ class _LaporanPendapatanPageState extends State<LaporanPendapatanPage> {
   void initState() {
     super.initState();
     final now = DateTime.now();
+    _lastKnownToday = DateTime(now.year, now.month, now.day);
     _selectedTrenYear = now.year >= 2026 ? now.year : 2026;
     _selectedSemester = now.month <= 6 ? 1 : 2;
-    _endDate = DateTime(now.year, now.month, now.day);
+    _endDate = _lastKnownToday;
     _startDate = _endDate.subtract(const Duration(days: 29));
+    WidgetsBinding.instance.addObserver(this);
+    _scheduleMidnightRefresh();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _midnightTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _refreshDayIfNeeded();
+      _scheduleMidnightRefresh();
+    }
+  }
+
+  void _scheduleMidnightRefresh() {
+    _midnightTimer?.cancel();
+    final now = DateTime.now();
+    final nextMidnight = DateTime(now.year, now.month, now.day + 1, 0, 0, 1);
+    _midnightTimer = Timer(nextMidnight.difference(now), () {
+      if (!mounted) return;
+      _refreshDayIfNeeded();
+      _scheduleMidnightRefresh();
+    });
+  }
+
+  void _refreshDayIfNeeded() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    if (today.year != _lastKnownToday.year ||
+        today.month != _lastKnownToday.month ||
+        today.day != _lastKnownToday.day) {
+      setState(() {
+        _lastKnownToday = today;
+        // Jika user tidak sedang mengunci tanggal kustom, majukan rentang tanggal otomatis ke hari baru
+        if (!_userPickedStartDate && _selectedFilter.isNotEmpty) {
+          _endDate = today;
+          if (_selectedFilter == '1 Hari') {
+            _startDate = _endDate;
+          } else if (_selectedFilter == '7 Hari') {
+            _startDate = _endDate.subtract(const Duration(days: 6));
+          } else if (_selectedFilter == '30 Hari') {
+            _startDate = _endDate.subtract(const Duration(days: 29));
+          }
+        }
+      });
+    }
   }
 
   void _syncFilterPill() {

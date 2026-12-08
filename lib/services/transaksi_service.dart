@@ -136,9 +136,9 @@ class TransaksiPenjualanModel {
     final ts = data['timestamp'];
     DateTime dt;
     if (ts is Timestamp) {
-      dt = ts.toDate();
+      dt = ts.toDate().toLocal();
     } else if (ts is String) {
-      dt = DateTime.tryParse(ts) ?? DateTime.now();
+      dt = (DateTime.tryParse(ts) ?? DateTime.now()).toLocal();
     } else {
       dt = DateTime.now();
     }
